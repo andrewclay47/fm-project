@@ -12,7 +12,8 @@
     "test": "node --test \"test/**/*.test.js\"",
     "doctor": "node scripts/doctor.js",
     "setup": "node scripts/doctor.js --setup",
-    "frames": "node scripts/py.js scripts/frames.py"
+    "frames": "node scripts/py.js scripts/frames.py",
+    "facts": "node scripts/facts.js"
   },
   "dependencies": {
     "ajv": "^8.20.0"

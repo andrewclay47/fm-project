@@ -1,0 +1,790 @@
+{
+  "generatedAt": "2026-12-19T21:32:00.810Z",
+  "inGameDate": "2032-01-18",
+  "facts": [
+    {
+      "id": "rank-morad-el-bakhtaoui-fouls",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 80,
+      "text": "El Bakhtaoui leads the league for fouls: 54",
+      "subjects": [
+        "morad-el-bakhtaoui"
+      ],
+      "key": "rank:morad-el-bakhtaoui:fouls",
+      "sourcePaths": [
+        "leaders.fouls"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-morad-el-bakhtaoui-yellow-cards",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 80,
+      "text": "El Bakhtaoui leads the league for yellow cards: 9",
+      "subjects": [
+        "morad-el-bakhtaoui"
+      ],
+      "key": "rank:morad-el-bakhtaoui:yellow-cards",
+      "sourcePaths": [
+        "leaders.yellow-cards"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-stefield-kombilla-high-intensity-sprints-90-minutes",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 80,
+      "text": "Kombilla leads the league for high intensity sprints per 90: 16.7",
+      "subjects": [
+        "stefield-kombilla"
+      ],
+      "key": "rank:stefield-kombilla:high-intensity-sprints-90-minutes",
+      "sourcePaths": [
+        "leaders.high-intensity-sprints-90-minutes"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "news-quentin-ndjantou-injury",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 76,
+      "text": "Andorra lose Ndjantou through injury",
+      "subjects": [
+        "quentin-ndjantou"
+      ],
+      "key": "news:quentin-ndjantou:injury",
+      "sourcePaths": [
+        "news[0]"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-blocks",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 74,
+      "text": "Andorra top the league for blocks: 276",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:blocks",
+      "sourcePaths": [
+        "teamRankings.blocks"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-fouls-made",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 74,
+      "text": "Andorra top the league for fouls made: 258",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:fouls-made",
+      "sourcePaths": [
+        "teamRankings.fouls-made"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-headers-won-ratio",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 74,
+      "text": "Andorra top the league for headers won ratio %: 56%",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:headers-won-ratio",
+      "sourcePaths": [
+        "teamRankings.headers-won-ratio"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-high-intensity-sprints",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 74,
+      "text": "Andorra top the league for high intensity sprints: 2762",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:high-intensity-sprints",
+      "sourcePaths": [
+        "teamRankings.high-intensity-sprints"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-tackles-won",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 74,
+      "text": "Andorra top the league for tackles won: 313",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:tackles-won",
+      "sourcePaths": [
+        "teamRankings.tackles-won"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "news-joan-arnal-general",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 72,
+      "text": "Pepe pleased with Arnal brace",
+      "subjects": [
+        "joan-arnal"
+      ],
+      "key": "news:joan-arnal:general",
+      "sourcePaths": [
+        "inbox[3]"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "story-gap-playoff",
+      "category": "story",
+      "badge": "THE STORY",
+      "priority": 70,
+      "text": "8 points off the play-off places",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:gap-playoff",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "rank-luis-lima-expected-goals-underperformance",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 68,
+      "text": "Lima is 3rd in the league for expected goals underperformance: -3.63",
+      "subjects": [
+        "luis-lima"
+      ],
+      "key": "rank:luis-lima:expected-goals-underperformance",
+      "sourcePaths": [
+        "leaders.expected-goals-underperformance"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-marcelo-weigandt-distance-covered-90-minutes",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 68,
+      "text": "Weigandt is 3rd in the league for distance covered per 90: 9.00 mi",
+      "subjects": [
+        "marcelo-weigandt"
+      ],
+      "key": "rank:marcelo-weigandt:distance-covered-90-minutes",
+      "sourcePaths": [
+        "leaders.distance-covered-90-minutes"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-stefield-kombilla-tackles-90-minutes",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 68,
+      "text": "Kombilla is 3rd in the league for tackles per 90: 2.83",
+      "subjects": [
+        "stefield-kombilla"
+      ],
+      "key": "rank:stefield-kombilla:tackles-90-minutes",
+      "sourcePaths": [
+        "leaders.tackles-90-minutes"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "news-joan-arnal-debut",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 68,
+      "text": "Andorra debutant Arnal makes immediate impact",
+      "subjects": [
+        "joan-arnal"
+      ],
+      "key": "news:joan-arnal:debut",
+      "sourcePaths": [
+        "inbox[4]"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-ilan-gubijan-apps",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 66,
+      "text": "Gubijan is 2 appearances away from 25 this season",
+      "subjects": [
+        "ilan-gubijan"
+      ],
+      "key": "milestone:ilan-gubijan:apps",
+      "sourcePaths": [
+        "squad.ilan-gubijan.apps"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-javi-hernandez-apps",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 66,
+      "text": "Hernández is 1 appearance away from 25 this season",
+      "subjects": [
+        "javi-hernandez"
+      ],
+      "key": "milestone:javi-hernandez:apps",
+      "sourcePaths": [
+        "squad.javi-hernandez.apps"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-javi-hernandez-assists",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 66,
+      "text": "Hernández is 1 assist away from 5 this season",
+      "subjects": [
+        "javi-hernandez"
+      ],
+      "key": "milestone:javi-hernandez:assists",
+      "sourcePaths": [
+        "squad.javi-hernandez.assists"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-morad-el-bakhtaoui-apps",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 66,
+      "text": "El Bakhtaoui is 1 appearance away from 25 this season",
+      "subjects": [
+        "morad-el-bakhtaoui"
+      ],
+      "key": "milestone:morad-el-bakhtaoui:apps",
+      "sourcePaths": [
+        "squad.morad-el-bakhtaoui.apps"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-quentin-ndjantou-apps",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 66,
+      "text": "Ndjantou is 2 appearances away from 25 this season",
+      "subjects": [
+        "quentin-ndjantou"
+      ],
+      "key": "milestone:quentin-ndjantou:apps",
+      "sourcePaths": [
+        "squad.quentin-ndjantou.apps"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "story-next",
+      "category": "story",
+      "badge": "THE STORY",
+      "priority": 66,
+      "text": "Next up: Levante B (home), 21st on 19 pts, lost 4 of their last 5",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:next",
+      "sourcePaths": [
+        "club.nextFixture",
+        "nextOpponent"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "story-last-result",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 64,
+      "text": "Last time out: 4-3 win at Espanyol",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:last-result",
+      "sourcePaths": [
+        "results"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-federico-varese-apps",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 62,
+      "text": "Varese has reached 25 appearances this season",
+      "subjects": [
+        "federico-varese"
+      ],
+      "key": "milestone:federico-varese:apps",
+      "sourcePaths": [
+        "squad.federico-varese.apps"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-luis-lima-goals",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 62,
+      "text": "Lima has reached 5 goals this season",
+      "subjects": [
+        "luis-lima"
+      ],
+      "key": "milestone:luis-lima:goals",
+      "sourcePaths": [
+        "squad.luis-lima.goals"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "milestone-quentin-ndjantou-goals",
+      "category": "milestone",
+      "badge": "MILESTONE",
+      "priority": 62,
+      "text": "Ndjantou has reached 5 goals this season",
+      "subjects": [
+        "quentin-ndjantou"
+      ],
+      "key": "milestone:quentin-ndjantou:goals",
+      "sourcePaths": [
+        "squad.quentin-ndjantou.goals"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "record-club-top-assists",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 62,
+      "text": "Joint club top assisters: Lima and Ndjantou with 6 each",
+      "subjects": [
+        "luis-lima",
+        "quentin-ndjantou"
+      ],
+      "key": "record:club-top-assists",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "record-club-top-pom",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 62,
+      "text": "Club top player-of-the-match winner: Varese with 3",
+      "subjects": [
+        "federico-varese"
+      ],
+      "key": "record:club-top-pom",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "table-position",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 60,
+      "text": "Andorra sit 10th of 22 on 34 points after 24 games",
+      "subjects": [
+        "club"
+      ],
+      "key": "table:position",
+      "sourcePaths": [
+        "club.pos"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "news-javi-hernandez-general",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 60,
+      "text": "Hernández gets one over on Espanyol",
+      "subjects": [
+        "javi-hernandez"
+      ],
+      "key": "news:javi-hernandez:general",
+      "sourcePaths": [
+        "inbox[7]"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-xg-kwasi-sibo",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 58,
+      "text": "Sibo is beating the xG: 2 goals from 0.33 xG",
+      "subjects": [
+        "kwasi-sibo"
+      ],
+      "key": "cmp:xg:kwasi-sibo",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-xg-luis-lima",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 58,
+      "text": "Lima is behind the xG: 5 goals from 8.77 xG",
+      "subjects": [
+        "luis-lima"
+      ],
+      "key": "cmp:xg:luis-lima",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "record-best-rating",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 58,
+      "text": "Best average rating in the squad: Sibo, 7.05",
+      "subjects": [
+        "kwasi-sibo"
+      ],
+      "key": "record:best-rating",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "record-biggest-win",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 58,
+      "text": "Biggest win this season: 5-0 win at L'Escala",
+      "subjects": [
+        "club"
+      ],
+      "key": "record:biggest-win",
+      "sourcePaths": [
+        "results"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-expected-goals-underperformance",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 56,
+      "text": "Andorra are 3rd in the league for expected goals underperformance: -5",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:expected-goals-underperformance",
+      "sourcePaths": [
+        "teamRankings.expected-goals-underperformance"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-headers-won",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 56,
+      "text": "Andorra are 3rd in the league for headers won: 393",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:headers-won",
+      "sourcePaths": [
+        "teamRankings.headers-won"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "rank-club-lowest-attendance",
+      "category": "league-rank",
+      "badge": "LEAGUE RANK",
+      "priority": 56,
+      "text": "Andorra are 3rd in the league for lowest attendance: 3560",
+      "subjects": [
+        "club"
+      ],
+      "key": "rank:club:lowest-attendance",
+      "sourcePaths": [
+        "teamRankings.lowest-attendance"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "news-andorra-seek-loan-deal-for-liutvinas",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 56,
+      "text": "Andorra seek loan deal for Liutvinas",
+      "subjects": [
+        "club"
+      ],
+      "key": "news:andorra seek loan deal for liutvinas",
+      "sourcePaths": [
+        "inbox[11]"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "record-heaviest-defeat",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 54,
+      "text": "Heaviest defeat this season: 0-3 defeat at Mallorca",
+      "subjects": [
+        "club"
+      ],
+      "key": "record:heaviest-defeat",
+      "sourcePaths": [
+        "results"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-most-valuable",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 52,
+      "text": "Most valuable player: Ndjantou ($26M–$32M)",
+      "subjects": [
+        "quentin-ndjantou"
+      ],
+      "key": "cmp:most-valuable",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "record-most-goals-game",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 52,
+      "text": "Wildest game this season: 4-3 win at Espanyol (7 goals)",
+      "subjects": [
+        "club"
+      ],
+      "key": "record:most-goals-game",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-youth",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 50,
+      "text": "8 players aged 21 or under have played 10+ games this season",
+      "subjects": [
+        "david-fuentes",
+        "felipe-amaya",
+        "ilan-gubijan",
+        "jairo-cruz",
+        "luis-lima",
+        "morad-el-bakhtaoui",
+        "stefield-kombilla",
+        "vitor-almeida"
+      ],
+      "key": "cmp:youth",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "record-run",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 50,
+      "text": "Back-to-back wins for Andorra",
+      "subjects": [
+        "club"
+      ],
+      "key": "record:run",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "story-gap-top",
+      "category": "story",
+      "badge": "THE STORY",
+      "priority": 50,
+      "text": "19 points behind leaders Cartagena",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:gap-top",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-home-away",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 48,
+      "text": "League form: W3 D4 L4 at home, W6 D3 L4 away",
+      "subjects": [
+        "club"
+      ],
+      "key": "cmp:home-away",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "story-gap-drop",
+      "category": "story",
+      "badge": "THE STORY",
+      "priority": 48,
+      "text": "12 points clear of the relegation zone",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:gap-drop",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-goal-share",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 46,
+      "text": "Lima and Ndjantou have 10 of Andorra's 31 goals (32%)",
+      "subjects": [
+        "luis-lima",
+        "quentin-ndjantou"
+      ],
+      "key": "cmp:goal-share",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-top-earner",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 46,
+      "text": "Top earner: Ndjantou on $898K a year",
+      "subjects": [
+        "quentin-ndjantou"
+      ],
+      "key": "cmp:top-earner",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "record-clean-sheets",
+      "category": "record",
+      "badge": "SEASON RECORD",
+      "priority": 46,
+      "text": "Andorra have kept 7 clean sheets in 27 competitive games",
+      "subjects": [
+        "club"
+      ],
+      "key": "record:clean-sheets",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "story-pace",
+      "category": "story",
+      "badge": "THE STORY",
+      "priority": 46,
+      "text": "On course for 60 points over 42 games",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:pace",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "story-locals",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 42,
+      "text": "7 Andorrans in the senior squad",
+      "subjects": [
+        "adrian-saenz",
+        "david-fuentes",
+        "felipe-amaya",
+        "gabriel-prieto",
+        "jairo-cruz",
+        "kilian-olivar",
+        "vitor-almeida"
+      ],
+      "key": "story:locals",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "cmp-scorer-count",
+      "category": "comparison",
+      "badge": "BY THE NUMBERS",
+      "priority": 40,
+      "text": "14 different players have scored for Andorra this season",
+      "subjects": [
+        "club"
+      ],
+      "key": "cmp:scorer-count",
+      "sourcePaths": [],
+      "source": "engine"
+    },
+    {
+      "id": "news-suarez-dazzles-cartagonova-crowd",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 40,
+      "text": "Suárez dazzles Cartagonova crowd",
+      "subjects": [],
+      "key": "news:suarez dazzles cartagonova crowd",
+      "sourcePaths": [
+        "news[1]"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "story-budget",
+      "category": "story",
+      "badge": "THE STORY",
+      "priority": 38,
+      "text": "Transfer budget left: $3.21M",
+      "subjects": [
+        "club"
+      ],
+      "key": "story:budget",
+      "sourcePaths": [
+        "finances.transferBudget"
+      ],
+      "source": "engine"
+    },
+    {
+      "id": "news-marcos-makes-cordoba-debut",
+      "category": "news",
+      "badge": "NEWS",
+      "priority": 36,
+      "text": "Marcos makes Córdoba debut",
+      "subjects": [],
+      "key": "news:marcos makes cordoba debut",
+      "sourcePaths": [
+        "news[2]"
+      ],
+      "source": "engine"
+    }
+  ]
+}

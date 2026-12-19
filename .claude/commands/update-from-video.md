@@ -62,11 +62,13 @@ node scripts/commit-snapshot.js .frames
 This archives the previous `data/stream-data.json` into `data/history/`, writes the new snapshot and
 `data/flags.json`, refreshes the predicted XI from the tactics screen (unless I edited it on the phone),
 regenerates `data/facts.json` with the deterministic fun-facts engine, and writes `data/changes.md`.
+(`npm run facts` regenerates the facts alone, keeping any flavour lines.)
 
 ## 5. Optional flavour lines
-Read `data/changes.md` and `data/facts.json`. You may add **up to 3** short, fun "flavour" lines in the
-voice of an excited Andorran commentator. Each one must be based only on facts already in those files:
-no new numbers, no invented events. Add them with:
+Read `data/changes.md` and `data/facts.json`. You may add **up to 3** "flavour" lines in the same style
+as the facts: short, punchy English, under 90 characters, calling the club "Andorra", using players'
+names rather than pronouns. Each one must be based only on facts already in those files: no new
+numbers, no invented events. Add them with:
 ```
 node scripts/add-flavour.js "line one" "line two" "line three"
 ```
