@@ -40,6 +40,12 @@
     "autoCelebrate": false,
     "promptSec": 15
   },
+  "tableScan": {
+    "hotkey": "ctrl+alt+t",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "showGraphic": true
+  },
   "cooldowns": {
     "chantGlobalSec": 20,
     "chantPerPlayerSec": 90,
@@ -83,6 +89,8 @@
     "publicUrl": ""
   },
   "league": {
+    "name": "Second Division",
+    "size": 22,
     "zones": {
       "promotion": 2,
       "playoff": [

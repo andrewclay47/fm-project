@@ -11,7 +11,7 @@
     { key: 'awayScore', label: 'Away score only', help: '', color: '#ff6b6b' },
     { key: 'clock', label: 'Match clock', help: 'e.g. "34:12" or "45+2"', color: '#4cc9f0' },
     { key: 'anchor', label: 'Anchor', help: 'Something that never changes on the match screen (a header or logo), not the score or clock', color: '#2fbf71' },
-    { key: 'table', label: 'League table area', help: 'Optional, for scanning the table mid-stream (coming next)', color: '#b388ff' },
+    { key: 'table', label: 'League table area', help: 'For Scan table: open FM\'s league table and box the whole table, header row included', color: '#b388ff' },
   ];
 
   const S = { img: null, regions: {}, active: 'score', zoom: 'fit', drag: null, status: null, lastFrameAt: null, lastTestAt: null, dirty: false };

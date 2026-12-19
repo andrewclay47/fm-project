@@ -15,3 +15,6 @@ data/state/stream-data.prev.json
 # Score reader: boxes are drawn per PC/OBS layout; on/off is a runtime switch
 data/state/calibration.json
 data/state/ocr.json
+# Table updates: a scan waiting for review, and the pre-full-time copy used to re-apply corrections
+data/state/table-scan.json
+data/state/ft-before.json

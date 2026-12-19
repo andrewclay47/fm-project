@@ -3,3 +3,4 @@ opencv-python-headless
 rapidocr_onnxruntime
 mss
 obsws-python
+pynput

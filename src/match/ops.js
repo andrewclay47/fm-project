@@ -12,7 +12,7 @@ const { EMPTY } = require('./state');
 
 const MATCH_LOG = 'match-log.json';
 
-function createMatchOps({ store, getMatch, setMatch, alert, broadcast, timers = { setTimeout, clearTimeout } }) {
+function createMatchOps({ store, getMatch, setMatch, alert, broadcast, onFullTime = null, log: logger = console, timers = { setTimeout, clearTimeout } }) {
   const readLog = () => store.readDataFile(MATCH_LOG, log.EMPTY_LOG) || log.EMPTY_LOG;
   const writeLog = (l) => store.writeDataFile(MATCH_LOG, l);
   const squad = () => store.snapshot?.squad || [];
@@ -36,7 +36,20 @@ function createMatchOps({ store, getMatch, setMatch, alert, broadcast, timers = 
     const us = clubShort();
     return { home: b.homeScore, away: b.awayScore, homeName: entry.venue === 'A' ? entry.opponent : us, awayName: entry.venue === 'A' ? us : entry.opponent };
   };
-  const payload = () => ({ match: getMatch(), entry: current() });
+  const payload = () => ({ match: getMatch(), entry: current(), fullTime: lastFullTime });
+  let lastFullTime = null;
+
+  // Full time updates the table/results (Stage 5b). Changes to an ended match re-apply it.
+  function fullTime(entry) {
+    if (!onFullTime || !entry?.endedAt) return null;
+    try {
+      lastFullTime = { matchId: entry.matchId, ...onFullTime(entry) };
+    } catch (e) {
+      lastFullTime = { matchId: entry.matchId, applied: false, error: e.message };
+      logger.warn?.(`[table] full time update failed: ${e.message}`);
+    }
+    return lastFullTime;
+  }
 
   function celebrate(entry, event, { replace = false } = {}) {
     const who = event.ownGoal ? (event.scorer ? `${event.scorer} (OG)` : 'Own goal') : event.scorer;
@@ -133,8 +146,9 @@ function createMatchOps({ store, getMatch, setMatch, alert, broadcast, timers = 
       writeLog(next);
       clearPending(eventId);
       broadcast('goalPrompt', { event, resolved: true });
+      if (entry.endedAt) fullTime(entry);
       let shown = null;
-      if (doCelebrate) shown = celebrate(entry, event, { replace: celebrated.has(eventId) });
+      if (doCelebrate && !entry.endedAt) shown = celebrate(entry, event, { replace: celebrated.has(eventId) });
       return { entry, event, alert: shown };
     },
 
@@ -144,6 +158,7 @@ function createMatchOps({ store, getMatch, setMatch, alert, broadcast, timers = 
       clearPending(eventId);
       broadcast('goalPrompt', { event: { id: eventId }, resolved: true });
       toBoard(entry);
+      fullTime(entry);
       return entry;
     },
 
@@ -151,6 +166,7 @@ function createMatchOps({ store, getMatch, setMatch, alert, broadcast, timers = 
       const { log: next, match: entry } = log.setScore(readLog(), requireMatch(), body || {});
       writeLog(next);
       toBoard(entry);
+      fullTime(entry);
       return entry;
     },
 
@@ -169,11 +185,12 @@ function createMatchOps({ store, getMatch, setMatch, alert, broadcast, timers = 
       writeLog(next);
       for (const id of [...pendingTimers.keys()]) clearPending(id);
       toBoard(entry, { period: 'FT', clock: null });
-      // Stage 5b hooks in here: apply the result to the league table (provisional).
+      fullTime(entry);
       return entry;
     },
 
     clear() {
+      lastFullTime = null;
       for (const id of [...pendingTimers.keys()]) clearPending(id);
       setMatch({ ...EMPTY }, { reset: true });
     },

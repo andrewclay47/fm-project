@@ -18,6 +18,9 @@ const match = require('./match/state');
 const { controlRoutes } = require('./control');
 const { createMatchOps } = require('./match/ops');
 const { createOcr } = require('./ocr/service');
+const { createSnapshotSaver } = require('./snapshotSaver');
+const { createTableOps } = require('./table/ops');
+const { createTableScan } = require('./table/scan');
 
 const ALERT_MS = { goal: 9000, chant: 6000, info: 5000 };
 
@@ -30,10 +33,10 @@ function publicConfig(config) {
   };
 }
 
-function createServer({ store = new Store(), rng, clock, watch = true, log = console } = {}) {
+function createServer({ store = new Store(), rng, clock, watch = true, log = console, claude } = {}) {
   const app = express();
   // Frames and calibration images from the OCR worker / calibration page are bigger than the rest.
-  app.use(['/api/ocr/frame', '/api/ocr/calibration'], express.json({ limit: '25mb' }));
+  app.use(['/api/ocr/frame', '/api/ocr/calibration', '/api/table/scan'], express.json({ limit: '25mb' }));
   app.use(express.json({ limit: '1mb' }));
 
   const server = http.createServer(app);
@@ -158,10 +161,14 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   api.get('/match', (req, res) => res.json(matchState));
   api.post('/match', (req, res) => res.json(setMatch(req.body || {})));
 
-  const matchOps = createMatchOps({ store, getMatch: () => matchState, setMatch, alert, broadcast });
+  const saveSnapshot = createSnapshotSaver({ store, ticker, broadcast });
+  const tableOps = createTableOps({ store, saveSnapshot, queueGraphic: (req) => rotation.queueNow(req), broadcast });
+  const matchOps = createMatchOps({ store, getMatch: () => matchState, setMatch, alert, broadcast, log, onFullTime: (entry) => tableOps.fullTime(entry) });
   api.use(controlRoutes({ store, ticker, broadcast, matchOps }));
   const ocr = createOcr({ store, getMatch: () => matchState, matchOps, broadcast, log, ...(clock ? { clock } : {}) });
   api.use(ocr.routes);
+  const tableScan = createTableScan({ store, ocr, tableOps, broadcast, log, ...(claude !== undefined ? { claude } : {}) });
+  api.use(tableScan.routes);
 
   app.use('/api', api);
 
@@ -173,11 +180,15 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   if (watch) store.watch();
 
   return {
-    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState, matchOps, ocr,
-    start() { rotation.start(); ticker.start(); },
+    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState, matchOps, ocr, tableOps, tableScan,
+    start() {
+      try { if (tableOps.seed()) log.log?.('[table] started data/history/table-log.json from the current table'); } catch (e) { log.warn(`[table] ${e.message}`); }
+      rotation.start(); ticker.start();
+    },
     async close() {
       rotation.stop();
       matchOps.stop();
+      tableScan.stop();
       ticker.stop();
       for (const ws of wss.clients) ws.terminate();
       await new Promise((r) => wss.close(r));

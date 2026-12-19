@@ -165,7 +165,7 @@ function tableUpdate(ctx, opts) {
   const base = table(ctx);
   if (!base) return null;
   const change = opts.change || ctx.snapshot?.tableStatus?.change || null;
-  return { ...base, key: 'tableUpdate', title: 'Table update', change };
+  return { ...base, key: 'tableUpdate', change };
 }
 
 const BUILDERS = {

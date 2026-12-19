@@ -9,6 +9,10 @@ The worker only reports what it sees. The server decides what to believe (src/oc
 a value has to be read the same way twice in a row, scores never go down, and nothing counts unless
 the anchor (a fixed bit of the match screen) is visible.
 
+It also does table scans: when the server asks (Scan table on the phone, or ctrl+alt+t, which this
+worker listens for), it crops the calibrated table box, reads it with ocr/table_ocr.py and sends the
+crop and rows to the server.
+
 Usage
   python ocr/worker.py                      run against the server (started by npm start)
   python ocr/worker.py --image shot.png     read one image with the saved calibration and print JSON
@@ -260,13 +264,95 @@ class Server:
         return self._req("POST", path, body, timeout=15)
 
 
-def run(server_url, log=print, frames=None):
+def table_reader():
+    """ocr/table_ocr.py, sharing this module's RapidOCR instance (it's slow to load)."""
+    import table_ocr
+    table_ocr.engine = engine
+    return table_ocr
+
+
+def do_table_scan(srv, job, capture, calibration, log, frame=None):
+    """A table scan from the phone/hotkey: crop the table box (or read the uploaded screenshot),
+    read it locally and send both to the server, which may ask Claude as well."""
+    scan_id = job["id"]
+    path = f"/api/table/scan/{scan_id}/frame"
+    t0 = time.time()
+    try:
+        if job.get("mode") == "read":
+            img = decode_image(srv.get("/api/table/scan/image", raw=True))
+            body = {}
+        else:
+            region = (calibration.get("regions") or {}).get("table")
+            if not region:
+                raise RuntimeError("no table box: draw it on /calibrate")
+            if frame is None:
+                if capture is None:
+                    raise RuntimeError("no capture available (is OBS running?)")
+                frame = capture.grab()
+            img = crop(frame, region)
+            ok, buf = cv2.imencode(".png", img)
+            body = {"image": "data:image/png;base64," + base64.b64encode(buf.tobytes()).decode("ascii")}
+        try:
+            local = table_reader().read_table(img)
+        except Exception as e:  # noqa: BLE001 - still send the image so Claude can read it
+            local = {"rows": [], "error": f"{type(e).__name__}: {e}"}
+        body["local"] = local
+        body["ms"] = int((time.time() - t0) * 1000)
+        srv.post(path, body)
+        log(f"[ocr] table scan sent ({len(local.get('rows') or [])} rows read locally, {body['ms']} ms)")
+    except Exception as e:  # noqa: BLE001
+        log(f"[ocr] table scan failed: {e}")
+        try:
+            srv.post(path, {"error": f"{e}"})
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def start_hotkey(srv, config, log):
+    """Global hotkey (config.tableScan.hotkey, default ctrl+alt+t) → POST /api/table/scan.
+    OBS hotkeys can't call other apps, so the worker listens instead. Optional: needs pynput."""
+    combo = ((config.get("tableScan") or {}).get("hotkey") or "ctrl+alt+t").strip()
+    if not combo or combo.lower() in ("off", "none"):
+        return None
+    keys = []
+    for part in combo.lower().replace(" ", "").split("+"):
+        keys.append(f"<{part}>" if len(part) > 1 else part)
+    spec = "+".join(keys)
+    try:
+        from pynput import keyboard
+    except Exception as e:  # noqa: BLE001 - not installed, or no desktop (Linux servers)
+        log(f"[ocr] table-scan hotkey off ({type(e).__name__}: {e}); use the Scan table button instead")
+        return None
+
+    def fire():
+        try:
+            srv.post("/api/table/scan", {"trigger": "hotkey"})
+            log("[ocr] table scan requested (hotkey)")
+        except urllib.error.HTTPError as e:
+            log(f"[ocr] table scan not started: {e.read().decode('utf-8', 'replace')[:200]}")
+        except Exception as e:  # noqa: BLE001
+            log(f"[ocr] table scan not started: {e}")
+
+    try:
+        listener = keyboard.GlobalHotKeys({spec: fire})
+        listener.daemon = True
+        listener.start()
+        log(f"[ocr] press {combo} to scan the league table")
+        return listener
+    except Exception as e:  # noqa: BLE001
+        log(f"[ocr] table-scan hotkey off ({type(e).__name__}: {e})")
+        return None
+
+
+def run(server_url, log=print, frames=None, hotkey=True):
     srv = Server(server_url)
     capture, capture_error, capture_tried = None, None, 0
     template, template_version = None, None
     status_sent = 0
     backoff = 1.0
     log(f"[ocr] worker started, talking to {server_url}")
+    if hotkey:
+        start_hotkey(srv, read_json(os.path.join(ROOT, "config.json"), {}) or {}, log)
     while True:
         try:
             job = srv.get("/api/ocr/worker")
@@ -298,7 +384,8 @@ def run(server_url, log=print, frames=None):
             except Exception as e:  # noqa: BLE001
                 srv.post("/api/ocr/reading", {"test": True, "error": f"{type(e).__name__}: {e}", "fields": {}})
 
-        needs_capture = job.get("enabled") or job.get("wantFrame")
+        scan = job.get("tableScan")
+        needs_capture = job.get("enabled") or job.get("wantFrame") or (scan and scan.get("mode") == "capture")
         if needs_capture and capture is None and time.time() - capture_tried > 10:
             capture_tried = time.time()
             config = read_json(os.path.join(ROOT, "config.json"), {}) or {}
@@ -317,6 +404,9 @@ def run(server_url, log=print, frames=None):
                 grab_error = f"{type(e).__name__}: {e}"
                 log(f"[ocr] capture failed, will retry: {grab_error}")
                 capture = None
+
+        if scan:
+            do_table_scan(srv, scan, capture, calibration, log, frame=frame)
 
         if frame is not None and job.get("wantFrame"):
             h, w = frame.shape[:2]
@@ -353,6 +443,7 @@ def main():
     ap.add_argument("--image", help="read one image file and print the result instead of running")
     ap.add_argument("--calibration", help="calibration JSON (default data/state/calibration.json)")
     ap.add_argument("--frames", help="replay these image files (a folder or one file) instead of OBS / the screen")
+    ap.add_argument("--no-hotkey", action="store_true", help="don't listen for the table-scan hotkey")
     args = ap.parse_args()
 
     if args.image:
@@ -369,7 +460,7 @@ def main():
     config = read_json(os.path.join(ROOT, "config.json"), {}) or {}
     url = args.server or f"http://127.0.0.1:{int(os.environ.get('PORT') or config.get('port', 3030))}"
     try:
-        run(url, frames=args.frames)
+        run(url, frames=args.frames, hotkey=not args.no_hotkey and not args.frames)
     except KeyboardInterrupt:
         pass
 

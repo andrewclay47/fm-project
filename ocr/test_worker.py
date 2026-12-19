@@ -10,6 +10,12 @@ import cv2  # noqa: E402
 
 import fixtures  # noqa: E402
 import worker  # noqa: E402
+import json  # noqa: E402
+import table_ocr  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TABLE_FRAME = os.path.join(ROOT, "test", "fixtures", "table-frame.jpg")  # from the sample video, 0:35
+FIELDS = ["pos", "played", "w", "d", "l", "gf", "ga", "gd", "pts"]
 
 
 def score_of(text):
@@ -60,6 +66,55 @@ class ReadFrameTest(unittest.TestCase):
         cal = {"regions": {"score": {"x": 0.99, "y": 0.99, "w": 0.0001, "h": 0.0001}}}
         r = worker.read_frame(fixtures.match_frame(0, 0, "00:00"), cal)
         self.assertEqual(r["fields"]["score"]["text"], "")
+
+
+
+class TableReadTest(unittest.TestCase):
+    """The local table reader on FM's real league table (ground truth: data/stream-data.json,
+    read from the same video by Claude and checked)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.frame = cv2.imread(TABLE_FRAME)
+        with open(os.path.join(ROOT, "data", "stream-data.json"), encoding="utf-8") as f:
+            cls.truth = json.load(f)["table"]
+
+    def score(self, rows, offset=0):
+        good = sum(1 for i, r in enumerate(rows) for k in FIELDS if r.get(k) == self.truth[i + offset][k])
+        return good, len(rows) * len(FIELDS)
+
+    def test_full_table_with_header(self):
+        r = table_ocr.read_table(self.frame[195:822, 40:1500])
+        self.assertTrue(r["header"])
+        self.assertEqual(len(r["rows"]), 22)
+        good, total = self.score(r["rows"])
+        self.assertGreaterEqual(good, total - 2, r["rows"])  # 198/198 when measured
+        self.assertIn("Andorra", r["rows"][9]["team"])
+
+    def test_without_header_and_at_720p(self):
+        r = table_ocr.read_table(self.frame[212:822, 40:1500])  # header cut off
+        self.assertFalse(r["header"])
+        self.assertEqual(len(r["rows"]), 22)
+        good, total = self.score(r["rows"])
+        self.assertGreaterEqual(good, total - 4)
+        small = cv2.resize(self.frame, (1280, 720), interpolation=cv2.INTER_AREA)
+        r = table_ocr.read_table(small[130:548, 27:1000])
+        good, total = self.score(r["rows"])
+        self.assertGreaterEqual(good, total - 6)
+
+    def test_numbers_are_split_using_the_table_arithmetic(self):
+        # Separated read slipped ("11" → "1"); the unseparated digits give the only split that adds up.
+        vals, how = table_ocr._numbers("#1#24#1#9#4#30#23#7#42#", "52411943023742", True)
+        self.assertEqual(vals, [5, 24, 11, 9, 4, 30, 23, 7, 42])
+        vals, how = table_ocr._numbers("#24#11#9#4#30#23#1#42#", "", False)
+        self.assertEqual(vals[6], 7)
+        self.assertEqual(how, "GD from GF−GA")
+        self.assertEqual(table_ocr._numbers("", "", False)[1], "unreadable")
+
+    def test_not_a_table(self):
+        r = table_ocr.read_table(fixtures.menu_frame())
+        self.assertEqual(r["rows"], [])
+        self.assertIn("error", r)
 
 
 if __name__ == "__main__":

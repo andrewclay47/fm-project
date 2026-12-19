@@ -41,8 +41,16 @@ if (previous) {
   console.log(`Archived previous snapshot → data/history/${name}`);
 }
 
-// 2. Write the new snapshot + flags.
+// 2. Write the new snapshot + flags. A video's table is confirmed (not provisional).
+draft.tableStatus = { provisional: false, source: 'video', updatedAt: draft.meta.updatedAt };
 writeJson(current, draft);
+try {
+  const { appendTableLog, tableEntry } = require('../src/table/log');
+  appendTableLog(DATA, tableEntry(draft, { source: 'video', at: new Date(draft.meta.updatedAt || Date.now()) }));
+  console.log('Added the table to data/history/table-log.json');
+} catch (e) {
+  console.log(`Could not add to the table log: ${e.message}`);
+}
 writeJson(path.join(DATA, 'flags.json'), flags);
 
 // 3. Default XI: refresh from the video unless the phone editor saved a custom one.

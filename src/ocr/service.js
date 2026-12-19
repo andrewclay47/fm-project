@@ -38,6 +38,7 @@ function createOcr({ store, getMatch, matchOps, broadcast, clock = { now: () => 
   let lastBroadcast = 0;
   let lastKey = '';
   let ftPrompted = null;
+  const jobExtras = []; // other features that need the worker (table scans) add to its job
 
   const enabled = () => {
     const st = store.readState('ocr', null);
@@ -156,6 +157,7 @@ function createOcr({ store, getMatch, matchOps, broadcast, clock = { now: () => 
       wantFrame,
       testFrame: testFrame && !!frame,
     };
+    for (const fn of jobExtras) Object.assign(job, fn() || {});
     testFrame = false;
     res.json(job);
   });
@@ -225,7 +227,7 @@ function createOcr({ store, getMatch, matchOps, broadcast, clock = { now: () => 
     const b = req.body || {};
     let regions;
     try { regions = cleanRegions(b.regions); } catch (e) { return bad(res, e.message); }
-    if (!regions.score && !(regions.homeScore && regions.awayScore) && !regions.clock) return bad(res, 'Draw at least the score box (or both score boxes) or the clock');
+    if (!regions.score && !(regions.homeScore && regions.awayScore) && !regions.clock && !regions.table) return bad(res, 'Draw at least the score box (or both score boxes), the clock or the table');
     if (b.anchor && !/^data:image\/(png|jpeg);base64,/.test(b.anchor)) return bad(res, 'Anchor image must be a PNG or JPEG data URL');
     const w = Number(b.frame?.w);
     const h = Number(b.frame?.h);
@@ -243,7 +245,11 @@ function createOcr({ store, getMatch, matchOps, broadcast, clock = { now: () => 
     res.json(cal ? { frame: cal.frame, regions: cal.regions, savedAt: cal.savedAt, hasAnchor: !!cal.anchor } : null);
   });
 
-  return { routes: r, status, handleReading, applyConfig, calibratedFields };
+  return {
+    routes: r, status, handleReading, applyConfig, calibratedFields, calibration, workerConnected,
+    extendJob: (fn) => jobExtras.push(fn),
+    markSeen: () => { worker.lastSeen = clock.now(); },
+  };
 }
 
 module.exports = { createOcr, cleanRegions, REGION_NAMES };

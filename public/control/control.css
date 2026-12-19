@@ -199,3 +199,26 @@ label.field > span { display: block; font-size: 13px; color: var(--muted); margi
 @media (min-width: 560px) {
   .type-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* league table card + scan review */
+.table-ours { font-size: 20px; font-weight: 600; margin-top: 6px; }
+.note { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 209, 0, 0.12); border: 1px solid rgba(255, 209, 0, 0.4); font-size: 14px; }
+.ok-line { margin: 0 0 8px; color: var(--win); font-weight: 600; }
+.scan-img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--line); margin: 0 0 10px; cursor: zoom-in; }
+.scan-img.zoom { width: 220%; max-width: none; cursor: zoom-out; }
+.sheet:has(.scan-img.zoom) { overflow-x: auto; }
+.scan-wrap { overflow-x: auto; margin: 0 -4px; }
+.scan-grid { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 14px; }
+.scan-grid th { color: var(--muted); font: 600 12px 'Oswald', sans-serif; letter-spacing: 0.06em; padding: 4px 2px; text-align: center; }
+.scan-grid td { padding: 2px; }
+.scan-grid input { width: 100%; min-height: 34px; padding: 4px 2px; border-radius: 6px; border: 1px solid transparent; background: var(--bg); color: #fff; text-align: center; font: 600 14px system-ui, sans-serif; }
+.scan-grid td:nth-child(1) input { width: 34px; }
+.scan-grid td:nth-child(2) { width: 34%; }
+.scan-grid td:nth-child(2) input { text-align: left; padding-left: 6px; }
+.scan-grid tr.ours input { color: var(--secondary); }
+.scan-grid input.chg, .legend .chg { background: rgba(255, 209, 0, 0.22); }
+.scan-grid input.bad, .legend .bad { border-color: var(--loss); background: rgba(229, 72, 77, 0.22); }
+.scan-grid tr.msg td { padding: 0 4px; font-size: 12px; color: #ffb3b5; }
+.scan-grid tr.msg td:empty { display: none; }
+.legend { display: flex; gap: 10px; margin-top: 8px; }
+.legend span { padding: 2px 8px; border-radius: 6px; border: 1px solid transparent; }

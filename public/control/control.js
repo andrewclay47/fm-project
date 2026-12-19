@@ -11,6 +11,7 @@
     facts: [], fact: null, ticker: null, settings: null, factFilter: { q: '', cat: 'all' },
     xi: null, xiDirty: false, presets: {}, slots: {}, xiProblems: [], hasVideoXi: false,
     review: null, data: null, reviewView: 'changes', fixView: 'squad', squadQ: '',
+    table: null,
   };
 
   const TYPE_LABELS = {
@@ -175,9 +176,11 @@
         <div class="card stack">
           <h2>Full time</h2>
           <p class="muted" style="margin:0">Saved to the match log. ${e.final ? `${us} ${e.final.us}–${e.final.them} ${esc(m.opponent)}.` : ''}</p>
+          ${ftTableLine(e)}
           <button type="button" class="btn primary block" data-act="clear">Clear scoreboard</button>
           <button type="button" class="btn block" data-act="reopen">Re-open match (fix a mistake)</button>
-        </div>` : `
+        </div>
+        ${tableCardHtml()}` : `
         <div class="grid2" style="margin-bottom:14px">
           <button type="button" class="btn big goal-us" data-act="goal-us">Goal<br>${esc(us)}</button>
           <button type="button" class="btn big goal-them" data-act="goal-them">Goal<br>${esc(m.opponent)}</button>
@@ -217,6 +220,7 @@
     el.querySelectorAll('[data-undo]').forEach((b) => { b.onclick = () => act(() => del(`/match/event/${b.dataset.undo}`), 'Goal removed'); });
     el.querySelectorAll('[data-name]').forEach((b) => { b.onclick = () => { const ev = (S.entry.events || []).find((x) => x.id === b.dataset.name); if (ev) goalPrompt(ev); }; });
     bindOcr(el);
+    bindTable(el);
     const on = (a, fn) => { const b = el.querySelector(`[data-act="${a}"]`); if (b) b.onclick = fn; };
     on('goal-us', goalUs);
     on('goal-them', goalThem);
@@ -251,6 +255,7 @@
         <button type="button" class="btn primary block big" style="margin-top:14px;min-height:64px" data-act="ko">Kick off</button>
         <p class="muted small" style="margin:8px 0 0">The scoreboard appears and the graphics switch to the match playlist.</p>
       </div>
+      ${tableCardHtml()}
       ${ocrCardHtml()}
       ${recent.length ? `<div class="card"><h2>Recent matches</h2><ul class="list">${recent.map((r) => `
         <li><span class="main"><b>${r.venue === 'A' ? '@ ' : 'v '}${esc(r.opponent)}</b><span class="muted">${esc(fmtDate(r.date))} · ${r.events.length} goal${r.events.length === 1 ? '' : 's'} logged</span></span>
@@ -259,6 +264,7 @@
 
   function bindPreMatch(el) {
     bindOcr(el);
+    bindTable(el);
     let venue = 'H';
     el.querySelectorAll('[data-fx]').forEach((li) => { li.onclick = () => { S.pickFixture = +li.dataset.fx; el.querySelector('[data-opp]').value = ''; renderMatch(); }; });
     el.querySelectorAll('[data-venue]').forEach((b) => {
@@ -307,6 +313,187 @@
     if (!card) return;
     card.outerHTML = ocrCardHtml();
     bindOcr($('#tab-match'));
+  }
+
+
+  // ---------------- league table: status, scan, review ----------------
+  const ordinal = (n) => (n == null ? '?' : Overlay.ord ? Overlay.ord(n) : `${n}`);
+  const moveText = (c) => (!c ? '' : c.from === c.to ? `still ${ordinal(c.to)}` : `${ordinal(c.from)} → ${ordinal(c.to)}`);
+  function fmtTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return Number.isNaN(+d) ? '' : d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function tableStatusText() {
+    const t = S.table;
+    if (!t) return { pill: '', text: 'Checking…' };
+    const ts = t.tableStatus || {};
+    const ours = t.ours ? `${ordinal(t.ours.pos)} · ${t.ours.pts} pts · ${t.ours.played} played` : '';
+    if (ts.provisional) {
+      const opp = ts.change && ts.change.opponent;
+      return { pill: 'y', label: 'Provisional', text: `After full time${opp ? ` v ${opp}` : ''}. Other results this round aren't in yet: scan to confirm.`, ours };
+    }
+    if (ts.source === 'scan') return { pill: 'g', label: 'Scanned', text: `Confirmed by a scan at ${fmtTime(ts.updatedAt)}${ts.overridden ? ' (approved despite failed checks)' : ''}.`, ours };
+    return { pill: 'g', label: 'From video', text: `From the video${t.inGameDate ? ` (${fmtDate(t.inGameDate)})` : ''}.`, ours };
+  }
+
+  function ftTableLine(e) {
+    const ts = S.table && S.table.tableStatus;
+    if (ts && ts.provisional && ts.matchId === e.matchId && ts.change) {
+      return `<p style="margin:0"><span class="pill y">Table</span> Updated (provisional): ${esc(moveText(ts.change))}, ${esc(ts.change.pts)} pts.</p>`;
+    }
+    return '';
+  }
+
+  function tableCardHtml() {
+    const t = S.table;
+    const st = tableStatusText();
+    const scan = t && t.scan;
+    const busy = scan && (scan.status === 'capturing' || scan.status === 'reading');
+    const review = scan && scan.status === 'review';
+    const engine = t ? (t.claude ? 'Claude reads it' : 'read on this PC (no Claude key), then you check it') : '';
+    return `<div class="card" id="table-card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">League table</h2>${st.label ? `<span class="pill ${st.pill}">${esc(st.label)}</span>` : ''}</div>
+      ${st.ours ? `<div class="table-ours cond">${esc(clubName())} ${esc(st.ours)}</div>` : ''}
+      <p class="muted small" style="margin:4px 0 10px">${esc(st.text)}</p>
+      ${review ? `<button type="button" class="btn primary block" data-act="table-review" style="margin-bottom:10px">Review the scan (${scan.problems && scan.problems.length ? `${scan.problems.length} problem${scan.problems.length === 1 ? '' : 's'}` : 'checks pass'})</button>` : ''}
+      <div class="grid2">
+        <button type="button" class="btn" data-act="table-scan" ${busy ? 'disabled' : ''}>${busy ? (scan.status === 'capturing' ? 'Grabbing…' : 'Reading…') : 'Scan table'}</button>
+        <button type="button" class="btn" data-act="table-show">Show table</button>
+      </div>
+      ${t && !t.tableBox ? '<p class="muted small" style="margin:8px 0 0">To scan, draw the table box on /calibrate (on the PC) over FM\'s league table.</p>'
+        : `<p class="muted small" style="margin:8px 0 0">Open FM's league table, then scan (or press ctrl+alt+t on the PC): ${esc(engine)}.</p>`}
+    </div>`;
+  }
+
+  function bindTable(root) {
+    const on = (a, fn) => { const b = root.querySelector(`[data-act="${a}"]`); if (b) b.onclick = fn; };
+    on('table-scan', () => act(() => post('/table/scan', { trigger: 'panel' })).then((r) => { if (r) { S.table = { ...S.table, scan: r.scan }; refreshTableCard(); } }));
+    on('table-show', () => act(() => post('/graphics/queue', { type: 'table' }), 'Table on screen'));
+    on('table-review', () => { if (S.table && S.table.scan) openTableReview(S.table.scan); });
+  }
+
+  function refreshTableCard() {
+    const card = $('#table-card');
+    if (!card) return;
+    card.outerHTML = tableCardHtml();
+    bindTable($('#tab-match'));
+  }
+
+  const SCAN_COLS = [['pos', 'Pos'], ['team', 'Team'], ['played', 'P'], ['w', 'W'], ['d', 'D'], ['l', 'L'], ['gf', 'GF'], ['ga', 'GA'], ['gd', 'GD'], ['pts', 'Pts']];
+
+  /** Approve / edit / reject a scanned table. Changed cells are yellow, failed ones red. */
+  function openTableReview(scan) {
+    let rows = scan.rows.map((r) => ({ ...r }));
+    let problems = scan.problems || [];
+    const current = new Map((scan.current || []).map((r) => [r.team, r]));
+    const ourTeam = (scan.current || []).find((r) => r.ours)?.team;
+    const engineLabel = scan.engine === 'claude' ? 'Claude' : 'the local reader';
+
+    const probsFor = (r) => problems.filter((p) => p.team === r.team || (p.pos != null && p.pos === r.pos && p.team == null));
+    const cellClass = (r, f) => {
+      const cls = [];
+      const cur = current.get(r.team);
+      if (f !== 'team' && cur && cur[f] !== r[f]) cls.push('chg');
+      if (f === 'team' && !cur) cls.push('chg');
+      if (probsFor(r).some((p) => p.field === f || (f === 'team' && p.field === 'team'))) cls.push('bad');
+      return cls.join(' ');
+    };
+    const rowHtml = (r, i) => `<tr data-i="${i}" class="${r.team === ourTeam ? 'ours' : ''}">${SCAN_COLS.map(([f]) => `<td>${f === 'team'
+      ? `<input class="${cellClass(r, f)}" data-f="team" value="${esc(r.team)}" autocomplete="off">`
+      : `<input class="${cellClass(r, f)}" data-f="${f}" value="${esc(r[f] ?? '')}" inputmode="numeric">`}</td>`).join('')}</tr>
+      <tr class="msg" data-msg="${i}"><td colspan="10">${probsFor(r).map((p) => esc(p.message)).join(' · ')}</td></tr>`;
+    const summary = () => {
+      const blocking = problems.filter((p) => p.blocking);
+      const changed = rows.filter((r) => { const c = current.get(r.team); return !c || SCAN_COLS.some(([f]) => f !== 'team' && c[f] !== r[f]); }).length;
+      return `${problems.length ? `<ul class="problems">${problems.slice(0, 6).map((p) => `<li>${p.team ? `<b>${esc(p.team)}</b>: ` : ''}${esc(p.message)}</li>`).join('')}${problems.length > 6 ? `<li>…and ${problems.length - 6} more</li>` : ''}</ul>` : '<p class="ok-line">Every check passes.</p>'}
+        <p class="muted small" style="margin:0 0 8px">${changed} team${changed === 1 ? '' : 's'} changed since the current table.${blocking.length ? ' Fix the red team names or unreadable numbers before approving.' : ''}</p>`;
+    };
+
+    const body = `
+      ${scan.note ? `<p class="note">${esc(scan.note)}</p>` : ''}
+      <p class="muted small" style="margin:0 0 8px">Read by ${esc(engineLabel)}. Tap a cell to fix it; the checks run again as you type.</p>
+      <div data-summary>${summary()}</div>
+      ${scan.hasImage ? `<img class="scan-img" src="/api/table/scan/image?t=${encodeURIComponent(scan.updatedAt || scan.id)}" alt="What was scanned" data-zoom>` : ''}
+      <div class="scan-wrap"><table class="scan-grid"><thead><tr>${SCAN_COLS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(rowHtml).join('')}</tbody></table></div>
+      <div class="legend muted small"><span class="chg">changed</span> <span class="bad">fails a check</span></div>
+      <div class="grid2" style="margin-top:12px">
+        <button type="button" class="btn" data-reject>Reject</button>
+        <button type="button" class="btn primary" data-approve>${problems.length ? 'Approve anyway' : 'Approve'}</button>
+      </div>`;
+
+    openSheet('Check the scanned table', body, (sh) => {
+      const img = sh.querySelector('[data-zoom]');
+      if (img) img.onclick = () => img.classList.toggle('zoom');
+      let timer = null;
+      const paint = () => {
+        sh.querySelectorAll('tr[data-i]').forEach((tr) => {
+          const r = rows[+tr.dataset.i];
+          tr.querySelectorAll('input').forEach((inp) => { inp.className = cellClass(r, inp.dataset.f); });
+          sh.querySelector(`[data-msg="${tr.dataset.i}"] td`).textContent = probsFor(r).map((p) => p.message).join(' · ');
+        });
+        sh.querySelector('[data-summary]').innerHTML = summary();
+        sh.querySelector('[data-approve]').textContent = problems.length ? 'Approve anyway' : 'Approve';
+      };
+      const recheck = async () => {
+        try {
+          const res = await post(`/table/scan/${scan.id}/check`, { rows });
+          // Keep what's being typed; take snapped team names only for inputs not in focus.
+          res.rows.forEach((r, i) => {
+            if (!rows[i]) return;
+            const focused = document.activeElement && document.activeElement.closest(`tr[data-i="${i}"]`);
+            if (!focused && r.team !== rows[i].team) {
+              rows[i].team = r.team;
+              const inp = sh.querySelector(`tr[data-i="${i}"] input[data-f="team"]`);
+              if (inp) inp.value = r.team;
+            }
+          });
+          problems = res.problems;
+          paint();
+        } catch (e) { toast(e.message, { error: true }); }
+      };
+      sh.querySelectorAll('tr[data-i] input').forEach((inp) => {
+        inp.oninput = () => {
+          const r = rows[+inp.closest('tr').dataset.i];
+          const f = inp.dataset.f;
+          r[f] = f === 'team' ? inp.value : (inp.value.trim() === '' ? null : Number(inp.value));
+          clearTimeout(timer);
+          timer = setTimeout(recheck, 400);
+        };
+      });
+      sh.querySelector('[data-reject]').onclick = async () => {
+        const r = await act(() => post(`/table/scan/${scan.id}/reject`), 'Scan rejected: table unchanged');
+        if (r) closeSheet();
+      };
+      sh.querySelector('[data-approve]').onclick = async () => {
+        clearTimeout(timer);
+        try {
+          const r = await post(`/table/scan/${scan.id}/approve`, { rows });
+          closeSheet();
+          toast(r.scan.change ? `Table updated: ${moveText(r.scan.change)}` : 'Table updated');
+        } catch (e) {
+          if (e.problems && e.problems.length) { problems = e.problems; paint(); }
+          toast(e.message, { error: true, ms: 5000 });
+        }
+      };
+    });
+  }
+
+  function onTableScan(scan) {
+    const prev = S.table && S.table.scan;
+    S.table = { ...(S.table || {}), scan };
+    refreshTableCard();
+    if (!scan || (prev && prev.id === scan.id && prev.status === scan.status)) return;
+    if (scan.status === 'capturing') toast('Scanning the table…');
+    else if (scan.status === 'reading') toast(scan.engine === 'claude' ? 'Claude is reading the table…' : 'Reading the table…');
+    else if (scan.status === 'applied' && !(prev && prev.status === 'review')) toast(scan.change ? `Table updated: ${moveText(scan.change)}` : 'Table updated');
+    else if (scan.status === 'error') toast(scan.error || 'The scan failed', { error: true, ms: 6000 });
+    else if (scan.status === 'review') {
+      if ($('#sheet').classList.contains('hidden')) openTableReview(scan);
+      else toast('Table scan ready to check', { action: { label: 'Review', run: () => openTableReview(scan) } });
+    }
   }
 
   /**
@@ -377,8 +564,8 @@
   }
 
   async function loadMatch() {
-    const [cur, fx, lg, ocr] = await Promise.all([get('/match/current'), get('/match/fixtures'), get('/match/log'), get('/ocr/status')]);
-    S.match = cur.match; S.entry = cur.entry; S.fixtures = fx.fixtures || []; S.recent = lg.matches || []; S.ocr = ocr;
+    const [cur, fx, lg, ocr, table] = await Promise.all([get('/match/current'), get('/match/fixtures'), get('/match/log'), get('/ocr/status'), get('/table/status')]);
+    S.match = cur.match; S.entry = cur.entry; S.fixtures = fx.fixtures || []; S.recent = lg.matches || []; S.ocr = ocr; S.table = table;
     if (S.pickFixture >= S.fixtures.length) S.pickFixture = 0;
   }
 
@@ -885,6 +1072,8 @@
     }
     if (m.event && m.event.side === 'us' && m.event.pending) goalPrompt(m.event);
   });
+  Overlay.on('tableScan', (m) => onTableScan(m.scan));
+  Overlay.on('table', (m) => { S.table = { ...(S.table || {}), ...m.status }; refreshTableCard(); });
   Overlay.on('ocrFullTime', () => {
     toast('Full time detected', { action: { label: 'Save full time', run: () => act(() => post('/match/end'), 'Full time saved') } });
   });
@@ -894,7 +1083,7 @@
       if (ch.includes('snapshot') || ch.includes('xi')) { S.squad = (await get('/squad')).players; }
       if (ch.includes('xi') || ch.includes('snapshot')) await loadXi();
       if (ch.includes('facts') || ch.includes('settings') || ch.includes('config')) await loadFacts();
-      if (ch.includes('snapshot')) { await loadReview(); const fx = await get('/match/fixtures'); S.fixtures = fx.fixtures; }
+      if (ch.includes('snapshot')) { await loadReview(); const fx = await get('/match/fixtures'); S.fixtures = fx.fixtures; S.table = { ...(S.table || {}), ...(await get('/table/status')) }; }
     } catch (e) { /* ignore */ }
     if ($('#sheet').classList.contains('hidden')) render();
   });

@@ -7,23 +7,8 @@ const { PERIODS } = require('./match/state');
 const { xiFromTactics, validateXi, changeFormation, normaliseXi, PRESETS } = require('./xi');
 const { SLOTS } = require('./lib/formations');
 const { applyEdit, checkEdit, describeEdit, EditError } = require('./edit');
-const { generateFacts } = require('./facts');
 const { makeShortNames } = require('./facts/util');
-const { loadHistory } = require('./lib/history');
-
-const EDIT_LOG_MAX = 200;
-
-/** Regenerate facts.json from the current snapshot, keeping Claude's flavour lines. */
-function regenerateFacts(store) {
-  const facts = generateFacts(store.snapshot, loadHistory(store.path('history')), { config: store.config });
-  const flavour = (store.factsDoc.facts || []).filter((f) => f.source === 'claude-flavour');
-  store.writeData('facts', {
-    generatedAt: new Date().toISOString(),
-    inGameDate: store.snapshot?.meta?.inGameDate || null,
-    facts: [...facts, ...flavour],
-  });
-  return facts.length;
-}
+const { createSnapshotSaver, regenerateFacts, logEdit } = require('./snapshotSaver');
 
 /**
  * @param {object} d
@@ -161,18 +146,7 @@ function controlRoutes({ store, ticker, broadcast, matchOps }) {
     });
   });
 
-  const saveSnapshot = (before, after, entry) => {
-    store.saveState('stream-data.prev', before);
-    store.writeData('snapshot', after);
-    const edits = store.readState('edits', []) || [];
-    edits.push({ at: new Date().toISOString(), ...entry });
-    store.saveState('edits', edits.slice(-EDIT_LOG_MAX));
-    let factCount = null;
-    try { factCount = regenerateFacts(store); } catch (e) { /* facts are a bonus; the edit still stands */ }
-    ticker.refresh();
-    broadcast('data', { changed: ['snapshot', 'facts'] });
-    return factCount;
-  };
+  const saveSnapshot = createSnapshotSaver({ store, ticker, broadcast });
 
   r.post('/data/edit', wrap((req, res) => {
     const edit = req.body || {};
@@ -191,9 +165,7 @@ function controlRoutes({ store, ticker, broadcast, matchOps }) {
     const before = store.snapshot;
     store.writeData('snapshot', prev);
     store.saveState('stream-data.prev', null);
-    const edits = store.readState('edits', []) || [];
-    edits.push({ at: new Date().toISOString(), section: 'revert', key: null, summary: 'Reverted the last edit' });
-    store.saveState('edits', edits.slice(-EDIT_LOG_MAX));
+    logEdit(store, { section: 'revert', key: null, summary: 'Reverted the last edit' });
     try { regenerateFacts(store); } catch (e) { /* keep going */ }
     ticker.refresh();
     broadcast('data', { changed: ['snapshot', 'facts'] });

@@ -2,6 +2,7 @@
 // Sanity checks for a merged snapshot. Each problem becomes a flag; nothing is "fixed" here.
 
 const { validate: schemaValidate } = require('../schema');
+const { validateTable, problemPath } = require('./table');
 
 const COUNTING = ['goals', 'assists', 'apps', 'subApps', 'mins', 'pom', 'cleanSheets'];
 const CLUB_COUNTING = ['played', 'w', 'd', 'l', 'gf', 'ga'];
@@ -9,21 +10,9 @@ const CLUB_COUNTING = ['played', 'w', 'd', 'l', 'gf', 'ga'];
 function validateSnapshot(s, previous, flag) {
   for (const err of schemaValidate(s)) flag('schema', err, 'Snapshot does not match the schema', null, 'error');
 
-  // League table arithmetic and ordering.
+  // League table arithmetic and ordering (shared with table scans).
   const t = s.table || [];
-  t.forEach((r, i) => {
-    const at = `table.${r.pos}(${r.team})`;
-    if ([r.w, r.d, r.l, r.pts, r.played].some((v) => typeof v !== 'number')) {
-      flag(at, r, 'Table row has unreadable numbers', null, 'error');
-      return;
-    }
-    if (r.pts !== 3 * r.w + r.d) flag(`${at}.pts`, { pts: r.pts, w: r.w, d: r.d }, `Points ${r.pts} ≠ 3×${r.w} + ${r.d} = ${3 * r.w + r.d} (deduction, or a misread?)`, null, 'error');
-    if (r.played !== r.w + r.d + r.l) flag(`${at}.played`, { played: r.played, w: r.w, d: r.d, l: r.l }, `Played ${r.played} ≠ W+D+L ${r.w + r.d + r.l}`, null, 'error');
-    if (typeof r.gf === 'number' && typeof r.ga === 'number' && typeof r.gd === 'number' && r.gd !== r.gf - r.ga) flag(`${at}.gd`, r.gd, `GD ${r.gd} ≠ ${r.gf} − ${r.ga}`, null, 'error');
-    if (r.pos !== i + 1) flag(at, r.pos, `Table positions are not 1..N without gaps (expected ${i + 1})`, null, 'error');
-    if (i > 0 && t[i - 1].pts < r.pts) flag(at, r.pts, `Has more points than the team above (${t[i - 1].team}, ${t[i - 1].pts})`, null, 'error');
-    if (r.form && r.form.length > 6) flag(`${at}.form`, r.form, 'Form has more than 6 entries', null);
-  });
+  for (const p of validateTable(t, { size: null })) flag(problemPath(p), p.value, p.message, null, p.severity);
   if (t.length && t.length !== 22) flag('table', t.length, `Expected 22 teams in the Second Division table, read ${t.length}`, null, 'warn');
 
   // Squad: no negative stats, plausible ranges.
@@ -89,4 +78,4 @@ function validateSnapshot(s, previous, flag) {
   }
 }
 
-module.exports = { validateSnapshot };
+module.exports = { validateSnapshot, validateTable };
