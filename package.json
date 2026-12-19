@@ -1,0 +1,20 @@
+{
+  "name": "els-tricolors-stream",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local FM27 stream overlays, control panel and save hub for FC Andorra",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "doctor": "node scripts/doctor.js",
+    "setup": "node scripts/doctor.js --setup",
+    "frames": "node scripts/py.js scripts/frames.py"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  }
+}

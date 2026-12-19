@@ -1,0 +1,4 @@
+numpy
+opencv-python-headless
+rapidocr_onnxruntime
+mss

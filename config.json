@@ -1,0 +1,30 @@
+{
+  "port": 3030,
+  "club": {
+    "name": "F.C. Andorra",
+    "aliases": ["FC Andorra", "F.C. Andorra", "Andorra"],
+    "nickname": "Els Tricolors",
+    "competition": "Second Division",
+    "currency": "USD",
+    "dateOrder": "MDY",
+    "colours": { "primary": "#0B1F4B", "secondary": "#FFD100", "accent": "#D52B1E", "text": "#FFFFFF" }
+  },
+  "twitch": { "channel": "", "botUsername": "" },
+  "ocr": {
+    "enabled": true,
+    "monitor": 1,
+    "intervalMs": 1000,
+    "confirmReads": 2,
+    "minConfidence": 0.6,
+    "anchorThreshold": 0.7,
+    "regions": { "homeScore": null, "awayScore": null, "clock": null, "anchor": null }
+  },
+  "match": { "autoCelebrate": false },
+  "cooldowns": { "chantGlobalSec": 20, "chantPerPlayerSec": 90, "statsSec": 30 },
+  "facts": { "flavour": true, "tickerSec": 15 },
+  "layout": {
+    "safeZones": [ { "name": "webcam", "x": 0, "y": 700, "w": 520, "h": 380 } ],
+    "stage": { "anchor": "bottom-right", "margin": 48 }
+  },
+  "hub": { "publicUrl": "" }
+}

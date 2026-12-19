@@ -1,0 +1,101 @@
+{
+  "source": "video",
+  "formation": "3-4-1-2",
+  "tacticName": "fc andorra 3-3-2-2 route one 203132",
+  "xi": [
+    {
+      "slot": "STCL",
+      "playerId": "luis-lima",
+      "name": "Luis Lima"
+    },
+    {
+      "slot": "STCR",
+      "playerId": "joan-arnal",
+      "name": "Joan Arnal"
+    },
+    {
+      "slot": "AMCL",
+      "playerId": "javi-hernandez",
+      "name": "Javi Hernández"
+    },
+    {
+      "slot": "MCR",
+      "playerId": "wassim-slama",
+      "name": "Wassim Slama"
+    },
+    {
+      "slot": "WBL",
+      "playerId": "stefield-kombilla",
+      "name": "Stefield Kombilla"
+    },
+    {
+      "slot": "DMC",
+      "playerId": "efe-akman",
+      "name": "Efe Akman"
+    },
+    {
+      "slot": "WBR",
+      "playerId": "morad-el-bakhtaoui",
+      "name": "Morad El Bakhtaoui"
+    },
+    {
+      "slot": "DCL",
+      "playerId": "ilan-gubijan",
+      "name": "Ilan Gubijan"
+    },
+    {
+      "slot": "DC",
+      "playerId": "jairo-cruz",
+      "name": "Jairo Cruz"
+    },
+    {
+      "slot": "DCR",
+      "playerId": "renzo-giampaoli",
+      "name": "Renzo Giampaoli"
+    },
+    {
+      "slot": "GK",
+      "playerId": "federico-varese",
+      "name": "Federico Varese"
+    }
+  ],
+  "subs": [
+    {
+      "playerId": "kilian-olivar",
+      "name": "Kilian Olivar"
+    },
+    {
+      "playerId": "adrian-saenz",
+      "name": "Adrián Sáenz"
+    },
+    {
+      "playerId": "david-fuentes",
+      "name": "David Fuentes"
+    },
+    {
+      "playerId": "quentin-ndjantou",
+      "name": "Quentin Ndjantou"
+    },
+    {
+      "playerId": "marcelo-weigandt",
+      "name": "Marcelo Weigandt"
+    },
+    {
+      "playerId": "marc-bombardo",
+      "name": "Marc Bombardó"
+    },
+    {
+      "playerId": "andre",
+      "name": "André"
+    },
+    {
+      "playerId": "simon-gabriel",
+      "name": "Šimon Gabriel"
+    },
+    {
+      "playerId": "vitor-almeida",
+      "name": "Vítor Almeida"
+    }
+  ],
+  "updatedAt": "2026-12-19T21:20:56.739Z"
+}

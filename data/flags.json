@@ -1,0 +1,5562 @@
+[
+  {
+    "path": "squad.Morad El Bakhtaoui.*",
+    "value": null,
+    "reason": "row partly clipped by the table edge (top)",
+    "frame": "frames/f002_t0002.70.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(bottom row).*",
+    "value": null,
+    "reason": "row clipped by the table edge; only a sliver visible, values not legible (bottom)",
+    "frame": "frames/f002_t0002.70.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(top row).*",
+    "value": null,
+    "reason": "row clipped by the table edge; only a sliver visible, values not legible (top)",
+    "frame": "frames/f003_t0002.80.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh.*",
+    "value": null,
+    "reason": "row partly clipped by the table edge (bottom)",
+    "frame": "frames/f003_t0002.80.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(top row).*",
+    "value": null,
+    "reason": "row clipped by the table edge; only a sliver visible, values not legible (top)",
+    "frame": "frames/f004_t0003.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Nicholas Opoku.*",
+    "value": null,
+    "reason": "row partly clipped by the table edge (bottom)",
+    "frame": "frames/f004_t0003.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 1 (Selection S4, Best R... CHF).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 1 (Selection S4, Best R... CHF).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 2 (Selection DM, Best R... DLP).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 2 (Selection DM, Best R... DLP).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 3 (Selection M (C), Best R... AM).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 3 (Selection M (C), Best R... AM).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 4 (Selection S7, Best R... AP).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 4 (Selection S7, Best R... AP).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 5 (Selection AM (C), Best R... AM).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 5 (Selection AM (C), Best R... AM).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 6 (Selection GK, Best R... GK).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 6 (Selection GK, Best R... GK).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 7 (Selection WB (R), Best R... IFB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 7 (Selection WB (R), Best R... IFB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 8 (Selection S6, Best R... NCB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 8 (Selection S6, Best R... NCB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 9 (Selection D (C), Best R... NCB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 9 (Selection D (C), Best R... NCB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 10 (Selection D (C), Best R... BCB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 10 (Selection D (C), Best R... BCB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 11 (Selection S8, Best R... CB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 11 (Selection S8, Best R... CB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 12 (Selection D (C), Best R... NCB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 12 (Selection D (C), Best R... NCB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 13 (Selection S10, Best R... WB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 13 (Selection S10, Best R... WB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 14 (Selection S11, Best R... DM).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 14 (Selection S11, Best R... DM).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 15 (Selection WB (L), Best R... WFD).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 15 (Selection WB (L), Best R... WFD).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 16 (Selection -, Best R... WB).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 16 (Selection -, Best R... WB).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 17 (Selection ST (C), Best R... WFD).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 17 (Selection ST (C), Best R... WFD).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 18 (Selection ST (C), Best R... TF).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 18 (Selection ST (C), Best R... TF).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 19 (Selection S12, Best R... TF).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 19 (Selection S12, Best R... TF).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 20 (Selection S1, Best R... GK).Player",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 20 (Selection S1, Best R... GK).Age",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Player",
+    "value": null,
+    "reason": "top edge of the name partly covered by the dropdown menu; still legible",
+    "frame": "frames/f006_t0004.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 1.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 2.Player,Ability,Potential,Salary,Expires",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 4.Player,Ability,Potential,Salary,Expires,Nation",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 5.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 6.Player,Age,Best Pos,Transfer Value,Ability,Potential,Apps,Goals,Assists,xG,xA,Shut...,PoM,Pas %,Tck C,Key,Drb,Salary,Expires,Nation,Position",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 7.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 8.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 9.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 10.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 11.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 12.Player,Best Pos,Ability,Potential,Goals,xG,xA,Shut...,PoM,Pas %,Tck C,Key,Drb,Salary",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 13.Player,Age,Best Pos,Transfer Value,Ability,Potential,Apps,Goals,Assists,xG,xA,Shut...,PoM,Pas %,Tck C,Key,Drb,Salary,Expires,Nation,Position",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 14.Player,Best Pos,Ability,Potential,Goals,xG,xA,Shut...,PoM,Pas %,Tck C,Key,Drb,Salary",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 15.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 17.Player,Best Pos,Ability,Potential,Goals,xG,xA,Shut...,PoM,Pas %,Tck C,Key,Drb,Salary",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 18.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 19.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 20.Player,Best Pos,Ability,Potential,Goals,xG,xA,Shut...,PoM,Pas %,Tck C,Key,Drb,Salary",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row 21.Player",
+    "value": null,
+    "reason": "view still loading in this frame: cells blank (player name/photo not rendered); Inf blank may also be unrendered",
+    "frame": "frames/f007_t0006.17.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(bottom row).*",
+    "value": null,
+    "reason": "row clipped by the table edge; only a sliver visible, values not legible (bottom)",
+    "frame": "frames/f008_t0007.88.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Wassim Slama.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Javi Hernández.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Joan Arnal.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Luis Lima.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kilian Olivar.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Adrián Sáenz.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.David Fuentes.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Quentin Ndjanto….Player",
+    "value": null,
+    "reason": "name cut off by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Quentin Ndjanto….Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigan….Player",
+    "value": null,
+    "reason": "name cut off by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigan….Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marc Bombardó.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.André.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Šimon Gabriel.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Vítor Almeida.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Tuur Rommens.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kwasi Sibo.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Jeff Ekhator.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Nicholas Opoku.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Felipe Amaya.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Merchas Doski.Age,Best Pos,Transfer Value",
+    "value": null,
+    "reason": "hidden by open view dropdown menu",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row above Wassim Slama)",
+    "value": null,
+    "reason": "row clipped at top of table, unreadable; not included",
+    "frame": "frames/f012_t0013.93.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row above Stefield Kombilla)",
+    "value": null,
+    "reason": "row clipped at top of table, unreadable; not included",
+    "frame": "frames/f013_t0014.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row below Merchas Doski)",
+    "value": null,
+    "reason": "row clipped at bottom of table, unreadable; not included",
+    "frame": "frames/f013_t0014.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row below Tuur Rommens)",
+    "value": null,
+    "reason": "row clipped at bottom of table, unreadable; not included",
+    "frame": "frames/f014_t0015.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row below Tuur Rommens)",
+    "value": null,
+    "reason": "row clipped at bottom of table, unreadable; not included",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Fe….Player",
+    "value": null,
+    "reason": "name covered by open F.C. Andorra U19s dropdown menu; only 'Fe' visible (row GK)",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Fe….Apps",
+    "value": null,
+    "reason": "covered by open dropdown menu",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Re….Player",
+    "value": null,
+    "reason": "name covered by open F.C. Andorra U19s dropdown menu; only 'Re' visible (row D (C))",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Re….Apps",
+    "value": null,
+    "reason": "covered by open dropdown menu",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Jo….Player",
+    "value": null,
+    "reason": "name covered by open F.C. Andorra U19s dropdown menu; only 'Jo' visible (row D (C))",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Jo….Apps",
+    "value": null,
+    "reason": "covered by open dropdown menu",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Ila….Player",
+    "value": null,
+    "reason": "name covered by open F.C. Andorra U19s dropdown menu; only 'Ila' visible (row D (C))",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Ila….Apps",
+    "value": null,
+    "reason": "covered by open dropdown menu",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.M….Player",
+    "value": null,
+    "reason": "name covered by open F.C. Andorra U19s dropdown menu; only 'M' visible (row WB (R))",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.M….Apps",
+    "value": null,
+    "reason": "covered by open dropdown menu",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row below Tuur Rommens)",
+    "value": null,
+    "reason": "row clipped at bottom of table, unreadable; not included",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row GK.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row D (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row D (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row D (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row WB (R).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row DM.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row WB (L).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row M (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row AM (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row ST (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row ST (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S1.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S2.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S3.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S4.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S5.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S6.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S7.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S8.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S9.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…uur Rommens.Player",
+    "value": null,
+    "reason": "first letter partly covered by open view menu",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row below Tuur Rommens)",
+    "value": null,
+    "reason": "row clipped at bottom of table, unreadable; not included",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row GK.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row D (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row D (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row D (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row WB (R).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row DM.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row WB (L).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row M (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row AM (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row ST (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row ST (C).Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S1.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S2.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S3.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S4.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S5.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S6.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S7.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S8.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S9.Player",
+    "value": null,
+    "reason": "name covered by open view-selection menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…uur Rommens.Player",
+    "value": null,
+    "reason": "first letter partly covered by open view menu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S4.Apps/Yel/Red/Fouls/MLG",
+    "value": null,
+    "reason": "covered by Custom Views submenu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S5.Apps/Yel/Red/Fouls/MLG",
+    "value": null,
+    "reason": "covered by Custom Views submenu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S6.Apps/Yel/Red/Fouls/MLG",
+    "value": null,
+    "reason": "covered by Custom Views submenu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S7.Apps/Yel/Red/Fouls/MLG",
+    "value": null,
+    "reason": "covered by Custom Views submenu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S8.Apps/Yel/Red/Fouls/MLG",
+    "value": null,
+    "reason": "covered by Custom Views submenu",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row below Tuur Rommens)",
+    "value": null,
+    "reason": "row clipped at bottom of table, unreadable; not included",
+    "frame": "frames/f018_t0019.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row above Wassim Slama)",
+    "value": null,
+    "reason": "row clipped at top of table, unreadable; not included",
+    "frame": "frames/f019_t0020.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row above Wassim Slama)",
+    "value": null,
+    "reason": "row clipped at top of table, unreadable; not included",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row M (C).Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row AM (C).Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row ST (C).Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row ST (C).Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S1.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S2.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S3.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S4.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S5.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S6.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S7.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S8.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S9.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S10.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S11.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row S12.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row None.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row -.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row -.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.row -.Player/Drb/90",
+    "value": null,
+    "reason": "covered by open view-selection menu",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.columns.Player/Drb/90",
+    "value": null,
+    "reason": "column headers covered by open menu; names taken from the same view in other frames",
+    "frame": "frames/f020_t0021.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row above Wassim Slama)",
+    "value": null,
+    "reason": "row clipped at top of table, unreadable; not included",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Wassim Slama.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Javi Hernández.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Joan Arnal.Potential",
+    "value": null,
+    "reason": "4 gold stars recorded; white (range) stars extend to 5",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Joan Arnal.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Luis Lima.Potential",
+    "value": null,
+    "reason": "4 gold stars recorded; white (range) stars extend to 5",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Luis Lima.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kilian Olivar.Potential",
+    "value": null,
+    "reason": "4 gold stars recorded; white (range) stars extend to 5",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kilian Olivar.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Adrián Sáenz.Potential",
+    "value": null,
+    "reason": "3 gold stars recorded; white (range) stars extend to 4",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.David Fuentes.Potential",
+    "value": null,
+    "reason": "3.5 gold stars recorded; white (range) stars extend to 4.5",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.David Fuentes.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Quentin Ndjantou.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Transfer Value",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Expires",
+    "value": null,
+    "reason": "expiry icon shown in red",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marc Bombardó.Transfer Value",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marc Bombardó.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.André.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Šimon Gabriel.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Vítor Almeida.Potential",
+    "value": null,
+    "reason": "3 gold stars recorded; white (range) stars extend to 4",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Vítor Almeida.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Tuur Rommens.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kwasi Sibo.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kwasi Sibo.Expires",
+    "value": null,
+    "reason": "expiry icon shown in red",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Nicholas Opoku.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Nicholas Opoku.Expires",
+    "value": null,
+    "reason": "expiry icon shown in red",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Potential",
+    "value": null,
+    "reason": "2.5 gold stars recorded; white (range) stars extend to 3.5",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Transfer Value",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Felipe Amaya.Potential",
+    "value": null,
+    "reason": "2 gold stars recorded; white (range) stars extend to 3",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Merchas Doski.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh.Potential",
+    "value": null,
+    "reason": "3.5 gold stars recorded; white (range) stars extend to 4.5",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.*.Expires",
+    "value": null,
+    "reason": "all expiry dates truncated to '6/30/20…' on screen",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh",
+    "value": null,
+    "reason": "row partly clipped at bottom of table",
+    "frame": "frames/f022_t0031.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(row above Wassim Slama)",
+    "value": null,
+    "reason": "row clipped at top of table, unreadable; not included",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.(frame)",
+    "value": null,
+    "reason": "mid-transition: squad table faded over the Portal overview screen; values read through the overlay",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Wassim Slama.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Javi Hernández.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Joan Arnal.Potential",
+    "value": null,
+    "reason": "4 gold stars recorded; white (range) stars extend to 5",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Joan Arnal.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Luis Lima.Potential",
+    "value": null,
+    "reason": "4 gold stars recorded; white (range) stars extend to 5",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Luis Lima.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kilian Olivar.Potential",
+    "value": null,
+    "reason": "4 gold stars recorded; white (range) stars extend to 5",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kilian Olivar.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Adrián Sáenz.Potential",
+    "value": null,
+    "reason": "3 gold stars recorded; white (range) stars extend to 4",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.David Fuentes.Potential",
+    "value": null,
+    "reason": "3.5 gold stars recorded; white (range) stars extend to 4.5",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.David Fuentes.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Quentin Ndjantou.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Transfer Value",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marcelo Weigandt.Expires",
+    "value": null,
+    "reason": "expiry icon shown in red",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marc Bombardó.Transfer Value",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Marc Bombardó.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.André.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Šimon Gabriel.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Vítor Almeida.Potential",
+    "value": null,
+    "reason": "3 gold stars recorded; white (range) stars extend to 4",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Vítor Almeida.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Tuur Rommens.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kwasi Sibo.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Kwasi Sibo.Expires",
+    "value": null,
+    "reason": "expiry icon shown in red",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Nicholas Opoku.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Nicholas Opoku.Expires",
+    "value": null,
+    "reason": "expiry icon shown in red",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Potential",
+    "value": null,
+    "reason": "2.5 gold stars recorded; white (range) stars extend to 3.5",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Transfer Value",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Gabriel Prieto.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Felipe Amaya.Potential",
+    "value": null,
+    "reason": "2 gold stars recorded; white (range) stars extend to 3",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Merchas Doski.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh.Potential",
+    "value": null,
+    "reason": "3.5 gold stars recorded; white (range) stars extend to 4.5",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh.Salary",
+    "value": null,
+    "reason": "truncated on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.*.Expires",
+    "value": null,
+    "reason": "all expiry dates truncated to '6/30/20…' on screen",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh",
+    "value": null,
+    "reason": "row partly clipped at bottom of table",
+    "frame": "frames/f023_t0032.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leagueTable.pos 2-22.team",
+    "value": null,
+    "reason": "Team names not rendered yet in this frame (only badges shown); only Cartagena visible",
+    "frame": "frames/f026_t0034.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leagueTable.pos 2-20,22.form",
+    "value": null,
+    "reason": "Form icons not rendered yet in this frame (empty boxes)",
+    "frame": "frames/f026_t0034.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leagueTable.results[3].home",
+    "value": null,
+    "reason": "Name truncated on screen as 'Barcelona…'",
+    "frame": "frames/f026_t0034.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leagueTable.predicted",
+    "value": null,
+    "reason": "Predicted League Table panel only shows top 2 rows (scrollable)",
+    "frame": "frames/f026_t0034.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leagueTable.results[3].home",
+    "value": null,
+    "reason": "Name truncated on screen as 'Barcelona…'",
+    "frame": "frames/f027_t0039.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leagueTable.predicted",
+    "value": null,
+    "reason": "Predicted League Table panel only shows top 2 rows (scrollable)",
+    "frame": "frames/f027_t0039.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.label",
+    "value": null,
+    "reason": "OCR labelled this fixtures; it is Squad > First Team players list with the Squad dropdown menu open (menu shows 'Fixture Schedule' entry)",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.view",
+    "value": null,
+    "reason": "view dropdown name partly hidden by the open menu; only '…eral Info' visible",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.columns.Player",
+    "value": null,
+    "reason": "Player column header hidden by the open dropdown menu; column key assumed. First column header printed as 'Picked', stored as Selection per spec",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…ssim Slama.Player",
+    "value": null,
+    "reason": "first part of name hidden by dropdown menu",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…ssim Slama.Inf",
+    "value": null,
+    "reason": "tag partly hidden by dropdown menu; only 'IP' visible",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…i Hernández.Player",
+    "value": null,
+    "reason": "first part of name hidden by dropdown menu",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…i Hernández.Inf",
+    "value": null,
+    "reason": "area partly hidden by dropdown menu; no tag visible",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…n Arnal.Player",
+    "value": null,
+    "reason": "first part of name hidden by dropdown menu",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…n Arnal.Inf",
+    "value": null,
+    "reason": "tag partly hidden by dropdown menu; only 'Ft' visible",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…s Lima.Player",
+    "value": null,
+    "reason": "first part of name hidden by dropdown menu",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.…s Lima.Inf",
+    "value": null,
+    "reason": "tag partly hidden by dropdown menu; only 'Sp' visible",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Potential",
+    "value": null,
+    "reason": "Potential value = gold stars only. Extra white/grey (range) stars shown: Arnal +1, Lima +1, Olivar +1, Sáenz +1, Fuentes +1 (two half-white), Almeida +1, Prieto +1 (two half-white), Amaya +1, Knysh +1 (two half-white)",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Roman Knysh",
+    "value": null,
+    "reason": "bottom row partly clipped by the list edge",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Expires",
+    "value": null,
+    "reason": "all expiry dates truncated on screen to '6/30/20...'",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.label",
+    "value": null,
+    "reason": "OCR labelled this fixtures; it is Second Division > Stats > Team Stats with the Portal > Calendar menu open (submenu shows 'Fixture Schedule')",
+    "frame": "frames/f163_t0236.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.category",
+    "value": null,
+    "reason": "heading partly hidden by menu (only '…Year' visible); taken from the selected sidebar card 'Salary Per Year'",
+    "frame": "frames/f163_t0236.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.columns.Pos",
+    "value": null,
+    "reason": "Pos column header hidden by menu",
+    "frame": "frames/f163_t0236.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.Espanyol.rank",
+    "value": null,
+    "reason": "rank cell hidden by the open menu",
+    "frame": "frames/f163_t0236.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar",
+    "value": null,
+    "reason": "a top card is partly hidden ('per ga…', 'Vallecan…'); group heading 'Attendances' partly covered by menu",
+    "frame": "frames/f163_t0236.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "bottom row (20th) clipped by list edge; team and values unreadable",
+    "frame": "frames/f163_t0236.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "fixtures.Sat 29 Nov 2031",
+    "value": null,
+    "reason": "top row partly clipped by the list header",
+    "frame": "frames/f168_t0238.57.png",
+    "severity": "trace"
+  },
+  {
+    "path": "fixtures.Sat 21 Feb 2032",
+    "value": null,
+    "reason": "bottom row clipped by the list edge; text only half visible",
+    "frame": "frames/f168_t0238.57.png",
+    "severity": "trace"
+  },
+  {
+    "path": "fixtures.Sun 9 Nov 2031",
+    "value": null,
+    "reason": "top row slightly clipped by the list header",
+    "frame": "frames/f169_t0238.80.png",
+    "severity": "trace"
+  },
+  {
+    "path": "fixtures.Sun 1 Feb 2032",
+    "value": null,
+    "reason": "bottom row clipped by the list edge; text only half visible",
+    "frame": "frames/f169_t0238.80.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.player",
+    "value": null,
+    "reason": "names truncated on screen: F. Vare…, R. Gia…, I. Gubij…, M. El B…, Efe Ak…, S. Kom…, W. Sla…, J. Hern…, D. Fuen…, Q. Ndja…, M. Wei…",
+    "frame": "frames/f176_t0247.12.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.S. Kom….positions",
+    "value": null,
+    "reason": "truncated on screen: D/WB/M/AM (…",
+    "frame": "frames/f176_t0247.12.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.subs.S3.name",
+    "value": null,
+    "reason": "truncated on screen: Fue…",
+    "frame": "frames/f176_t0247.12.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.inf",
+    "value": null,
+    "reason": "status tags rendered faintly (screen still loading); read as shown",
+    "frame": "frames/f176_t0247.12.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows (below S5)",
+    "value": null,
+    "reason": "partly visible row at bottom of table, clipped and unreadable",
+    "frame": "frames/f176_t0247.12.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.pitch.x/y",
+    "value": null,
+    "reason": "rough estimates of card positions",
+    "frame": "frames/f176_t0247.12.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.player",
+    "value": null,
+    "reason": "names truncated on screen: F. Vare…, R. Gia…, I. Gubij…, M. El B…, Efe Ak…, S. Kom…, W. Sla…, J. Hern…, D. Fuen…, Q. Ndja…, M. Wei…",
+    "frame": "frames/f177_t0248.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.S. Kom….positions",
+    "value": null,
+    "reason": "truncated on screen: D/WB/M/AM (…",
+    "frame": "frames/f177_t0248.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.subs.S3.name",
+    "value": null,
+    "reason": "truncated on screen: Fue…",
+    "frame": "frames/f177_t0248.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows (below S5)",
+    "value": null,
+    "reason": "partly visible row at bottom of table, clipped and unreadable",
+    "frame": "frames/f177_t0248.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.pitch.x/y",
+    "value": null,
+    "reason": "rough estimates of card positions",
+    "frame": "frames/f177_t0248.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.player",
+    "value": null,
+    "reason": "names truncated on screen: I. Gubij…, M. El B…, Efe Ak…, S. Kom…, W. Sla…, J. Hern…, D. Fuen…, Q. Ndja…, M. Wei…, M. Bo…, Š. Gabr…",
+    "frame": "frames/f178_t0249.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.S. Kom….positions",
+    "value": null,
+    "reason": "truncated on screen: D/WB/M/AM (…",
+    "frame": "frames/f178_t0249.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.subs.S3.name",
+    "value": null,
+    "reason": "truncated on screen: Fue…",
+    "frame": "frames/f178_t0249.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.L. Lima.assists",
+    "value": null,
+    "reason": "partly covered by the mouse cursor; reads 6",
+    "frame": "frames/f178_t0249.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows (above I. Gubij… and below S8)",
+    "value": null,
+    "reason": "partly visible rows at top and bottom of table, clipped and unreadable",
+    "frame": "frames/f178_t0249.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.pitch.x/y",
+    "value": null,
+    "reason": "rough estimates of card positions",
+    "frame": "frames/f178_t0249.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.player",
+    "value": null,
+    "reason": "names truncated on screen: D. Fuen…, Q. Ndja…, M. Wei…, M. Bo…, Š. Gabr…, V. Alme…, T. Rom…, J. Ekha…, N. Opo…",
+    "frame": "frames/f179_t0250.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.subs.S3.name",
+    "value": null,
+    "reason": "truncated on screen: Fue…",
+    "frame": "frames/f179_t0250.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.M. Bo….assists",
+    "value": null,
+    "reason": "partly covered by the mouse cursor; reads 1",
+    "frame": "frames/f179_t0250.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows (above J. Arnal and below N. Opo…)",
+    "value": null,
+    "reason": "partly visible rows at top and bottom of table, clipped and unreadable",
+    "frame": "frames/f179_t0250.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.pitch.x/y",
+    "value": null,
+    "reason": "rough estimates of card positions",
+    "frame": "frames/f179_t0250.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.mentality",
+    "value": null,
+    "reason": "hidden by the open Data Hub dropdown menu",
+    "frame": "frames/f180_t0255.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.player",
+    "value": null,
+    "reason": "names truncated on screen: D. Fuen…, Q. Ndja…, M. Wei…, M. Bo…, Š. Gabr…, V. Alme…, T. Rom…, J. Ekha…, N. Opo…, F. Ama…",
+    "frame": "frames/f180_t0255.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.subs.S3.name",
+    "value": null,
+    "reason": "truncated on screen: Fue…",
+    "frame": "frames/f180_t0255.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows.S2",
+    "value": null,
+    "reason": "left part of row (OOP Role/Tactic Ability/PI columns) hidden by the open Data Hub dropdown menu",
+    "frame": "frames/f180_t0255.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.rows (above S2)",
+    "value": null,
+    "reason": "partly visible row at top of table, clipped and unreadable",
+    "frame": "frames/f180_t0255.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "tactics.pitch.x/y",
+    "value": null,
+    "reason": "rough estimates of card positions",
+    "frame": "frames/f180_t0255.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "other.data",
+    "value": null,
+    "reason": "transition frame with two screens overlaid; nothing extracted, see neighbouring frames",
+    "frame": "frames/f181_t0256.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "other.cards.Pitch Tilt.text",
+    "value": null,
+    "reason": "text cut off at bottom of screen",
+    "frame": "frames/f182_t0256.53.png",
+    "severity": "trace"
+  },
+  {
+    "path": "other.cards.bars",
+    "value": null,
+    "reason": "bar segment labels not visible; percentages copied left to right",
+    "frame": "frames/f182_t0256.53.png",
+    "severity": "trace"
+  },
+  {
+    "path": "other.cards (scatter plots)",
+    "value": null,
+    "reason": "scatter plot points not extracted; screen still semi-transparent during fade-in",
+    "frame": "frames/f182_t0256.53.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.table.team",
+    "value": null,
+    "reason": "screen still loading: team names and crests not rendered (only F.C. Andorra crest at pos 10, Espanyol-style crest at pos 4)",
+    "frame": "frames/f024_t0032.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Hernández gets one over on Espanyol",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f024_t0032.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f024_t0032.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f024_t0032.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f024_t0032.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f024_t0032.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Hernández gets one over on Espanyol",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f025_t0033.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f025_t0033.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f025_t0033.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f025_t0033.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f025_t0033.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.frame",
+    "value": null,
+    "reason": "transition frame: a faded overlay of another screen (Data Hub / analytics) is superimposed over the portal",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.table.team",
+    "value": null,
+    "reason": "team names and crests not rendered during transition (only F.C. Andorra crest at pos 10)",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.nextOpponent.form",
+    "value": null,
+    "reason": "form icons not rendered (shows dashes)",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Hernández gets one over on Espanyol",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f185_t0270.25.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Hernández gets one over on Espanyol",
+    "value": null,
+    "reason": "row clipped at top of panel; sender and tag cut off",
+    "frame": "frames/f186_t0273.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f186_t0273.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f186_t0273.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f186_t0273.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f186_t0273.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Liutvinas offer accepted",
+    "value": null,
+    "reason": "row clipped at top of panel; sender and tag cut off",
+    "frame": "frames/f187_t0274.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Suárez dazzles Cartagonova crowd",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f187_t0274.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f187_t0274.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f187_t0274.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f187_t0274.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f187_t0274.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Suárez dazzles Cartagonova crowd",
+    "value": null,
+    "reason": "row clipped at top of panel; sender and tag cut off",
+    "frame": "frames/f188_t0276.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Pepe praises Rueda",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f188_t0276.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f188_t0276.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f188_t0276.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f188_t0276.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f188_t0276.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messageDateHeaders.Fri Jan 16th",
+    "value": null,
+    "reason": "header clipped at bottom of panel",
+    "frame": "frames/f189_t0277.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f189_t0277.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f189_t0277.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f189_t0277.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f189_t0277.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.F.C. Andorra Training Review",
+    "value": null,
+    "reason": "row clipped at top of panel; sender and tag cut off",
+    "frame": "frames/f190_t0280.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f190_t0280.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f190_t0280.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f190_t0280.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f190_t0280.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[0]",
+    "value": null,
+    "reason": "row clipped at top of panel; only the bottom edge of the subject line is visible, unreadable",
+    "frame": "frames/f192_t0283.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Roger Giribet (Staff Advice, Wed Jan 14th).subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time cut off",
+    "frame": "frames/f192_t0283.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f192_t0283.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f192_t0283.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f192_t0283.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f192_t0283.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Jaume Nogués (Transfers, last row).subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time cut off",
+    "frame": "frames/f193_t0285.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f193_t0285.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f193_t0285.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f193_t0285.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f193_t0285.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[0]",
+    "value": null,
+    "reason": "row clipped at top of panel; only the tail of a subject line ('Joan Franco') is visible",
+    "frame": "frames/f196_t0287.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Jonathan Barreal (Staff Advice).subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time cut off",
+    "frame": "frames/f196_t0287.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f196_t0287.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "name truncated on screen (Real Hispa…)",
+    "frame": "frames/f196_t0287.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel",
+    "frame": "frames/f196_t0287.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHubBadge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f196_t0287.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f197_t0291.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f197_t0291.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f197_t0291.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f197_t0291.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f197_t0291.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Match Preparation: Espanyol",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f197_t0291.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f199_t0292.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f199_t0292.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f199_t0292.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f199_t0292.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f199_t0292.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[8].subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time not visible",
+    "frame": "frames/f199_t0292.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[0].from",
+    "value": null,
+    "reason": "row clipped at top of panel; sender and tag not visible",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.SD2: Entertainment at Nuevo Los Cármenes",
+    "value": null,
+    "reason": "row partly clipped at bottom of panel",
+    "frame": "frames/f201_t0294.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[0].date",
+    "value": null,
+    "reason": "covered by mouse cursor",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.Real Hispa….club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[0].from",
+    "value": null,
+    "reason": "row clipped at top of panel; sender and tag not visible",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages.Andoni López demands more from El Bakhtaoui",
+    "value": null,
+    "reason": "row partly clipped at bottom of panel",
+    "frame": "frames/f204_t0295.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[0].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[1].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.Real Hispa….club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f205_t0296.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[4].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[0].from",
+    "value": null,
+    "reason": "sender name partly clipped at top of panel",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[8].subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time not visible",
+    "frame": "frames/f207_t0302.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[6].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[0]",
+    "value": null,
+    "reason": "row clipped at top of panel; only lower half of subject and time visible",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[8].subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time not visible",
+    "frame": "frames/f209_t0304.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f211_t0305.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f211_t0305.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[7].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f211_t0305.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f211_t0305.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f211_t0305.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f211_t0305.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f213_t0306.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f213_t0306.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[7].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f213_t0306.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f213_t0306.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f213_t0306.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f213_t0306.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[8].date",
+    "value": null,
+    "reason": "partly covered by mouse cursor",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.3/6/32",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.messages[8].subject",
+    "value": null,
+    "reason": "row clipped at bottom of panel; subject and time not visible",
+    "frame": "frames/f214_t0307.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.news[0].summary",
+    "value": null,
+    "reason": "text truncated on screen with …",
+    "frame": "frames/f216_t0309.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.dataHub.badge",
+    "value": null,
+    "reason": "text truncated on screen",
+    "frame": "frames/f216_t0309.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures[9].date",
+    "value": null,
+    "reason": "covered by mouse cursor and row clipped",
+    "frame": "frames/f216_t0309.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.1/7/32.club",
+    "value": null,
+    "reason": "club name truncated on screen (Real Hispa…)",
+    "frame": "frames/f216_t0309.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.fixtures.Almería",
+    "value": null,
+    "reason": "row clipped at bottom of panel",
+    "frame": "frames/f216_t0309.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "portal.playerHighlights.Most Player of the Match",
+    "value": null,
+    "reason": "card clipped at bottom of panel; player and value not visible",
+    "frame": "frames/f216_t0309.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.category",
+    "value": null,
+    "reason": "mouse cursor partly covers 'Goals' in the heading",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "table still loading: Nation column blank for all rows",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Mateusz Kochalski.team",
+    "value": null,
+    "reason": "only club badge shown, name not yet loaded",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Javi Navarro.team",
+    "value": null,
+    "reason": "only club badge shown, name not yet loaded",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Diego Conde.team",
+    "value": null,
+    "reason": "only club badge shown, name not yet loaded",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Santiago Silva.team",
+    "value": null,
+    "reason": "only club badge shown, name not yet loaded",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Luca Zidane.team",
+    "value": null,
+    "reason": "only club badge shown, name not yet loaded",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.22nd-29th.player/team",
+    "value": null,
+    "reason": "table still loading: player and team blank for ranks 22nd-29th",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 30",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f028_t0039.63.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Angel Fortuño.player",
+    "value": null,
+    "reason": "accent on first letter (Angel/Ángel) not clear at this resolution",
+    "frame": "frames/f029_t0040.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 30",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f029_t0040.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f030_t0042.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Ángel Ortiz.player",
+    "value": null,
+    "reason": "accent on first letter not clear in this frame (clearer in f032)",
+    "frame": "frames/f031_t0045.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f031_t0045.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f032_t0047.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f034_t0050.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar scrolled, section heading not visible",
+    "frame": "frames/f035_t0053.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f035_t0053.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar scrolled, section heading not visible",
+    "frame": "frames/f036_t0055.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f036_t0055.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar scrolled, section heading not visible",
+    "frame": "frames/f037_t0056.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.team/nation",
+    "value": null,
+    "reason": "table still loading: team names and nations blank (badges only) for all rows",
+    "frame": "frames/f037_t0056.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.3rd-19th.player",
+    "value": null,
+    "reason": "table still loading: player names blank for ranks 3rd-19th",
+    "frame": "frames/f037_t0056.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f037_t0056.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar scrolled, section heading not visible",
+    "frame": "frames/f038_t0058.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0]",
+    "value": null,
+    "reason": "top sidebar card clipped, unreadable",
+    "frame": "frames/f038_t0058.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped, unreadable",
+    "frame": "frames/f038_t0058.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; only partial name 'Clifford N…', nation ESP and Gls 7 are legible; rank, team, Apps and Mins/Gl unreadable",
+    "frame": "frames/f039_t0062.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar",
+    "value": null,
+    "reason": "A further sidebar card at the bottom is clipped and unreadable",
+    "frame": "frames/f039_t0062.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row (rank 20th?, team Almería?) clipped by the table edge; only nation ESP legible",
+    "frame": "frames/f040_t0063.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar",
+    "value": null,
+    "reason": "A further sidebar card at the bottom is clipped and unreadable",
+    "frame": "frames/f040_t0063.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; partial name 'Nikita I…' and nation RUS are guesses from clipped text; rank, team and values unreadable",
+    "frame": "frames/f041_t0064.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.High Intensity Sprints/90 Minutes",
+    "value": null,
+    "reason": "Card clipped at top; category title not visible, inferred from leader line seen in earlier frames",
+    "frame": "frames/f041_t0064.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; name, team, nation, xG-UP (-1.21) and Gls (1) read from partly hidden text and may be wrong; rank and xG unreadable",
+    "frame": "frames/f042_t0065.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.nation",
+    "value": null,
+    "reason": "Flag icons not rendered in this frame (transition); nation codes copied from the text",
+    "frame": "frames/f042_t0065.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.High Intensity Sprints/90 Minutes",
+    "value": null,
+    "reason": "Card clipped at top; category title not visible, inferred from leader line seen in earlier frames",
+    "frame": "frames/f042_t0065.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; name, team, nation, xG-UP (-1.21) and Gls (1) read from partly hidden text and may be wrong; rank and xG unreadable",
+    "frame": "frames/f043_t0066.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.High Intensity Sprints/90 Minutes",
+    "value": null,
+    "reason": "Card clipped at top; category title not visible, inferred from leader line seen in earlier frames",
+    "frame": "frames/f043_t0066.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; team (A. Bilbao B) and nation (ESP) read from partly hidden text; rank, player and values unreadable",
+    "frame": "frames/f044_t0066.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.High Intensity Sprints/90 Minutes",
+    "value": null,
+    "reason": "Card clipped at top; category title not visible, inferred from leader line seen in earlier frames",
+    "frame": "frames/f044_t0066.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; team (Barcelona B) and nation (ISR) read from partly hidden text; rank, player and values unreadable",
+    "frame": "frames/f045_t0068.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Team Goals Allowed",
+    "value": null,
+    "reason": "Card clipped at top; only the bottom of the leader line is visible, inferred from earlier frames",
+    "frame": "frames/f045_t0068.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Shots On Target",
+    "value": null,
+    "reason": "Leader line partly covered by the mouse cursor",
+    "frame": "frames/f045_t0068.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar",
+    "value": null,
+    "reason": "A further sidebar card at the bottom is clipped and unreadable",
+    "frame": "frames/f045_t0068.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar",
+    "value": null,
+    "reason": "A further sidebar card at the bottom (likely Penalties) is clipped and unreadable",
+    "frame": "frames/f046_t0073.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Pens",
+    "value": null,
+    "reason": "Pens column text is truncated on screen ('4 / 4 (10…'); copied as shown",
+    "frame": "frames/f047_t0074.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; team (Vallecano) and nation (ESP) read from partly hidden text; rank, player and values unreadable",
+    "frame": "frames/f047_t0074.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Assists",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f047_t0074.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; player (Daniel Maldini), team (Mallorca) and nation (ITA) read from partly hidden text; rank and values unreadable",
+    "frame": "frames/f048_t0075.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Assists",
+    "value": null,
+    "reason": "Selected card clipped at bottom; leader line not visible",
+    "frame": "frames/f048_t0075.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Sidebar section heading scrolled out of view (previous frames show Attacking)",
+    "frame": "frames/f049_t0076.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "Bottom row clipped by the table edge; player (Sergio Arribas), team (Almería) and nation (ESP) read from partly hidden text; rank and values unreadable",
+    "frame": "frames/f049_t0076.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Shots",
+    "value": null,
+    "reason": "Card clipped at top; category title not visible, inferred from leader line",
+    "frame": "frames/f049_t0076.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar",
+    "value": null,
+    "reason": "A further sidebar card at the bottom is clipped and unreadable",
+    "frame": "frames/f049_t0076.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.player",
+    "value": null,
+    "reason": "frame captured while table was loading: player names blank for every row except 2nd (Clifford Nana)",
+    "frame": "frames/f050_t0077.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.team",
+    "value": null,
+    "reason": "team names not rendered (only badges shown); 10th and two '=' 48 rows have no badge either",
+    "frame": "frames/f050_t0077.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "nation column blank while loading",
+    "frame": "frames/f050_t0077.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; rank and values unreadable",
+    "frame": "frames/f050_t0077.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "top sidebar card heading scrolled out of view",
+    "frame": "frames/f050_t0077.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Key Passes.value",
+    "value": null,
+    "reason": "mouse cursor partly over the leader line; read as 72",
+    "frame": "frames/f050_t0077.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; only fragments visible (Spanish player, ESP)",
+    "frame": "frames/f051_t0078.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Open Play Key Passes",
+    "value": null,
+    "reason": "leader line clipped at bottom and covered by mouse cursor",
+    "frame": "frames/f051_t0078.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; looks like a Spanish player (ESP) at R. Madrid B, values unreadable",
+    "frame": "frames/f052_t0081.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Pass Completion (%)",
+    "value": null,
+    "reason": "card clipped at bottom; leader line not visible",
+    "frame": "frames/f052_t0081.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.player",
+    "value": null,
+    "reason": "frame captured while table was loading: player names blank for all rows",
+    "frame": "frames/f053_t0081.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.team",
+    "value": null,
+    "reason": "team names not rendered (only badges shown; 9th and 11th have no badge)",
+    "frame": "frames/f053_t0081.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "nation column blank while loading",
+    "frame": "frames/f053_t0081.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; values unreadable",
+    "frame": "frames/f053_t0081.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Pass Completion (%)",
+    "value": null,
+    "reason": "card clipped at bottom; leader line not visible",
+    "frame": "frames/f053_t0081.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; looks like a Spanish player (ESP) at Zaragoza, values unreadable",
+    "frame": "frames/f054_t0082.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.player",
+    "value": null,
+    "reason": "frame captured while table was loading: player names blank for all rows",
+    "frame": "frames/f055_t0082.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.team",
+    "value": null,
+    "reason": "team names not rendered (only badges shown; 13th and 14th have no badge)",
+    "frame": "frames/f055_t0082.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "nation column blank while loading",
+    "frame": "frames/f055_t0082.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; values unreadable",
+    "frame": "frames/f055_t0082.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Pass Completion (%).leader",
+    "value": null,
+    "reason": "mouse cursor partly covers 'Huelva'",
+    "frame": "frames/f055_t0082.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; looks like a Spanish player (ESP) at Mallorca, values unreadable",
+    "frame": "frames/f056_t0091.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Andrei Roateș.player",
+    "value": null,
+    "reason": "diacritic on final 's' small; read as 'ș'",
+    "frame": "frames/f056_t0091.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; looks like Nico Melamed (Almería, ESP), values unreadable",
+    "frame": "frames/f057_t0092.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Fouled.category",
+    "value": null,
+    "reason": "card heading clipped at top; read as 'Fouled' (matches earlier frame)",
+    "frame": "frames/f057_t0092.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; looks like a Spanish player (ESP) at Huelva, values unreadable",
+    "frame": "frames/f058_t0093.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Progressive Passes.category",
+    "value": null,
+    "reason": "mouse cursor over 'Passes'",
+    "frame": "frames/f058_t0093.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; an F.C. Andorra player (FRA, highlighted name), all cells unreadable",
+    "frame": "frames/f059_t0095.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[8]",
+    "value": null,
+    "reason": "last card clipped at bottom; only 'Open Play Expected' visible, leader not shown",
+    "frame": "frames/f059_t0095.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20",
+    "value": null,
+    "reason": "bottom row clipped; looks like Nick Markanich (Leonesa, PHI), values unreadable",
+    "frame": "frames/f060_t0097.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Chances Created/90 Minutes.category",
+    "value": null,
+    "reason": "card heading clipped at top",
+    "frame": "frames/f060_t0097.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Open Play Expected Assists/90 Minutes.leader",
+    "value": null,
+    "reason": "mouse cursor partly over the card text",
+    "frame": "frames/f060_t0097.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Open Play Crosses",
+    "value": null,
+    "reason": "card clipped at bottom; leader line not visible",
+    "frame": "frames/f060_t0097.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "flag icons not rendered in this frame; nation codes read from text only",
+    "frame": "frames/f060_t0097.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar section heading not visible",
+    "frame": "frames/f061_t0097.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable",
+    "frame": "frames/f061_t0097.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "top card heading scrolled out of view",
+    "frame": "frames/f061_t0097.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Open Play Crosses Attempted/90 Minutes].value",
+    "value": null,
+    "reason": "value partly covered by mouse cursor (looks like 1?.13)",
+    "frame": "frames/f061_t0097.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Open Play Crosses Completed/90 Minutes]",
+    "value": null,
+    "reason": "card clipped at bottom; heading partly cut ('completed/90 Minutes'), leader line not visible",
+    "frame": "frames/f061_t0097.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar section heading not visible",
+    "frame": "frames/f062_t0098.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.player/team/nation",
+    "value": null,
+    "reason": "table still loading: player names, nations and most team names not rendered (only some crests shown), all rows",
+    "frame": "frames/f062_t0098.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable",
+    "frame": "frames/f062_t0098.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "top card heading scrolled out of view",
+    "frame": "frames/f062_t0098.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Open Play Crosses Attempted/90 Minutes].value",
+    "value": null,
+    "reason": "value partly covered by mouse cursor",
+    "frame": "frames/f062_t0098.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Open Play Crosses Completed/90 Minutes]",
+    "value": null,
+    "reason": "card clipped at bottom, leader line not visible",
+    "frame": "frames/f062_t0098.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this card group not visible",
+    "frame": "frames/f063_t0098.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable",
+    "frame": "frames/f063_t0098.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "top card heading scrolled out of view",
+    "frame": "frames/f063_t0098.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Open Play Crosses completed/90 Minutes].value",
+    "value": null,
+    "reason": "value partly covered by mouse cursor (looks like 1?2)",
+    "frame": "frames/f063_t0098.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this card group not visible",
+    "frame": "frames/f064_t0099.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "nation flags not rendered in this frame; nation codes copied from text",
+    "frame": "frames/f064_t0099.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable",
+    "frame": "frames/f064_t0099.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "top card heading scrolled out of view",
+    "frame": "frames/f064_t0099.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Open Play Crosses completed/90 Minutes].value",
+    "value": null,
+    "reason": "last digit covered by mouse cursor (looks like 1.6?)",
+    "frame": "frames/f064_t0099.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like R. Madrid B)",
+    "frame": "frames/f066_t0102.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.nation",
+    "value": null,
+    "reason": "nation flags not rendered in this frame; nation codes copied from text",
+    "frame": "frames/f067_t0102.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Alex López.player / Angel Ortiz.player",
+    "value": null,
+    "reason": "accent on initial A not clearly visible at this size (sidebar elsewhere shows Álex López, Ángel Ortiz)",
+    "frame": "frames/f067_t0102.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like Mallorca)",
+    "frame": "frames/f067_t0102.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Alex López.player / Angel Ortiz.player",
+    "value": null,
+    "reason": "accent on initial A not clearly visible at this size (sidebar elsewhere shows Álex López, Ángel Ortiz)",
+    "frame": "frames/f068_t0103.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like Mallorca)",
+    "frame": "frames/f068_t0103.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Key Tackles].leader",
+    "value": null,
+    "reason": "mouse cursor over 'Almería' but text still readable",
+    "frame": "frames/f068_t0103.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Key Headers]",
+    "value": null,
+    "reason": "card clipped at bottom, leader line not visible",
+    "frame": "frames/f068_t0103.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Angel Recio.player",
+    "value": null,
+    "reason": "accent on initial A not clearly visible at this size",
+    "frame": "frames/f069_t0104.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank =?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like S. Gijón)",
+    "frame": "frames/f069_t0104.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Key Headers]",
+    "value": null,
+    "reason": "card clipped at bottom, leader line not visible",
+    "frame": "frames/f069_t0104.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like Espanyol)",
+    "frame": "frames/f070_t0104.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Key Headers]",
+    "value": null,
+    "reason": "card clipped at bottom, leader line not visible",
+    "frame": "frames/f070_t0104.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like Zaragoza)",
+    "frame": "frames/f071_t0106.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "first line of top card heading ('Open Play Crosses') partly clipped at top",
+    "frame": "frames/f071_t0106.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view in this frame (cards match the Defending section in neighbouring frames)",
+    "frame": "frames/f073_t0108.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.Angel Ortiz.player / Alex Lizancos.player",
+    "value": null,
+    "reason": "accent on initial A not clearly visible in table (sidebar shows Ángel Ortiz)",
+    "frame": "frames/f073_t0108.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (rank 20th?)",
+    "value": null,
+    "reason": "bottom row clipped, all cells unreadable (team looks like Vallecano)",
+    "frame": "frames/f073_t0108.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Blocks].leader",
+    "value": null,
+    "reason": "mouse cursor over 'A. Bilbao B' but text still readable",
+    "frame": "frames/f073_t0108.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[Clearances]",
+    "value": null,
+    "reason": "card clipped at bottom, leader line not readable",
+    "frame": "frames/f073_t0108.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.player",
+    "value": null,
+    "reason": "Player names and faces not yet loaded in this frame (blank avatars); player cells empty for all rows",
+    "frame": "frames/f074_t0108.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.team",
+    "value": null,
+    "reason": "Team names not rendered, only badges shown; some rows (7th, 8th '=' at 29, '=' at 28 after 11th, '=' at 27 after 15th) show no badge",
+    "frame": "frames/f074_t0108.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.nation",
+    "value": null,
+    "reason": "Nation column empty (not loaded) for all rows",
+    "frame": "frames/f074_t0108.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge; rank and values unreadable",
+    "frame": "frames/f074_t0108.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Clearances",
+    "value": null,
+    "reason": "Leader line clipped at bottom of sidebar",
+    "frame": "frames/f074_t0108.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Sidebar section heading not visible",
+    "frame": "frames/f074_t0108.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (looks like a Levante B player, ESP); rank, name and values unreadable",
+    "frame": "frames/f075_t0111.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top card heading scrolled out of view; only leader line visible",
+    "frame": "frames/f075_t0111.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Sidebar section heading not visible",
+    "frame": "frames/f075_t0111.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (20th, Elche, ESP); name and values unreadable",
+    "frame": "frames/f076_t0112.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Fouls.leader",
+    "value": null,
+    "reason": "Mouse cursor over the surname; read as 'Morad El Bakhtao…'",
+    "frame": "frames/f076_t0112.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Pressures completed",
+    "value": null,
+    "reason": "Leader line clipped at bottom of sidebar (looks like Aitor Torondel, R. Madrid B - 51)",
+    "frame": "frames/f076_t0112.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Sidebar section heading not visible",
+    "frame": "frames/f076_t0112.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (20th, Cádiz, LTU); name and values unreadable",
+    "frame": "frames/f077_t0114.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.Iu Martínez.player",
+    "value": null,
+    "reason": "First letter could be capital I or lowercase l; read as 'Iu'",
+    "frame": "frames/f077_t0114.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0]",
+    "value": null,
+    "reason": "Top card mostly scrolled out of view; heading not visible and leader line partly clipped",
+    "frame": "frames/f077_t0114.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Sidebar section heading not visible",
+    "frame": "frames/f077_t0114.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (20th, team starting 'Z', nation 'GEO'?); name and values unreadable",
+    "frame": "frames/f078_t0116.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top card heading scrolled out of view; only leader line visible",
+    "frame": "frames/f078_t0116.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Current sidebar section heading not visible; the 'Goalkeeping' collapsible header below the cards is the next section",
+    "frame": "frames/f078_t0116.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (Almería, GEO?); name and values unreadable",
+    "frame": "frames/f079_t0117.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top card heading scrolled out of view; only leader line visible",
+    "frame": "frames/f079_t0117.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Goal Mistakes/90 Minutes.category",
+    "value": null,
+    "reason": "Mouse cursor partly covers the '90' in the card heading",
+    "frame": "frames/f079_t0117.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Current sidebar section heading not visible; 'Goalkeeping' header below is the next section",
+    "frame": "frames/f079_t0117.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (looks like Tuur Rommens, F.C. Andorra, BEL); rank, name, Gl Mst/90 and Apps unreadable; team/nation/Gl Mst read from partial glyphs",
+    "frame": "frames/f080_t0118.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top card heading scrolled out of view; only leader line visible",
+    "frame": "frames/f080_t0118.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "Current sidebar section heading not visible; 'Goalkeeping' header (collapsed, Expand) below is the next section",
+    "frame": "frames/f080_t0118.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.player",
+    "value": null,
+    "reason": "Player names and faces not yet loaded in this frame (blank avatars)",
+    "frame": "frames/f081_t0121.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.team",
+    "value": null,
+    "reason": "Team names not rendered, only badges; rows 3rd, 7th, 8th, 11th, 18th show no badge",
+    "frame": "frames/f081_t0121.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.nation",
+    "value": null,
+    "reason": "Nation column empty (not loaded)",
+    "frame": "frames/f081_t0121.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge; rank and values unreadable",
+    "frame": "frames/f081_t0121.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Pressures Attempted",
+    "value": null,
+    "reason": "Card heading partly clipped at top of sidebar",
+    "frame": "frames/f081_t0121.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Held/90 Minutes",
+    "value": null,
+    "reason": "Card heading partly clipped and leader line hidden at bottom of sidebar",
+    "frame": "frames/f081_t0121.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (Vallecano?, ARG?); name and values unreadable",
+    "frame": "frames/f082_t0121.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Pressures Attempted",
+    "value": null,
+    "reason": "Card heading partly clipped at top of sidebar",
+    "frame": "frames/f082_t0121.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Held/90 Minutes",
+    "value": null,
+    "reason": "Card heading partly clipped and leader line hidden at bottom of sidebar",
+    "frame": "frames/f082_t0121.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge (looks like Nicola Bagnolini, S. Gijón, ITA); values unreadable",
+    "frame": "frames/f083_t0124.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Held.leader",
+    "value": null,
+    "reason": "Mouse cursor partly covers 'Bilbao'",
+    "frame": "frames/f083_t0124.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar (bottom card)",
+    "value": null,
+    "reason": "A further card is clipped at the bottom of the sidebar; heading and leader unreadable",
+    "frame": "frames/f083_t0124.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "'Goalkeeping' is the section heading shown above Allowed; the first two cards belong to the previous (unseen-heading) section",
+    "frame": "frames/f083_t0124.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.player",
+    "value": null,
+    "reason": "Player names and faces not yet loaded in this frame (blank avatars)",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.team",
+    "value": null,
+    "reason": "Team names not rendered, only badges; rows 2nd and 7th ('=' at 44) show no badge",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.rows.*.nation",
+    "value": null,
+    "reason": "Nation column empty (not loaded)",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row 20 (bottom)",
+    "value": null,
+    "reason": "Bottom row clipped at table edge; rank and values unreadable",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar highlight",
+    "value": null,
+    "reason": "Frame mid-transition: Saves Held radio selected while Clean Sheets/90 Minutes card still highlighted",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Held.leader",
+    "value": null,
+    "reason": "Mouse cursor partly covers 'Bilbao'",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar (bottom card)",
+    "value": null,
+    "reason": "A further card is clipped at the bottom of the sidebar; heading and leader unreadable",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "'Goalkeeping' is the section heading shown above Allowed; the first two cards belong to the previous (unseen-heading) section",
+    "frame": "frames/f084_t0124.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; unreadable",
+    "frame": "frames/f085_t0125.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Held/90 Minutes.category",
+    "value": null,
+    "reason": "mouse cursor covers the 'i' in 'Minutes'",
+    "frame": "frames/f085_t0125.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; unreadable",
+    "frame": "frames/f087_t0127.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "top sidebar card heading scrolled out of view",
+    "frame": "frames/f087_t0127.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Parried/90 Minutes.leader",
+    "value": null,
+    "reason": "card clipped at bottom; leader line not visible",
+    "frame": "frames/f087_t0127.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; unreadable",
+    "frame": "frames/f088_t0129.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar group heading (Goalkeeping in neighbouring frames) scrolled out of view",
+    "frame": "frames/f088_t0129.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; unreadable",
+    "frame": "frames/f089_t0130.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar group heading (Goalkeeping in neighbouring frames) scrolled out of view",
+    "frame": "frames/f089_t0130.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; unreadable",
+    "frame": "frames/f090_t0133.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar group heading (Goalkeeping in neighbouring frames) scrolled out of view",
+    "frame": "frames/f090_t0133.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Expected Goals Prevented.category",
+    "value": null,
+    "reason": "mouse cursor covers the 'P' of 'Prevented' (confirmed in frame f091)",
+    "frame": "frames/f090_t0133.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[9]",
+    "value": null,
+    "reason": "bottom card clipped; only 'Expected Goals' of heading visible, no leader line",
+    "frame": "frames/f090_t0133.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; unreadable",
+    "frame": "frames/f091_t0139.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.group",
+    "value": null,
+    "reason": "sidebar group heading (Goalkeeping in neighbouring frames) scrolled out of view",
+    "frame": "frames/f091_t0139.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Saves Parried/90 Minutes.category",
+    "value": null,
+    "reason": "card heading partly clipped at top of sidebar",
+    "frame": "frames/f091_t0139.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar.Expected Save Percentage (%).category",
+    "value": null,
+    "reason": "mouse cursor covers the 'e' in 'Percentage' (main heading confirms)",
+    "frame": "frames/f091_t0139.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.screen",
+    "value": null,
+    "reason": "Labelled teamStats by OCR but this is Player Stats (goalkeeper category); relabelled playerStats",
+    "frame": "frames/f092_t0142.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.category",
+    "value": null,
+    "reason": "Table heading hidden by the open Stats dropdown (only 'Penal' visible); taken from the selected sidebar card 'Penalties saved'",
+    "frame": "frames/f092_t0142.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.columns.Player",
+    "value": null,
+    "reason": "Player column header hidden by the open Stats dropdown",
+    "frame": "frames/f092_t0142.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "playerStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top sidebar card clipped; category name not visible",
+    "frame": "frames/f092_t0142.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "Sidebar section heading not visible",
+    "frame": "frames/f093_t0144.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th S. Gijón), values unreadable",
+    "frame": "frames/f093_t0144.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th F.C. Andorra), values unreadable",
+    "frame": "frames/f096_t0146.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th Elche), values unreadable",
+    "frame": "frames/f097_t0148.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th Elche), values unreadable",
+    "frame": "frames/f098_t0149.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th Cádiz), values unreadable",
+    "frame": "frames/f099_t0152.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like Zaragoza), values unreadable",
+    "frame": "frames/f100_t0153.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like Burgos), values unreadable",
+    "frame": "frames/f101_t0154.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th Eibar), values unreadable",
+    "frame": "frames/f104_t0156.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top sidebar card clipped; category name not visible",
+    "frame": "frames/f104_t0156.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Games Lost in a Row",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f104_t0156.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Form.value",
+    "value": null,
+    "reason": "Last letter partly covered by the mouse cursor",
+    "frame": "frames/f104_t0156.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like Burgos), values unreadable",
+    "frame": "frames/f105_t0158.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top sidebar card clipped; category name not visible",
+    "frame": "frames/f105_t0158.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Games Lost in a Row",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f105_t0158.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like 20th A. Bilbao B), values unreadable",
+    "frame": "frames/f106_t0159.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top sidebar card clipped; category name not visible",
+    "frame": "frames/f106_t0159.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Games Lost in a Row",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f106_t0159.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20",
+    "value": null,
+    "reason": "Bottom row clipped; only top of glyphs visible (looks like Levante B), values unreadable",
+    "frame": "frames/f107_t0160.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Top sidebar card clipped; category name not visible",
+    "frame": "frames/f107_t0160.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Games Lost in a Row",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f107_t0160.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f109_t0161.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f110_t0163.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name (looks like 'Eib...') and values not readable",
+    "frame": "frames/f111_t0164.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Card scrolled partly out of view at top; only the leader line 'Cartagena - 2.21' visible, title hidden",
+    "frame": "frames/f111_t0164.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Games Without a Allowing Goal",
+    "value": null,
+    "reason": "Card clipped at bottom; title wraps ('Games Without a Allowing Goal'), leader line not visible",
+    "frame": "frames/f111_t0164.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f112_t0165.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f113_t0166.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Card scrolled partly out of view at top; title hidden, only 'Vallecano - LWWWW' visible",
+    "frame": "frames/f113_t0166.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge (rank looks like '20th'); team name and values not readable",
+    "frame": "frames/f115_t0169.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f117_t0173.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Card scrolled partly out of view at top; only the word 'Goal' and '5 Teams - 1' visible",
+    "frame": "frames/f117_t0173.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Non Penalty Expected Goals",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f117_t0173.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f118_t0175.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Card scrolled partly out of view at top; title hidden, only '2 Teams - 2' visible",
+    "frame": "frames/f118_t0175.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Non Penalty Expected Goals per 90",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line not visible",
+    "frame": "frames/f118_t0175.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge; team name and values not readable",
+    "frame": "frames/f119_t0178.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Goals from Corners",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line 'Vigo - 6' only partly visible",
+    "frame": "frames/f119_t0178.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge (looks like '20th A. Bilbao B'); values not readable",
+    "frame": "frames/f120_t0179.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge (looks like Cartagena); values not readable",
+    "frame": "frames/f121_t0180.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row 20 (bottom, clipped)",
+    "value": null,
+    "reason": "Bottom row cut off by the table edge (looks like S. Gijón); values not readable",
+    "frame": "frames/f122_t0183.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "Card scrolled partly out of view at top; title clipped ('...Goals per 90'), leader line 'Cartagena - 1.98' visible",
+    "frame": "frames/f122_t0183.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Chances Created",
+    "value": null,
+    "reason": "Card clipped at bottom; leader line cut off",
+    "frame": "frames/f122_t0183.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Chances Created",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line partly cut off",
+    "frame": "frames/f123_t0183.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Goals per 90",
+    "value": null,
+    "reason": "card clipped at top of sidebar",
+    "frame": "frames/f123_t0183.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f123_t0183.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f123_t0183.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.(top card)",
+    "value": null,
+    "reason": "card clipped at top of sidebar, unreadable; not included",
+    "frame": "frames/f124_t0185.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f124_t0185.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f124_t0185.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Shots On Target Ratio (%)",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line not visible",
+    "frame": "frames/f125_t0186.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f125_t0186.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f125_t0186.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Shots On Target Ratio (%)",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line not visible",
+    "frame": "frames/f126_t0187.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f126_t0187.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f126_t0187.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Goals from Corners",
+    "value": null,
+    "reason": "card clipped at top of sidebar; heading not visible, inferred from leader line 'Vigo - 6'",
+    "frame": "frames/f127_t0188.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f127_t0188.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f127_t0188.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Goals from Corners",
+    "value": null,
+    "reason": "card clipped at top of sidebar; heading not visible, inferred from leader line 'Vigo - 6'",
+    "frame": "frames/f128_t0189.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f128_t0189.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f128_t0189.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Dribbles Made",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line not readable",
+    "frame": "frames/f129_t0190.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.(top card)",
+    "value": null,
+    "reason": "card clipped at top of sidebar, unreadable; not included",
+    "frame": "frames/f129_t0190.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f129_t0190.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f129_t0190.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f130_t0191.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f130_t0191.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Final Third Passes For per game",
+    "value": null,
+    "reason": "mouse cursor partly covers the word 'Passes' in the card heading",
+    "frame": "frames/f131_t0195.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.(top card)",
+    "value": null,
+    "reason": "card clipped at top of sidebar, unreadable; not included",
+    "frame": "frames/f131_t0195.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Defending",
+    "value": null,
+    "reason": "next sidebar section heading 'Defending' partly visible at bottom; no cards shown",
+    "frame": "frames/f131_t0195.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f131_t0195.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading for this category not visible",
+    "frame": "frames/f131_t0195.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conversion Rate (%)",
+    "value": null,
+    "reason": "card clipped at top of sidebar; heading not visible, leader line 'Cartagena - 14%' partly cut off",
+    "frame": "frames/f132_t0199.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Allowed from Corners",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line not visible",
+    "frame": "frames/f132_t0199.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "selected category sits above the 'Defending' sidebar section; its own section heading is not visible",
+    "frame": "frames/f132_t0199.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f132_t0199.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conversion Rate (%)",
+    "value": null,
+    "reason": "card clipped at top of sidebar; heading not visible, leader line 'Cartagena - 14%' partly cut off",
+    "frame": "frames/f133_t0199.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Expected Goals Against",
+    "value": null,
+    "reason": "mouse cursor partly covers the heading ('Ag?inst')",
+    "frame": "frames/f133_t0199.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Allowed from Corners",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line not visible",
+    "frame": "frames/f133_t0199.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f133_t0199.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conceded from Direct Free Kicks",
+    "value": null,
+    "reason": "card clipped at bottom of sidebar; leader line not visible",
+    "frame": "frames/f134_t0200.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f134_t0200.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (appears to be 20th S. Gijón but not legible)",
+    "frame": "frames/f135_t0201.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conceded from Direct Free Kicks",
+    "value": null,
+    "reason": "card cut off at bottom; leader line not visible",
+    "frame": "frames/f135_t0201.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Burgos but not legible)",
+    "frame": "frames/f136_t0202.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conceded from Direct Free Kicks",
+    "value": null,
+    "reason": "selected card cut off at bottom; leader line not visible",
+    "frame": "frames/f136_t0202.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like R. Madrid B but not legible)",
+    "frame": "frames/f138_t0203.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Mallorca but not legible)",
+    "frame": "frames/f139_t0204.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Elche but not legible)",
+    "frame": "frames/f141_t0205.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Vallecano but not legible)",
+    "frame": "frames/f142_t0206.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view (previous frames show Defending)",
+    "frame": "frames/f143_t0207.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Zaragoza but not legible)",
+    "frame": "frames/f143_t0207.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view (previous frames show Defending)",
+    "frame": "frames/f144_t0208.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Eibar but not legible)",
+    "frame": "frames/f144_t0208.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Possession Lost",
+    "value": null,
+    "reason": "card cut off at bottom; leader line not visible",
+    "frame": "frames/f144_t0208.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view (previous frames show Defending)",
+    "frame": "frames/f145_t0210.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Mallorca but not legible)",
+    "frame": "frames/f145_t0210.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conceded from Direct Free Kicks",
+    "value": null,
+    "reason": "top card clipped; only '...Kicks / 21 Teams - 0' visible",
+    "frame": "frames/f145_t0210.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view (previous frames show Defending)",
+    "frame": "frames/f146_t0211.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Granada but not legible)",
+    "frame": "frames/f146_t0211.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Conceded from Direct Free Kicks",
+    "value": null,
+    "reason": "top card clipped; only '...Kicks / 21 Teams - 0' visible",
+    "frame": "frames/f146_t0211.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view (previous frames show Defending)",
+    "frame": "frames/f147_t0213.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Leganés but not legible)",
+    "frame": "frames/f147_t0213.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.group",
+    "value": null,
+    "reason": "sidebar section heading scrolled out of view (previous frames show Defending)",
+    "frame": "frames/f148_t0214.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "bottom row clipped by table edge; all cells unreadable (team looks like Eibar but not legible)",
+    "frame": "frames/f148_t0214.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f149_t0216.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "top sidebar card clipped; only leader line 'F.C. Andorra - 79%' visible",
+    "frame": "frames/f149_t0216.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Passes Completed Against.leader",
+    "value": null,
+    "reason": "bottom sidebar card clipped; leader line not visible",
+    "frame": "frames/f149_t0216.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f150_t0218.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Possession Lost",
+    "value": null,
+    "reason": "card partly clipped at top of sidebar",
+    "frame": "frames/f150_t0218.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Final Third Passes Against per game",
+    "value": null,
+    "reason": "card partly clipped at bottom of sidebar; value '82' partly cut off",
+    "frame": "frames/f150_t0218.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table; rank, team and values unreadable",
+    "frame": "frames/f151_t0220.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[top]",
+    "value": null,
+    "reason": "a card above Interceptions is clipped; contents not visible",
+    "frame": "frames/f151_t0220.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be F.C. Andorra); values unreadable",
+    "frame": "frames/f154_t0222.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be F.C. Andorra); values unreadable",
+    "frame": "frames/f155_t0222.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Highest Attendance.leader",
+    "value": null,
+    "reason": "bottom sidebar card clipped; leader line not visible",
+    "frame": "frames/f155_t0222.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be Vallecano); values unreadable",
+    "frame": "frames/f156_t0223.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Highest Attendance.leader",
+    "value": null,
+    "reason": "bottom sidebar card clipped; leader line not visible",
+    "frame": "frames/f156_t0223.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be Zaragoza); values unreadable",
+    "frame": "frames/f157_t0224.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar[0].category",
+    "value": null,
+    "reason": "top sidebar card clipped; only partial leader line 'Granada - 11378' visible",
+    "frame": "frames/f157_t0224.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be R. Madrid B); values unreadable",
+    "frame": "frames/f158_t0225.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be S. Gijón); values unreadable",
+    "frame": "frames/f159_t0226.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.row20",
+    "value": null,
+    "reason": "20th row clipped at bottom of table (appears to be Almería); values unreadable",
+    "frame": "frames/f161_t0228.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "teamStats.sidebar.Salary Per Year.leader",
+    "value": null,
+    "reason": "bottom sidebar card clipped; leader line not readable",
+    "frame": "frames/f161_t0228.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.marc-bombardo.value",
+    "value": "$375K - $65…",
+    "reason": "Value cut off on screen; only the lower bound is reliable",
+    "frame": "frames/f001_t0002.50.png",
+    "severity": "info"
+  },
+  {
+    "path": "squad.renzo-giampaoli.value",
+    "value": "$200K - $80…",
+    "reason": "Value cut off on screen; only the lower bound is reliable",
+    "frame": "frames/f001_t0002.50.png",
+    "severity": "info"
+  },
+  {
+    "path": "squad.marcelo-weigandt.value",
+    "value": "$240K - $37…",
+    "reason": "Value cut off on screen; only the lower bound is reliable",
+    "frame": "frames/f001_t0002.50.png",
+    "severity": "info"
+  },
+  {
+    "path": "squad.gabriel-prieto.value",
+    "value": "$250K - $50…",
+    "reason": "Value cut off on screen; only the lower bound is reliable",
+    "frame": "frames/f001_t0002.50.png",
+    "severity": "info"
+  },
+  {
+    "path": "squad.morad-el-bakhtaoui.nationality",
+    "value": "M…",
+    "reason": "Only seen cut off on screen; left empty",
+    "frame": null,
+    "severity": "info"
+  },
+  {
+    "path": "squad.quentin-ndjantou",
+    "value": "Quentin Ndjanto…",
+    "reason": "Name cut off in one frame (read in full elsewhere as Quentin Ndjantou)",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.marcelo-weigandt",
+    "value": "Marcelo Weigan…",
+    "reason": "Name cut off in one frame (read in full elsewhere as Marcelo Weigandt)",
+    "frame": "frames/f011_t0010.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.Fe…",
+    "value": "Fe…",
+    "reason": "Name cut off in one frame (matches more than one player; those players were read in full elsewhere)",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.renzo-giampaoli",
+    "value": "Re…",
+    "reason": "Name cut off in one frame (read in full elsewhere as Renzo Giampaoli)",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.joan-arnal",
+    "value": "Jo…",
+    "reason": "Name cut off in one frame (read in full elsewhere as Joan Arnal)",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.ilan-gubijan",
+    "value": "Ila…",
+    "reason": "Name cut off in one frame (read in full elsewhere as Ilan Gubijan)",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.M…",
+    "value": "M…",
+    "reason": "Name cut off in one frame (matches more than one player; those players were read in full elsewhere)",
+    "frame": "frames/f015_t0015.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.tuur-rommens",
+    "value": "…uur Rommens",
+    "reason": "Name cut off in one frame (read in full elsewhere as Tuur Rommens)",
+    "frame": "frames/f016_t0016.50.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.tuur-rommens",
+    "value": "…uur Rommens",
+    "reason": "Name cut off in one frame (read in full elsewhere as Tuur Rommens)",
+    "frame": "frames/f017_t0017.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.wassim-slama",
+    "value": "…ssim Slama",
+    "reason": "Name cut off in one frame (read in full elsewhere as Wassim Slama)",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.javi-hernandez",
+    "value": "…i Hernández",
+    "reason": "Name cut off in one frame (read in full elsewhere as Javi Hernández)",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.joan-arnal",
+    "value": "…n Arnal",
+    "reason": "Name cut off in one frame (read in full elsewhere as Joan Arnal)",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "squad.luis-lima",
+    "value": "…s Lima",
+    "reason": "Name cut off in one frame (read in full elsewhere as Luis Lima)",
+    "frame": "frames/f021_t0030.00.png",
+    "severity": "trace"
+  },
+  {
+    "path": "leaders.expected-goals-prevented-90-minutes",
+    "value": {
+      "expected": 1,
+      "got": 11
+    },
+    "reason": "Rows missing between ranks (not all of the list was on screen)",
+    "frame": null,
+    "severity": "info"
+  },
+  {
+    "path": "leaders.key-passes",
+    "value": {
+      "expected": 1,
+      "got": 2
+    },
+    "reason": "Rows missing between ranks (not all of the list was on screen)",
+    "frame": null,
+    "severity": "info"
+  },
+  {
+    "path": "teamRankings.salary-per-year",
+    "value": {
+      "expected": 1,
+      "got": 2
+    },
+    "reason": "Rows missing between ranks (not all of the list was on screen)",
+    "frame": null,
+    "severity": "info"
+  }
+]

@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "stream-data.schema.json",
+  "title": "Els Tricolors stream data snapshot",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "club", "table", "results", "fixtures", "squad"],
+  "definitions": {
+    "nint": { "type": ["integer", "null"] },
+    "nnum": { "type": ["number", "null"] },
+    "nstr": { "type": ["string", "null"] },
+    "date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "venue": { "enum": ["H", "A", "N", null] },
+    "money": {
+      "type": ["object", "null"],
+      "description": "A money value as shown in FM. min/max are USD numbers; raw keeps the on-screen text.",
+      "properties": {
+        "raw": { "type": "string" },
+        "min": { "type": ["number", "null"] },
+        "max": { "type": ["number", "null"] },
+        "per": { "enum": ["year", "week", "month", null] },
+        "truncated": { "type": "boolean" }
+      },
+      "required": ["raw"]
+    },
+    "ranking": {
+      "type": "object",
+      "required": ["title", "rows"],
+      "properties": {
+        "title": { "type": "string" },
+        "group": { "type": ["string", "null"] },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "complete": { "type": "boolean", "description": "true when every row of the list was visible" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rank"],
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1 },
+              "tied": { "type": "boolean" },
+              "player": { "type": ["string", "null"] },
+              "playerId": { "type": ["string", "null"] },
+              "team": { "type": ["string", "null"] },
+              "nation": { "type": ["string", "null"] },
+              "ours": { "type": "boolean" },
+              "value": { "type": ["number", "string", "null"] },
+              "values": { "type": "object" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["inGameDate", "season", "competition", "updatedAt"],
+      "properties": {
+        "inGameDate": { "$ref": "#/definitions/date" },
+        "season": { "type": "string", "pattern": "^\\d{4}/\\d{2}$" },
+        "competition": { "type": "string" },
+        "videoFile": { "$ref": "#/definitions/nstr" },
+        "updatedAt": { "type": "string" },
+        "screensRead": { "type": "object" },
+        "currency": { "type": "string" }
+      }
+    },
+    "club": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "nickname": { "$ref": "#/definitions/nstr" },
+        "pos": { "$ref": "#/definitions/nint" },
+        "played": { "$ref": "#/definitions/nint" },
+        "pts": { "$ref": "#/definitions/nint" },
+        "w": { "$ref": "#/definitions/nint" },
+        "d": { "$ref": "#/definitions/nint" },
+        "l": { "$ref": "#/definitions/nint" },
+        "gf": { "$ref": "#/definitions/nint" },
+        "ga": { "$ref": "#/definitions/nint" },
+        "form": { "type": "array", "items": { "enum": ["W", "D", "L"] } },
+        "nextFixture": { "type": ["object", "null"] }
+      }
+    },
+    "table": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pos", "team", "played", "w", "d", "l", "gf", "ga", "gd", "pts"],
+        "properties": {
+          "pos": { "type": "integer", "minimum": 1 },
+          "team": { "type": "string" },
+          "played": { "type": "integer", "minimum": 0 },
+          "w": { "type": "integer", "minimum": 0 },
+          "d": { "type": "integer", "minimum": 0 },
+          "l": { "type": "integer", "minimum": 0 },
+          "gf": { "type": "integer", "minimum": 0 },
+          "ga": { "type": "integer", "minimum": 0 },
+          "gd": { "type": "integer" },
+          "pts": { "type": "integer" },
+          "ours": { "type": "boolean" },
+          "zone": { "$ref": "#/definitions/nstr" }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "opponent", "venue", "score"],
+        "properties": {
+          "date": { "$ref": "#/definitions/date" },
+          "opponent": { "type": "string" },
+          "venue": { "$ref": "#/definitions/venue" },
+          "competition": { "$ref": "#/definitions/nstr" },
+          "score": {
+            "type": "object",
+            "required": ["us", "them"],
+            "properties": { "us": { "type": "integer" }, "them": { "type": "integer" } }
+          },
+          "outcome": { "enum": ["W", "D", "L"] },
+          "note": { "$ref": "#/definitions/nstr" },
+          "scorers": { "type": "array" }
+        }
+      }
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "opponent", "venue"],
+        "properties": {
+          "date": { "$ref": "#/definitions/date" },
+          "time": { "$ref": "#/definitions/nstr" },
+          "opponent": { "type": "string" },
+          "venue": { "$ref": "#/definitions/venue" },
+          "competition": { "$ref": "#/definitions/nstr" }
+        }
+      }
+    },
+    "squad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "position": { "$ref": "#/definitions/nstr" },
+          "bestPosition": { "$ref": "#/definitions/nstr" },
+          "age": { "$ref": "#/definitions/nint" },
+          "nationality": { "$ref": "#/definitions/nstr" },
+          "apps": { "$ref": "#/definitions/nint" },
+          "subApps": { "$ref": "#/definitions/nint" },
+          "goals": { "$ref": "#/definitions/nint" },
+          "assists": { "$ref": "#/definitions/nint" },
+          "avgRating": { "$ref": "#/definitions/nnum" },
+          "cleanSheets": { "$ref": "#/definitions/nint" },
+          "mins": { "$ref": "#/definitions/nint" },
+          "pom": { "$ref": "#/definitions/nint" },
+          "value": { "$ref": "#/definitions/money" },
+          "salary": { "$ref": "#/definitions/money" },
+          "contractEnd": { "$ref": "#/definitions/date" },
+          "status": { "$ref": "#/definitions/nstr" },
+          "shirt": { "$ref": "#/definitions/nint" },
+          "extra": { "type": "object" }
+        }
+      }
+    },
+    "tactics": {
+      "type": ["object", "null"],
+      "properties": {
+        "name": { "$ref": "#/definitions/nstr" },
+        "formation": { "$ref": "#/definitions/nstr" },
+        "mentality": { "$ref": "#/definitions/nstr" },
+        "xi": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot"],
+            "properties": {
+              "slot": { "type": "string" },
+              "playerId": { "$ref": "#/definitions/nstr" },
+              "name": { "$ref": "#/definitions/nstr" },
+              "role": { "$ref": "#/definitions/nstr" }
+            }
+          }
+        },
+        "subs": { "type": "array" }
+      }
+    },
+    "leaders": { "type": "object", "additionalProperties": { "$ref": "#/definitions/ranking" } },
+    "teamRankings": { "type": "object", "additionalProperties": { "$ref": "#/definitions/ranking" } },
+    "finances": { "type": ["object", "null"] },
+    "transfers": { "type": ["array", "null"] },
+    "news": { "type": ["array", "null"] },
+    "inbox": { "type": ["array", "null"] },
+    "predictions": { "type": ["object", "null"] },
+    "nextOpponent": { "type": ["object", "null"] }
+  }
+}
