@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overlays · Andorra stream</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #0B1F4B; color: #fff; max-width: 760px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-weight: 600; } a { color: #FFD100; } code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 4px; }
+    li { margin: 8px 0; } .muted { color: rgba(255,255,255,.7); }
+  </style>
+</head>
+<body>
+  <h1>Overlay browser sources</h1>
+  <p class="muted">In OBS add each as a <b>Browser</b> source, width 1920, height 1080. Their backgrounds are transparent.
+  Put <b>Alerts</b> at the top of your source list so goal celebrations sit above everything.</p>
+  <ul>
+    <li><a href="/overlay/stage?preview=1">Stage</a>: one graphic at a time (player cards, table, form, XI…) <code>/overlay/stage</code></li>
+    <li><a href="/overlay/ticker?preview=1">Fact ticker</a>: fact badges in the bottom-right corner <code>/overlay/ticker</code></li>
+    <li><a href="/overlay/scoreboard?preview=1">Scoreboard</a>: shows during matches <code>/overlay/scoreboard</code></li>
+    <li><a href="/overlay/alerts?preview=1">Alerts</a>: goal celebration and chant pop-ups <code>/overlay/alerts</code></li>
+    <li><a href="/overlay/all?preview=1">All in one</a>: everything in a single source <code>/overlay/all</code></li>
+  </ul>
+  <p class="muted">The preview links show a stand-in background and the webcam safe zone, which graphics keep clear of.</p>
+</body>
+</html>

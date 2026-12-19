@@ -7,3 +7,6 @@ public-hub/
 .frames/
 .DS_Store
 Thumbs.db
+
+# Live match state (changes every few seconds during a match)
+data/state/match.json
