@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1F4B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Control · Andorra stream</title>
+  <link rel="stylesheet" href="/control/control.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span><span id="brand-name">ANDORRA</span> <span class="muted">CONTROL</span></div>
+    <div id="live" class="live"></div>
+  </header>
+
+  <main>
+    <section id="tab-match" class="tab active" aria-label="Match"></section>
+    <section id="tab-graphics" class="tab" aria-label="Graphics"></section>
+    <section id="tab-facts" class="tab" aria-label="Facts"></section>
+    <section id="tab-xi" class="tab" aria-label="Predicted XI"></section>
+    <section id="tab-review" class="tab" aria-label="Review"></section>
+  </main>
+
+  <nav class="tabs">
+    <button data-tab="match" class="active"><span class="ico">⚽</span>Match</button>
+    <button data-tab="graphics"><span class="ico">▣</span>Graphics</button>
+    <button data-tab="facts"><span class="ico">★</span>Facts</button>
+    <button data-tab="xi"><span class="ico">⋮⋮</span>XI</button>
+    <button data-tab="review"><span class="ico">✎</span>Review</button>
+  </nav>
+
+  <div id="sheet-backdrop" class="backdrop hidden"></div>
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="/shared/overlay.js"></script>
+  <script src="/control/control.js"></script>
+</body>
+</html>

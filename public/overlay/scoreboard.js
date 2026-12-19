@@ -5,7 +5,7 @@
   const root = document.getElementById('scoreboard');
   if (!root) return;
 
-  const PERIOD = { pre: 'KO', HT: 'HT', FT: 'FT', ET: 'ET', PENS: 'PENS' };
+  const PERIOD = { pre: 'KO', '1H': '1H', HT: 'HT', '2H': '2H', FT: 'FT', ET: 'ET', PENS: 'PENS' };
   const short = (s) => String(s || '').replace(/^(F\.?C\.?|C\.?D\.?|S\.?D\.?|U\.?D\.?|R\.?C\.?D\.?|C\.?F\.?)\s+/i, '');
 
   function render(m) {
@@ -15,7 +15,8 @@
     const them = short(m.opponent) || 'Opponent';
     const home = m.venue === 'H' ? us : them;
     const away = m.venue === 'H' ? them : us;
-    const clock = PERIOD[m.period] && (m.period !== '1H' && m.period !== '2H') ? PERIOD[m.period] : (m.clock ? `${m.clock}'` : '');
+    // A running minute only when one is known (OCR, Stage 5); otherwise the period from the panel.
+    const clock = ['1H', '2H', 'ET'].includes(m.period) && m.clock ? `${m.clock}'` : (PERIOD[m.period] || '');
     const prev = root.querySelector('.sb');
     const prevScore = prev ? prev.dataset.score : null;
     const score = `${m.homeScore}-${m.awayScore}`;

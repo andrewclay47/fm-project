@@ -10,3 +10,4 @@ Thumbs.db
 
 # Live match state (changes every few seconds during a match)
 data/state/match.json
+data/state/stream-data.prev.json

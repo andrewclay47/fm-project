@@ -15,6 +15,7 @@ const { buildGraphic, rotationPlayers } = require('./graphics/build');
 const { computeLayout } = require('./graphics/layout');
 const { interest } = require('./insights');
 const match = require('./match/state');
+const { controlRoutes } = require('./control');
 
 const ALERT_MS = { goal: 9000, chant: 6000, info: 5000 };
 
@@ -42,7 +43,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
     ...(rng ? { rng } : {}),
     ...(clock ? { clock } : {}),
   });
-  const ticker = new Ticker({ facts: () => store.facts(), tickerSec: store.config.facts?.tickerSec ?? 15, ...(rng ? { rng } : {}), ...(clock ? { clock } : {}) });
+  const ticker = new Ticker({ facts: () => store.facts(), tickerSec: store.settings().tickerSec, ...(rng ? { rng } : {}), ...(clock ? { clock } : {}) });
   let matchState = match.sanitise(store.readState('match', {}) || {}, match.EMPTY);
 
   // ---- websocket fan-out ----
@@ -56,6 +57,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
       fact: ticker.current,
       match: matchState,
       rotation: rotation.state(),
+      settings: store.settings(),
     });
     ws.on('error', () => {});
   });
@@ -67,11 +69,9 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   ticker.on('hide', () => broadcast('ticker', { action: 'hide' }));
 
   store.on('change', (changed) => {
-    if (changed.includes('facts') || changed.includes('config')) ticker.refresh();
-    if (changed.includes('config')) {
-      ticker.setInterval(store.config.facts?.tickerSec ?? 15);
-      broadcast('config', { config: publicConfig(store.config) });
-    }
+    if (changed.includes('facts') || changed.includes('config') || changed.includes('settings')) ticker.refresh();
+    if (changed.includes('config') || changed.includes('settings')) ticker.setInterval(store.settings().tickerSec);
+    if (changed.includes('config')) broadcast('config', { config: publicConfig(store.config) });
     broadcast('data', { changed });
   });
   store.on('error', (e) => log.warn(`[data] ${e.message} (kept the last good copy)`));
@@ -98,6 +98,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
     rotation: rotation.state(),
     ticker: ticker.state(),
     match: matchState,
+    settings: store.settings(),
   }));
   api.get('/data', (req, res) => (store.snapshot ? res.json(store.snapshot) : bad(res, 'No data yet: run /update-from-video', 404)));
   api.get('/facts', (req, res) => res.json({ facts: store.facts() }));
@@ -140,14 +141,19 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
     return res.json({ ok: true, alert: alert(body) });
   });
 
-  api.get('/match', (req, res) => res.json(matchState));
-  api.post('/match', (req, res) => {
-    matchState = match.sanitise(req.body || {}, matchState);
+  // Scoreboard state. The control panel's match routes (src/control.js) and, later, OCR drive it.
+  function setMatch(patch, { reset = false } = {}) {
+    matchState = match.sanitise(patch, reset ? match.EMPTY : matchState);
     store.saveState('match', matchState);
     rotation.update({ mode: matchState.active ? 'match' : 'general' });
     broadcast('match', { match: matchState });
-    res.json(matchState);
-  });
+    return matchState;
+  }
+
+  api.get('/match', (req, res) => res.json(matchState));
+  api.post('/match', (req, res) => res.json(setMatch(req.body || {})));
+
+  api.use(controlRoutes({ store, rotation, ticker, alert, broadcast, getMatch: () => matchState, setMatch }));
 
   app.use('/api', api);
 
@@ -159,7 +165,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   if (watch) store.watch();
 
   return {
-    app, server, wss, store, rotation, ticker, alert,
+    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState,
     start() { rotation.start(); ticker.start(); },
     async close() {
       rotation.stop();
