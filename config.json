@@ -22,22 +22,23 @@
     "channel": "",
     "botUsername": ""
   },
+  "obs": {
+    "host": "localhost",
+    "port": 4455,
+    "source": ""
+  },
   "ocr": {
     "enabled": true,
+    "capture": "obs",
     "monitor": 1,
     "intervalMs": 1000,
     "confirmReads": 2,
-    "minConfidence": 0.6,
-    "anchorThreshold": 0.7,
-    "regions": {
-      "homeScore": null,
-      "awayScore": null,
-      "clock": null,
-      "anchor": null
-    }
+    "minConfidence": 0.4,
+    "anchorThreshold": 0.7
   },
   "match": {
-    "autoCelebrate": false
+    "autoCelebrate": false,
+    "promptSec": 15
   },
   "cooldowns": {
     "chantGlobalSec": 20,

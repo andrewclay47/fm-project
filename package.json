@@ -13,7 +13,9 @@
     "doctor": "node scripts/doctor.js",
     "setup": "node scripts/doctor.js --setup",
     "frames": "node scripts/py.js scripts/frames.py",
-    "facts": "node scripts/facts.js"
+    "facts": "node scripts/facts.js",
+    "test:ocr": "node scripts/py.js -m unittest discover -s ocr -p \"test_*.py\"",
+    "ocr": "node scripts/py.js ocr/worker.py"
   },
   "dependencies": {
     "@fontsource/oswald": "^5.3.1",

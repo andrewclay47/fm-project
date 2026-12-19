@@ -3,8 +3,7 @@
 // data review and fixes. Mounted on the /api router by server.js.
 
 const express = require('express');
-const log = require('./match/log');
-const { EMPTY, PERIODS } = require('./match/state');
+const { PERIODS } = require('./match/state');
 const { xiFromTactics, validateXi, changeFormation, normaliseXi, PRESETS } = require('./xi');
 const { SLOTS } = require('./lib/formations');
 const { applyEdit, checkEdit, describeEdit, EditError } = require('./edit');
@@ -12,7 +11,6 @@ const { generateFacts } = require('./facts');
 const { makeShortNames } = require('./facts/util');
 const { loadHistory } = require('./lib/history');
 
-const MATCH_LOG = 'match-log.json';
 const EDIT_LOG_MAX = 200;
 
 /** Regenerate facts.json from the current snapshot, keeping Claude's flavour lines. */
@@ -30,14 +28,11 @@ function regenerateFacts(store) {
 /**
  * @param {object} d
  * @param {import('./store').Store} d.store
- * @param {object} d.rotation
  * @param {object} d.ticker
- * @param {(payload:object)=>object} d.alert
  * @param {(type:string, payload:object)=>void} d.broadcast
- * @param {()=>object} d.getMatch   current scoreboard state
- * @param {(patch:object, opts?:{reset?:boolean})=>object} d.setMatch
+ * @param {ReturnType<import('./match/ops').createMatchOps>} d.matchOps
  */
-function controlRoutes({ store, rotation, ticker, alert, broadcast, getMatch, setMatch }) {
+function controlRoutes({ store, ticker, broadcast, matchOps }) {
   const r = express.Router();
   const bad = (res, msg, code = 400, extra = {}) => res.status(code).json({ error: msg, ...extra });
   const wrap = (fn) => (req, res) => {
@@ -48,31 +43,14 @@ function controlRoutes({ store, rotation, ticker, alert, broadcast, getMatch, se
   };
 
   // ---- helpers ----
-  const readLog = () => store.readDataFile(MATCH_LOG, log.EMPTY_LOG) || log.EMPTY_LOG;
-  const writeLog = (l) => store.writeDataFile(MATCH_LOG, l);
   const squad = () => store.snapshot?.squad || [];
-  const player = (id) => squad().find((p) => p.id === id) || null;
-  const clubShort = () => store.config.club?.nickname || store.snapshot?.club?.nickname || store.config.club?.name || 'Andorra';
-  const current = () => {
-    const m = getMatch();
-    return m.matchId ? log.getMatch(readLog(), m.matchId) : null;
-  };
-  const requireMatch = () => {
-    const m = getMatch();
-    if (!m.matchId) throw new Error('No match in progress: kick off first');
-    return m.matchId;
-  };
-  const toBoard = (entry, extra = {}) => setMatch({ ...log.boardScore(entry), ...extra });
-  const scoreFor = (entry) => {
-    const b = log.boardScore(entry);
-    const us = clubShort();
-    return {
-      home: b.homeScore, away: b.awayScore,
-      homeName: entry.venue === 'A' ? entry.opponent : us,
-      awayName: entry.venue === 'A' ? us : entry.opponent,
-    };
-  };
-  const matchPayload = () => ({ match: getMatch(), entry: current() });
+  const ops = matchOps;
+  const run = (fn) => wrap((req, res) => {
+    try { return fn(req, res); } catch (e) {
+      if (e.status) return bad(res, e.message, e.status);
+      throw e;
+    }
+  });
 
   // ---- squad list for pickers: XI first, then subs, then everyone else ----
   r.get('/squad', (req, res) => {
@@ -96,102 +74,36 @@ function controlRoutes({ store, rotation, ticker, alert, broadcast, getMatch, se
     fixtures: (store.snapshot?.fixtures || []).slice(0, 12),
     inGameDate: store.snapshot?.meta?.inGameDate || null,
   }));
-  r.get('/match/current', (req, res) => res.json(matchPayload()));
-  r.get('/match/log', (req, res) => res.json({ matches: readLog().matches.slice(-20).reverse() }));
+  r.get('/match/current', (req, res) => res.json(ops.payload()));
+  r.get('/match/log', (req, res) => res.json({ matches: ops.readLog().matches.slice(-20).reverse() }));
 
-  r.post('/match/start', wrap((req, res) => {
+  r.post('/match/start', run((req, res) => { ops.start(req.body || {}); res.json(ops.payload()); }));
+
+  r.post('/match/goal', run((req, res) => {
     const b = req.body || {};
-    const m = getMatch();
-    const existing = current();
-    if (m.active && existing && !existing.endedAt) return bad(res, 'A match is already in progress: end or clear it first', 409);
-    let fixture;
-    if (Number.isInteger(b.fixtureIndex)) {
-      fixture = (store.snapshot?.fixtures || [])[b.fixtureIndex];
-      if (!fixture) return bad(res, 'That fixture is not in the list', 404);
-    } else {
-      if (!b.opponent || !String(b.opponent).trim()) return bad(res, 'Pick a fixture or type an opponent');
-      fixture = {
-        date: b.date || store.snapshot?.meta?.inGameDate || null,
-        opponent: String(b.opponent).trim(),
-        venue: b.venue === 'A' ? 'A' : 'H',
-        competition: b.competition || null,
-      };
-    }
-    const reopened = !!log.getMatch(readLog(), fixture.matchId || log.matchIdFor(fixture));
-    const { log: next, match: entry } = log.startMatch(readLog(), fixture);
-    writeLog(next);
-    // Re-opening a match (after a mistaken full time) carries on in the second half.
-    toBoard(entry, {
-      active: true, matchId: entry.matchId, opponent: entry.opponent, venue: entry.venue,
-      competition: entry.competition, period: reopened ? '2H' : '1H', clock: null,
-    });
-    res.json(matchPayload());
+    const { event, alert: shown } = ops.goal({ ...b, source: 'panel' }, { celebrate: b.celebrate !== false });
+    res.json({ ...ops.payload(), event, alert: shown });
   }));
 
-  r.post('/match/goal', wrap((req, res) => {
+  // Name the scorer of a goal (the "who scored?" prompt after OCR spots a goal).
+  r.post('/match/event/:id', run((req, res) => {
     const b = req.body || {};
-    const id = requireMatch();
-    const side = b.side === 'them' ? 'them' : 'us';
-    const scorer = side === 'us' && b.playerId ? player(b.playerId) : null;
-    if (b.playerId && side === 'us' && !scorer) return bad(res, 'That player is not in the squad', 404);
-    const assister = side === 'us' && b.assistId ? player(b.assistId) : null;
-    if (b.assistId && side === 'us' && !assister) return bad(res, 'The assister is not in the squad', 404);
-    const goal = {
-      side,
-      scorerId: scorer?.id || null,
-      scorer: scorer?.name || (b.scorer ? String(b.scorer) : null),
-      assisterId: assister?.id || null,
-      assister: assister?.name || null,
-      ownGoal: !!b.ownGoal,
-      minute: b.minute,
-    };
-    const { log: next, match: entry, event } = log.addGoal(readLog(), id, goal);
-    writeLog(next);
-    toBoard(entry);
-    let shown = null;
-    if (b.celebrate !== false) {
-      const who = event.ownGoal ? (event.scorer ? `${event.scorer} (OG)` : 'Own goal') : event.scorer;
-      shown = side === 'us'
-        ? alert({ kind: 'goal', side: 'us', scorer: who, assister: event.assister, minute: event.minute, score: scoreFor(entry) })
-        : alert({ kind: 'goal', side: 'them', team: entry.opponent, scorer: who, minute: event.minute, score: scoreFor(entry) });
-    }
-    res.json({ ...matchPayload(), event, alert: shown });
+    const { event, alert: shown } = ops.nameGoal(req.params.id, b, { celebrate: b.celebrate !== false });
+    res.json({ ...ops.payload(), event, alert: shown });
   }));
 
-  r.delete('/match/event/:id', wrap((req, res) => {
-    const { log: next, match: entry } = log.removeEvent(readLog(), requireMatch(), req.params.id);
-    writeLog(next);
-    toBoard(entry);
-    res.json(matchPayload());
-  }));
+  r.delete('/match/event/:id', run((req, res) => { ops.removeGoal(req.params.id); res.json(ops.payload()); }));
+  r.post('/match/score', run((req, res) => { ops.setScore(req.body || {}); res.json(ops.payload()); }));
 
-  r.post('/match/score', wrap((req, res) => {
-    const { log: next, match: entry } = log.setScore(readLog(), requireMatch(), req.body || {});
-    writeLog(next);
-    toBoard(entry);
-    res.json(matchPayload());
-  }));
-
-  r.post('/match/period', wrap((req, res) => {
+  r.post('/match/period', run((req, res) => {
     const period = req.body?.period;
     if (!PERIODS.includes(period) || period === 'FT') return bad(res, `period must be one of ${PERIODS.filter((p) => p !== 'FT').join(', ')} (use full time for FT)`);
-    requireMatch();
-    setMatch({ period });
-    res.json(matchPayload());
+    ops.period(period);
+    return res.json(ops.payload());
   }));
 
-  r.post('/match/end', wrap((req, res) => {
-    const { log: next, match: entry } = log.endMatch(readLog(), requireMatch());
-    writeLog(next);
-    toBoard(entry, { period: 'FT', clock: null });
-    // Stage 5b hooks in here: apply the result to the league table (provisional).
-    res.json(matchPayload());
-  }));
-
-  r.post('/match/clear', wrap((req, res) => {
-    setMatch({ ...EMPTY }, { reset: true });
-    res.json(matchPayload());
-  }));
+  r.post('/match/end', run((req, res) => { ops.end(); res.json(ops.payload()); }));
+  r.post('/match/clear', run((req, res) => { ops.clear(); res.json(ops.payload()); }));
 
   // ---- panel settings (ticker interval, flavour lines) ----
   r.get('/settings', (req, res) => res.json(store.settings()));

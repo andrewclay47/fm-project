@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calibrate OCR · Andorra stream</title>
+  <link rel="stylesheet" href="/calibrate/calibrate.css">
+</head>
+<body>
+  <header>
+    <h1>Calibrate the score reader</h1>
+    <div id="status" class="status">Checking the OCR worker…</div>
+  </header>
+
+  <main>
+    <aside>
+      <section class="panel">
+        <h2>1 · Get a match screen</h2>
+        <p class="muted">Pause a match in FM with the score and clock showing, then grab a frame from OBS. Or load a screenshot.</p>
+        <div class="row">
+          <button type="button" id="grab" class="btn primary">Grab frame from game</button>
+          <label class="btn">Load screenshot…<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+        </div>
+        <p id="frame-info" class="muted small"></p>
+      </section>
+
+      <section class="panel">
+        <h2>2 · Draw the boxes</h2>
+        <p class="muted">Pick a box, then drag on the picture. Draw tight around the text, with a little margin.</p>
+        <div id="boxes" class="boxes"></div>
+        <div class="row small">
+          <span class="muted">View:</span>
+          <button type="button" class="btn tiny" data-zoom="fit">Fit</button>
+          <button type="button" class="btn tiny" data-zoom="1">100%</button>
+          <button type="button" class="btn tiny" data-zoom="2">200%</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3 · Save and test</h2>
+        <div class="row">
+          <button type="button" id="save" class="btn primary">Save boxes</button>
+          <button type="button" id="test" class="btn">Test read</button>
+        </div>
+        <div id="result" class="result"></div>
+        <label class="toggle"><input type="checkbox" id="enabled"> Read the score automatically during matches</label>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div id="viewport" class="viewport">
+        <div id="empty" class="empty">No frame yet. Grab one from the game or load a screenshot.</div>
+        <canvas id="canvas" hidden></canvas>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/calibrate/calibrate.js"></script>
+</body>
+</html>

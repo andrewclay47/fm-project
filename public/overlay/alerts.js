@@ -36,7 +36,27 @@
 
   function play(a) {
     clearTimeout(timer);
-    root.innerHTML = `<div class="alert enter">${render(a)}</div>`;
+    const live = a.replaces && root.querySelector(`.alert[data-id="${a.replaces}"]:not(.leave)`);
+    if (live) {
+      // The scorer was picked while the generic celebration is still showing: swap the names in.
+      // Only the text changes, so the sweep animation doesn't restart.
+      live.dataset.id = a.id;
+      const fresh = document.createElement('div');
+      fresh.innerHTML = render(a);
+      const box = live.querySelector('.goal-us');
+      if (box && fresh.querySelector('.goal-us')) {
+        for (const sel of ['.goal-who', '.goal-assist', '.goal-score']) {
+          const now = fresh.querySelector(sel);
+          const old = box.querySelector(sel);
+          if (old && now) old.replaceWith(now);
+          else if (old) old.remove();
+          else if (now && sel === '.goal-assist' && box.querySelector('.goal-who')) box.querySelector('.goal-who').after(now);
+          else if (now) box.appendChild(now);
+        }
+      } else live.innerHTML = fresh.innerHTML;
+    } else {
+      root.innerHTML = `<div class="alert enter" data-id="${esc(a.id)}">${render(a)}</div>`;
+    }
     const t = root.querySelector('.banner-text');
     if (t) fit(t, { min: 20 });
     timer = setTimeout(() => {

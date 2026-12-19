@@ -86,6 +86,8 @@ function addGoal(log, matchId, goal = {}, now = new Date()) {
     assister: goal.assister ? String(goal.assister).slice(0, 60) : null,
     ownGoal: !!goal.ownGoal,
     minute: cleanMinute(goal.minute),
+    source: goal.source === 'ocr' ? 'ocr' : 'panel',
+    pending: !!goal.pending,
     at: now.toISOString(),
   };
   const next = { ...match, events: [...(match.events || []), event] };
@@ -100,6 +102,23 @@ function removeEvent(log, matchId, eventId) {
   if (!event) throw new Error('That goal is not in the log');
   const next = { ...match, events: match.events.filter((e) => e.id !== eventId) };
   if (next.endedAt) next.final = scoreFromEvents(next);
+  return { log: replace(log, next), match: next, event };
+}
+
+/** Fill in or change a logged goal (e.g. the scorer for a goal OCR spotted). */
+function updateEvent(log, matchId, eventId, patch = {}) {
+  const match = getMatch(log, matchId);
+  if (!match) throw new Error('No match in progress');
+  const i = (match.events || []).findIndex((e) => e.id === eventId);
+  if (i === -1) throw new Error('That goal is not in the log');
+  const event = { ...match.events[i] };
+  for (const k of ['scorerId', 'scorer', 'assisterId', 'assister']) if (k in patch) event[k] = patch[k] ? String(patch[k]).slice(0, 60) : null;
+  if ('ownGoal' in patch) event.ownGoal = !!patch.ownGoal;
+  if ('minute' in patch) event.minute = cleanMinute(patch.minute);
+  if ('pending' in patch) event.pending = !!patch.pending;
+  const events = [...match.events];
+  events[i] = event;
+  const next = { ...match, events };
   return { log: replace(log, next), match: next, event };
 }
 
@@ -128,6 +147,6 @@ function outcome(final) {
 }
 
 module.exports = {
-  EMPTY_LOG, matchIdFor, getMatch, startMatch, addGoal, removeEvent, setScore, endMatch,
+  EMPTY_LOG, matchIdFor, getMatch, startMatch, addGoal, removeEvent, updateEvent, setScore, endMatch,
   scoreFromEvents, boardScore, outcome, cleanMinute,
 };

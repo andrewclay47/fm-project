@@ -187,13 +187,15 @@
           <div class="periods">${PERIOD_BTNS.map((p) => `<button type="button" class="btn ${m.period === p ? 'on' : ''}" data-period="${p}">${p}</button>`).join('')}</div>
           <button type="button" class="btn danger block" data-act="ft" style="margin-top:10px">Full time</button>
         </div>`}
+      ${ocrCardHtml()}
       <div class="card">
         <h2>Goals</h2>
         ${events.length ? `<ul class="list">${events.map((ev) => `
           <li class="${ev.side === 'them' ? 'event-them' : ''}">
             <span class="event-min">${ev.minute ? `${esc(ev.minute)}'` : '–'}</span>
             <span class="main"><b>${ev.side === 'them' ? esc(m.opponent) : esc(ev.ownGoal ? (ev.scorer ? `${ev.scorer} (OG)` : 'Own goal') : (ev.scorer || us))}</b>
-              <span class="muted">${ev.side === 'them' ? (ev.scorer ? esc(ev.scorer) : 'Goal against') : ev.assister ? `Assist: ${esc(ev.assister)}` : ev.ownGoal ? 'Own goal' : ''}</span></span>
+              <span class="muted">${[ev.side === 'them' ? (ev.scorer ? esc(ev.scorer) : 'Goal against') : ev.assister ? `Assist: ${esc(ev.assister)}` : ev.ownGoal ? 'Own goal' : '', ev.source === 'ocr' ? 'spotted by the score reader' : ''].filter(Boolean).join(' · ')}</span></span>
+            ${ev.pending ? `<button type="button" class="btn small primary" data-name="${esc(ev.id)}">Who scored?</button>` : ''}
             <button type="button" class="btn small" data-undo="${esc(ev.id)}">Undo</button>
           </li>`).join('')}</ul>` : '<div class="empty">No goals yet.</div>'}
         ${e.adjust && (e.adjust.us || e.adjust.them) ? `<p class="muted small">Score includes a manual correction (${e.adjust.us >= 0 ? '+' : ''}${e.adjust.us} / ${e.adjust.them >= 0 ? '+' : ''}${e.adjust.them}).</p>` : ''}
@@ -213,6 +215,8 @@
     bindSteppers(el);
     el.querySelectorAll('[data-period]').forEach((b) => { b.onclick = () => act(() => post('/match/period', { period: b.dataset.period })); });
     el.querySelectorAll('[data-undo]').forEach((b) => { b.onclick = () => act(() => del(`/match/event/${b.dataset.undo}`), 'Goal removed'); });
+    el.querySelectorAll('[data-name]').forEach((b) => { b.onclick = () => { const ev = (S.entry.events || []).find((x) => x.id === b.dataset.name); if (ev) goalPrompt(ev); }; });
+    bindOcr(el);
     const on = (a, fn) => { const b = el.querySelector(`[data-act="${a}"]`); if (b) b.onclick = fn; };
     on('goal-us', goalUs);
     on('goal-them', goalThem);
@@ -247,12 +251,14 @@
         <button type="button" class="btn primary block big" style="margin-top:14px;min-height:64px" data-act="ko">Kick off</button>
         <p class="muted small" style="margin:8px 0 0">The scoreboard appears and the graphics switch to the match playlist.</p>
       </div>
+      ${ocrCardHtml()}
       ${recent.length ? `<div class="card"><h2>Recent matches</h2><ul class="list">${recent.map((r) => `
         <li><span class="main"><b>${r.venue === 'A' ? '@ ' : 'v '}${esc(r.opponent)}</b><span class="muted">${esc(fmtDate(r.date))} · ${r.events.length} goal${r.events.length === 1 ? '' : 's'} logged</span></span>
         ${r.final ? `<span class="pill ${r.final.us > r.final.them ? 'g' : r.final.us < r.final.them ? 'r' : ''}">${r.final.us}–${r.final.them}</span>` : '<span class="pill">Open</span>'}</li>`).join('')}</ul></div>` : ''}`;
   }
 
   function bindPreMatch(el) {
+    bindOcr(el);
     let venue = 'H';
     el.querySelectorAll('[data-fx]').forEach((li) => { li.onclick = () => { S.pickFixture = +li.dataset.fx; el.querySelector('[data-opp]').value = ''; renderMatch(); }; });
     el.querySelectorAll('[data-venue]').forEach((b) => {
@@ -266,42 +272,113 @@
     };
   }
 
-  function goalUs() {
-    const goal = { side: 'us', minute: '' };
-    const minuteHtml = `<label class="field" style="margin-bottom:10px"><span>Minute (optional)</span><input type="text" inputmode="numeric" placeholder="e.g. 23 or 45+2" data-minute maxlength="6"></label>`;
-    const send = async () => {
-      closeSheet();
-      const r = await act(() => post('/match/goal', goal));
-      if (r) toast(`Goal: ${r.event.scorer || clubName()}`, { action: { label: 'Undo', run: () => act(() => del(`/match/event/${r.event.id}`), 'Goal removed') } });
-    };
-    const readMin = (sh) => { const i = sh.querySelector("[data-minute]"); if (i) goal.minute = i.value.trim(); };
+  // ---------------- score reader (OCR) card ----------------
+  function ocrSummary() {
+    const o = S.ocr;
+    if (!o) return { cls: '', text: 'Checking…' };
+    if (!o.worker.connected) return { cls: 'r', text: 'Worker not running', detail: 'Start the server with start.bat so it launches the score reader.' };
+    if (!o.calibration) return { cls: 'r', text: 'Not calibrated', detail: 'On the PC, open /calibrate and draw the score and clock boxes.' };
+    if (!o.enabled) return { cls: '', text: 'Off', detail: 'Score and clock are updated by hand.' };
+    if (o.worker.error && o.worker.capture === 'none') return { cls: 'r', text: 'No capture', detail: o.worker.error };
+    const r = o.reading;
+    if (!r || r.idle) return { cls: 'g', text: 'Ready', detail: r && r.reason === 'No match in progress' ? 'Starts reading at kick-off.' : (o.worker.label || '') };
+    if (!r.onScreen) return { cls: 'y', text: 'Paused', detail: 'Match screen not visible (menus or tactics open).' };
+    const sc = r.read && r.read.score ? `${r.read.score[0]}–${r.read.score[1]}` : '?';
+    const ck = r.read && r.read.clock ? ` · ${r.read.clock.display}${r.read.clock.token ? '' : "'"}` : '';
+    return { cls: 'g', text: 'Reading', detail: `Sees ${sc}${ck}${r.notes && r.notes.length ? ` · ${r.notes[0]}` : ''}` };
+  }
+
+  function ocrCardHtml() {
+    const o = S.ocr;
+    const sum = ocrSummary();
+    return `<div class="card" id="ocr-card">
+      <div class="toggle"><span><b>Score reader</b> <span class="pill ${sum.cls}">${esc(sum.text)}</span><br><span class="muted small">${esc(sum.detail || '')}</span></span>
+      <button type="button" class="switch ${o && o.enabled ? 'on' : ''}" data-act="ocr" aria-label="Score reader on or off"></button></div>
+    </div>`;
+  }
+
+  function bindOcr(root) {
+    const b = root.querySelector('[data-act="ocr"]');
+    if (b) b.onclick = () => act(() => post('/ocr/enabled', { enabled: !(S.ocr && S.ocr.enabled) })).then((r) => { if (r) { S.ocr = r; refreshOcrCard(); } });
+  }
+
+  function refreshOcrCard() {
+    const card = $('#ocr-card');
+    if (!card) return;
+    card.outerHTML = ocrCardHtml();
+    bindOcr($('#tab-match'));
+  }
+
+  /**
+   * Scorer → assister picker. opts: { title, minute: initial minute or null (no minute box),
+   * extraTop: [{label, value}], onDone(goal) } where goal = { playerId?, assistId?, ownGoal?, minute?, skip? }.
+   */
+  function pickScorer(opts) {
+    const goal = {};
+    const withMinute = opts.minute !== null;
+    const minuteHtml = withMinute ? `<label class="field" style="margin-bottom:10px"><span>Minute (optional)</span><input type="text" inputmode="numeric" placeholder="e.g. 23 or 45+2" data-minute maxlength="6" value="${esc(opts.minute || '')}"></label>` : '';
+    if (withMinute && opts.minute) goal.minute = opts.minute;
     pickPlayer({
-      title: `Goal ${clubName()}: who scored?`,
-      before: minuteHtml,
-      top: [{ label: 'Skip: celebrate without names', value: 'skip', cls: 'primary' }, { label: 'Own goal (theirs)', value: 'og' }],
-      bind: (sh) => { sh.querySelector("[data-minute]").oninput = () => readMin(sh); },
+      title: opts.title,
+      before: (opts.note || '') + minuteHtml,
+      top: [{ label: 'Skip: celebrate without names', value: 'skip', cls: 'primary' }, { label: 'Own goal (theirs)', value: 'og' }, ...(opts.extraTop || [])],
+      bind: (sh) => { const i = sh.querySelector('[data-minute]'); if (i) i.oninput = () => { goal.minute = i.value.trim(); }; },
       onPick: (v) => {
-        if (v === 'skip') return send();
-        if (v === 'og') { goal.ownGoal = true; return send(); }
+        if (v === 'skip') { closeSheet(); return opts.onDone({ ...goal, skip: true }); }
+        if (v === 'og') { closeSheet(); return opts.onDone({ ...goal, ownGoal: true }); }
+        if (typeof v === 'string') { closeSheet(); return opts.onDone({ ...goal, action: v }); }
         goal.playerId = v.id;
-        pickPlayer({
+        return pickPlayer({
           title: `${v.short || v.name}: assist?`,
           exclude: new Set([v.id]),
           top: [{ label: 'No assist: celebrate now', value: 'none', cls: 'primary' }],
-          onPick: (a) => { if (a !== 'none') goal.assistId = a.id; send(); },
+          onPick: (a) => { closeSheet(); if (a !== 'none') goal.assistId = a.id; opts.onDone(goal); },
         });
+      },
+    });
+  }
+
+  const undoToast = (text, id) => toast(text, { action: { label: 'Undo', run: () => act(() => del(`/match/event/${id}`), 'Goal removed') } });
+
+  function goalUs() {
+    pickScorer({
+      title: `Goal ${clubName()}: who scored?`,
+      minute: '',
+      onDone: async (g) => {
+        const r = await act(() => post('/match/goal', { side: 'us', playerId: g.playerId, assistId: g.assistId, ownGoal: !!g.ownGoal, minute: g.minute }));
+        if (r) undoToast(`Goal: ${r.event.scorer || clubName()}`, r.event.id);
+      },
+    });
+  }
+
+  /** OCR spotted one of our goals: ask who scored (the celebration waits for this, briefly). */
+  let promptFor = null;
+  function goalPrompt(event) {
+    promptFor = event.id;
+    pickScorer({
+      title: `Goal detected: who scored?`,
+      note: `<p class="muted small" style="margin:0 0 8px">The score reader saw ${esc(clubName())} score${event.minute ? ` (${esc(event.minute)}')` : ''}. Pick the scorer and the celebration plays with their name.</p>`,
+      minute: null,
+      extraTop: [{ label: 'Not a goal: undo it', value: 'undo' }],
+      onDone: async (g) => {
+        promptFor = null;
+        if (g.action === 'undo') return act(() => del(`/match/event/${event.id}`), 'Goal removed');
+        const body = g.skip ? {} : { playerId: g.playerId || null, assistId: g.assistId || null, ownGoal: !!g.ownGoal };
+        const r = await act(() => post(`/match/event/${event.id}`, body));
+        if (r) toast(`Goal: ${r.event.scorer || clubName()}`);
+        return r;
       },
     });
   }
 
   async function goalThem() {
     const r = await act(() => post('/match/goal', { side: 'them' }));
-    if (r) toast(`Goal ${S.match.opponent}`, { action: { label: 'Undo', run: () => act(() => del(`/match/event/${r.event.id}`), 'Goal removed') } });
+    if (r) undoToast(`Goal ${S.match.opponent}`, r.event.id);
   }
 
   async function loadMatch() {
-    const [cur, fx, lg] = await Promise.all([get('/match/current'), get('/match/fixtures'), get('/match/log')]);
-    S.match = cur.match; S.entry = cur.entry; S.fixtures = fx.fixtures || []; S.recent = lg.matches || [];
+    const [cur, fx, lg, ocr] = await Promise.all([get('/match/current'), get('/match/fixtures'), get('/match/log'), get('/ocr/status')]);
+    S.match = cur.match; S.entry = cur.entry; S.fixtures = fx.fixtures || []; S.recent = lg.matches || []; S.ocr = ocr;
     if (S.pickFixture >= S.fixtures.length) S.pickFixture = 0;
   }
 
@@ -800,6 +877,17 @@
   Overlay.on('graphic', (m) => { S.graphic = m.action === 'show' ? m.graphic : null; if (S.tab === 'graphics') renderGraphics(); });
   Overlay.on('ticker', (m) => { S.fact = m.action === 'show' ? m.fact : null; if (S.tab === 'facts' && document.activeElement?.dataset?.fq === undefined) renderFacts(); });
   Overlay.on('settings', (m) => { S.settings = m.settings; });
+  Overlay.on('ocr', (m) => { S.ocr = m.status; refreshOcrCard(); });
+  Overlay.on('goalPrompt', (m) => {
+    if (m.resolved) {
+      if (promptFor === m.event.id) { promptFor = null; closeSheet(); }
+      return;
+    }
+    if (m.event && m.event.side === 'us' && m.event.pending) goalPrompt(m.event);
+  });
+  Overlay.on('ocrFullTime', () => {
+    toast('Full time detected', { action: { label: 'Save full time', run: () => act(() => post('/match/end'), 'Full time saved') } });
+  });
   Overlay.on('data', async (m) => {
     const ch = m.changed || [];
     try {

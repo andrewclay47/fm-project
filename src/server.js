@@ -16,6 +16,8 @@ const { computeLayout } = require('./graphics/layout');
 const { interest } = require('./insights');
 const match = require('./match/state');
 const { controlRoutes } = require('./control');
+const { createMatchOps } = require('./match/ops');
+const { createOcr } = require('./ocr/service');
 
 const ALERT_MS = { goal: 9000, chant: 6000, info: 5000 };
 
@@ -30,6 +32,8 @@ function publicConfig(config) {
 
 function createServer({ store = new Store(), rng, clock, watch = true, log = console } = {}) {
   const app = express();
+  // Frames and calibration images from the OCR worker / calibration page are bigger than the rest.
+  app.use(['/api/ocr/frame', '/api/ocr/calibration'], express.json({ limit: '25mb' }));
   app.use(express.json({ limit: '1mb' }));
 
   const server = http.createServer(app);
@@ -72,6 +76,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
     if (changed.includes('facts') || changed.includes('config') || changed.includes('settings')) ticker.refresh();
     if (changed.includes('config') || changed.includes('settings')) ticker.setInterval(store.settings().tickerSec);
     if (changed.includes('config')) broadcast('config', { config: publicConfig(store.config) });
+    if (changed.includes('config')) ocr.applyConfig();
     broadcast('data', { changed });
   });
   store.on('error', (e) => log.warn(`[data] ${e.message} (kept the last good copy)`));
@@ -153,7 +158,10 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   api.get('/match', (req, res) => res.json(matchState));
   api.post('/match', (req, res) => res.json(setMatch(req.body || {})));
 
-  api.use(controlRoutes({ store, rotation, ticker, alert, broadcast, getMatch: () => matchState, setMatch }));
+  const matchOps = createMatchOps({ store, getMatch: () => matchState, setMatch, alert, broadcast });
+  api.use(controlRoutes({ store, ticker, broadcast, matchOps }));
+  const ocr = createOcr({ store, getMatch: () => matchState, matchOps, broadcast, log, ...(clock ? { clock } : {}) });
+  api.use(ocr.routes);
 
   app.use('/api', api);
 
@@ -165,10 +173,11 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   if (watch) store.watch();
 
   return {
-    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState,
+    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState, matchOps, ocr,
     start() { rotation.start(); ticker.start(); },
     async close() {
       rotation.stop();
+      matchOps.stop();
       ticker.stop();
       for (const ws of wss.clients) ws.terminate();
       await new Promise((r) => wss.close(r));

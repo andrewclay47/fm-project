@@ -11,3 +11,7 @@ Thumbs.db
 # Live match state (changes every few seconds during a match)
 data/state/match.json
 data/state/stream-data.prev.json
+
+# Score reader: boxes are drawn per PC/OBS layout; on/off is a runtime switch
+data/state/calibration.json
+data/state/ocr.json
