@@ -15,7 +15,8 @@
     "frames": "node scripts/py.js scripts/frames.py",
     "facts": "node scripts/facts.js",
     "test:ocr": "node scripts/py.js -m unittest discover -s ocr -p \"test_*.py\"",
-    "ocr": "node scripts/py.js ocr/worker.py"
+    "ocr": "node scripts/py.js ocr/worker.py",
+    "export-hub": "node scripts/export-hub.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

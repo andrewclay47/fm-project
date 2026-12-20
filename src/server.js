@@ -1,5 +1,5 @@
 'use strict';
-// Local server: serves the overlays (and later the control panel and hub), a small JSON API, and a
+// Local server: serves the overlays, the control panel and the save hub, a small JSON API, and a
 // websocket that pushes graphics, ticker facts, alerts and match state to every connected page.
 // No auth: it's meant for your PC and phone on your home network only.
 
@@ -23,6 +23,7 @@ const { createTableOps } = require('./table/ops');
 const { createTableScan } = require('./table/scan');
 const { createChants } = require('./chants');
 const { createTwitch } = require('./twitch');
+const { mountHub } = require('./hub');
 
 const ALERT_MS = { goal: 9000, chant: 6000, info: 5000 };
 
@@ -182,6 +183,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
 
   // ---- pages ----
   app.use('/fonts', express.static(path.join(ROOT, 'node_modules', '@fontsource', 'oswald', 'files'), { maxAge: '7d' }));
+  mountHub(app, { store, log: (m) => log.warn(`[hub] ${m}`) });
   app.use(express.static(path.join(ROOT, 'public'), { extensions: ['html'] }));
   app.get('/', (req, res) => res.redirect('/overlay/'));
 

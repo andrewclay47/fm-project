@@ -1,6 +1,6 @@
 # What to record before each stream
 
-`/update-from-video` can only read what's on screen. Record at 1080p (OBS/Streamlabs "Record" or Windows Game Bar),
+`/update-from-video` can only read what's on screen. Record at 1080p (OBS "Start Recording", or Windows Game Bar),
 pause about a second on each screen, and scroll lists slowly (about one screen-height per second).
 Don't advance time in FM while recording.
 
