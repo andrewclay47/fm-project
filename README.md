@@ -215,6 +215,23 @@ A small website about the save, built from the same data: `http://localhost:3030
 Each season is kept separate: when the in-game season rolls over, the old season moves under **Season ▾** in the header.
 The hub only reads data; there are no logins and nothing on it changes anything.
 
+### What it looks like
+
+Home, records and the phone squad page use the real save data (one update so far). The player, table and season-menu
+shots use test data with two updates and a past season, so the charts have lines.
+
+| Home | Player |
+|---|---|
+| ![Hub home page: 10th of 22, form, next fixture, latest results, top scorers, fun facts](docs/screenshots/hub-home.png) | ![Player page for Luis Lima: stat tiles, rankings, chant, goals logged on stream, trend charts](docs/screenshots/hub-player.png) |
+
+| Table | Records |
+|---|---|
+| ![League table with zones, position chart and points race](docs/screenshots/hub-table.png) | ![Records: season by season, all-time scorers, biggest wins and defeats, milestones](docs/screenshots/hub-records.png) |
+
+| Squad on a phone | Season menu on a phone |
+|---|---|
+| <img src="docs/screenshots/hub-squad-phone.png" alt="Squad table on a phone with search and position filter" width="300"> | <img src="docs/screenshots/hub-seasons-phone.png" alt="Season menu open on the home page on a phone" width="300"> |
+
 ## 9. Publishing the hub
 
 ```bash
