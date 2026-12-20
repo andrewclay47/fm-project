@@ -48,7 +48,7 @@ main { padding: 14px 14px 0; max-width: 720px; margin: 0 auto; }
 .tab.active { display: block; }
 
 /* bottom tabs */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(6, 1fr);
   height: calc(var(--tabs-h) + var(--safe-b)); padding-bottom: var(--safe-b); background: var(--primary); border-top: 1px solid var(--line); }
 .tabs button { background: none; border: 0; color: var(--muted); font: 600 12px 'Oswald', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .tabs button .ico { font-size: 20px; line-height: 1; }
@@ -113,7 +113,7 @@ label.field > span { display: block; font-size: 13px; color: var(--muted); margi
 .score-line .nums span { color: var(--muted); margin: 0 4px; }
 .goal-us { background: var(--secondary); color: #0b1f4b; }
 .goal-them { background: transparent; border: 2px solid var(--accent); }
-.periods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.periods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .periods .btn { min-height: 46px; padding: 6px; }
 .event-min { font: 700 18px 'Oswald', sans-serif; min-width: 44px; color: var(--secondary); }
 .event-them .event-min { color: var(--accent); }
@@ -222,3 +222,29 @@ label.field > span { display: block; font-size: 13px; color: var(--muted); margi
 .scan-grid tr.msg td:empty { display: none; }
 .legend { display: flex; gap: 10px; margin-top: 8px; }
 .legend span { padding: 2px 8px; border-radius: 6px; border: 1px solid transparent; }
+
+/* ---- Chat tab ---- */
+.chat-state { display: flex; align-items: center; gap: 10px; }
+.chat-state .big-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
+.chat-state.connected .big-dot { background: #2ecc71; box-shadow: 0 0 0 4px rgba(46,204,113,0.18); }
+.chat-state.connecting .big-dot { background: var(--secondary); }
+.chat-state b { font: 600 18px 'Oswald', sans-serif; letter-spacing: 0.02em; }
+.poll-q { font: 600 20px 'Oswald', sans-serif; margin: 2px 0 10px; }
+.poll-opt { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; overflow: hidden; background: var(--bg); }
+.poll-opt .fill { position: absolute; inset: 0 auto 0 0; background: rgba(255,209,0,0.22); transition: width 400ms ease; }
+.poll-opt.win { border-color: var(--secondary); }
+.poll-opt.win .fill { background: rgba(255,209,0,0.42); }
+.poll-opt .txt { position: relative; display: flex; justify-content: space-between; gap: 8px; }
+.poll-opt .n { color: var(--secondary); font-weight: 700; margin-right: 6px; }
+.opt-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.opt-row .n { width: 26px; flex: none; color: var(--secondary); font: 700 16px 'Oswald', sans-serif; }
+.opt-row input { flex: 1; min-width: 0; }
+.recent li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.recent li:last-child { border-bottom: 0; }
+.recent .who { font-weight: 600; flex: none; max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent .what { flex: 1; min-width: 0; word-break: break-word; }
+.recent .out { flex: none; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.recent .out.ran { color: #2ecc71; }
+.recent .out.cooldown { color: var(--secondary); }
+.recent .out.ignored { color: var(--muted); }
+.test-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--card-2); color: var(--muted); margin-left: 4px; text-transform: uppercase; letter-spacing: 0.06em; }

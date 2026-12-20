@@ -86,7 +86,7 @@ function addGoal(log, matchId, goal = {}, now = new Date()) {
     assister: goal.assister ? String(goal.assister).slice(0, 60) : null,
     ownGoal: !!goal.ownGoal,
     minute: cleanMinute(goal.minute),
-    source: goal.source === 'ocr' ? 'ocr' : 'panel',
+    source: ['ocr', 'chat'].includes(goal.source) ? goal.source : 'panel',
     pending: !!goal.pending,
     at: now.toISOString(),
   };

@@ -10,7 +10,8 @@ function shortTeam(name) {
   return String(name || '').replace(/^(F\.?C\.?|C\.?D\.?|S\.?D\.?|U\.?D\.?|R\.?C\.?D\.?|C\.?F\.?)\s+/i, '').trim();
 }
 
-function player(ctx, { playerId }) {
+function player(ctx, opts) {
+  const { playerId } = opts;
   const s = ctx.snapshot;
   const p = (s?.squad || []).find((x) => x.id === playerId);
   if (!p) return null;
@@ -37,6 +38,7 @@ function player(ctx, { playerId }) {
     ].filter((x) => x.value != null),
     lines: playerLines(s, p.id, { max: 3 }).slice(1),
     value: fmtMoneyRange(p.value),
+    requestedBy: opts.requestedBy ? String(opts.requestedBy).slice(0, 25) : null,
   };
 }
 

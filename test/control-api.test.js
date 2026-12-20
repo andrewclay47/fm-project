@@ -171,7 +171,7 @@ test('control: settings turn flavour lines off and change the ticker interval', 
   s.store.factsDoc = { facts: [...s.store.factsDoc.facts, { id: 'flav', text: 'Flavour line', source: 'claude-flavour', category: 'flavour', priority: 50 }] };
   assert.ok(s.store.facts().some((f) => f.id === 'flav'));
   const r = await s.post('/api/settings', { flavour: false, tickerSec: 9, bogus: 1 });
-  assert.deepEqual(r.body, { flavour: false, tickerSec: 9 });
+  assert.deepEqual(r.body, { flavour: false, tickerSec: 9, chatChants: true, chatStats: true, chatModCommands: true, chatPolls: true });
   assert.ok(!s.store.facts().some((f) => f.id === 'flav'));
   assert.equal(s.srv.ticker.state().tickerSec, 9);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(s.root, 'data', 'state', 'settings.json'), 'utf8')), { flavour: false, tickerSec: 9 });

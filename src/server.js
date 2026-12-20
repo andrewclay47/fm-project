@@ -21,6 +21,8 @@ const { createOcr } = require('./ocr/service');
 const { createSnapshotSaver } = require('./snapshotSaver');
 const { createTableOps } = require('./table/ops');
 const { createTableScan } = require('./table/scan');
+const { createChants } = require('./chants');
+const { createTwitch } = require('./twitch');
 
 const ALERT_MS = { goal: 9000, chant: 6000, info: 5000 };
 
@@ -33,7 +35,7 @@ function publicConfig(config) {
   };
 }
 
-function createServer({ store = new Store(), rng, clock, watch = true, log = console, claude } = {}) {
+function createServer({ store = new Store(), rng, clock, watch = true, log = console, claude, twitch: twitchOpts = {} } = {}) {
   const app = express();
   // Frames and calibration images from the OCR worker / calibration page are bigger than the rest.
   app.use(['/api/ocr/frame', '/api/ocr/calibration', '/api/table/scan'], express.json({ limit: '25mb' }));
@@ -71,6 +73,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
 
   rotation.on('show', (graphic) => broadcast('graphic', { action: 'show', graphic }));
   rotation.on('hide', (graphic) => broadcast('graphic', { action: 'hide', graphic }));
+  rotation.on('update', (graphic) => broadcast('graphic', { action: 'update', graphic }));
   rotation.on('state', (state) => broadcast('rotation', { state }));
   ticker.on('fact', (fact) => broadcast('ticker', { action: 'show', fact }));
   ticker.on('hide', () => broadcast('ticker', { action: 'hide' }));
@@ -80,6 +83,7 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
     if (changed.includes('config') || changed.includes('settings')) ticker.setInterval(store.settings().tickerSec);
     if (changed.includes('config')) broadcast('config', { config: publicConfig(store.config) });
     if (changed.includes('config')) ocr.applyConfig();
+    if (changed.includes('config')) twitch.applyConfig();
     broadcast('data', { changed });
   });
   store.on('error', (e) => log.warn(`[data] ${e.message} (kept the last good copy)`));
@@ -88,7 +92,8 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   function alert(payload) {
     const kind = ALERT_MS[payload.kind] ? payload.kind : 'info';
     const ms = Math.max(2000, Math.min(30000, Number(payload.durationMs) || ALERT_MS[kind]));
-    rotation.pauseFor(ms);
+    // Banners (chant/info) sit top centre, so a poll held on the stage stays up under them.
+    if (!(rotation.held && kind !== 'goal')) rotation.pauseFor(ms, { banner: kind !== 'goal' });
     ticker.hold(ms);
     const a = { ...payload, kind, durationMs: ms, id: `${kind}-${Date.now()}` };
     broadcast('alert', { alert: a });
@@ -163,12 +168,15 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
 
   const saveSnapshot = createSnapshotSaver({ store, ticker, broadcast });
   const tableOps = createTableOps({ store, saveSnapshot, queueGraphic: (req) => rotation.queueNow(req), broadcast });
-  const matchOps = createMatchOps({ store, getMatch: () => matchState, setMatch, alert, broadcast, log, onFullTime: (entry) => tableOps.fullTime(entry) });
+  const chants = createChants({ store, ...(rng ? { rng } : {}) });
+  const matchOps = createMatchOps({ store, getMatch: () => matchState, setMatch, alert, broadcast, log, chants, onFullTime: (entry) => tableOps.fullTime(entry) });
   api.use(controlRoutes({ store, ticker, broadcast, matchOps }));
   const ocr = createOcr({ store, getMatch: () => matchState, matchOps, broadcast, log, ...(clock ? { clock } : {}) });
   api.use(ocr.routes);
   const tableScan = createTableScan({ store, ocr, tableOps, broadcast, log, ...(claude !== undefined ? { claude } : {}) });
   api.use(tableScan.routes);
+  const twitch = createTwitch({ store, rotation, alert, matchOps, getMatch: () => matchState, chants, broadcast, log, ...twitchOpts });
+  api.use(twitch.routes);
 
   app.use('/api', api);
 
@@ -180,15 +188,17 @@ function createServer({ store = new Store(), rng, clock, watch = true, log = con
   if (watch) store.watch();
 
   return {
-    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState, matchOps, ocr, tableOps, tableScan,
+    app, server, wss, store, rotation, ticker, alert, setMatch, getMatch: () => matchState, matchOps, ocr, tableOps, tableScan, twitch, chants,
     start() {
       try { if (tableOps.seed()) log.log?.('[table] started data/history/table-log.json from the current table'); } catch (e) { log.warn(`[table] ${e.message}`); }
       rotation.start(); ticker.start();
+      try { twitch.start(); } catch (e) { log.warn(`[twitch] ${e.message}`); }
     },
     async close() {
       rotation.stop();
       matchOps.stop();
       tableScan.stop();
+      twitch.stop();
       ticker.stop();
       for (const ws of wss.clients) ws.terminate();
       await new Promise((r) => wss.close(r));

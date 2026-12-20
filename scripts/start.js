@@ -44,6 +44,8 @@ srv.server.listen(port, '0.0.0.0', () => {
   }
   for (const w of require('../src/graphics/layout').computeLayout(config.layout).warnings) console.log(`Layout warning: ${w}`);
   console.log(`\nScore reader calibration (on this PC): ${local}/calibrate`);
+  const channel = String(config.twitch?.channel || '').trim();
+  console.log(channel ? `Twitch chat: reading #${channel.replace(/^#/, '').toLowerCase()} (status on the Chat tab)` : 'Twitch chat: off (add your channel to config.json → twitch.channel)');
   console.log('\nPress Ctrl+C to stop.\n');
   srv.start();
   startWorker(port);

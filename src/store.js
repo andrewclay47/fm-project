@@ -1,6 +1,6 @@
 'use strict';
 // Loads data/ into memory and watches it. Emits 'change' with the list of things that changed:
-// 'snapshot', 'facts', 'xi', 'config', 'settings'. Writes go through writeJson (atomic temp + rename).
+// 'snapshot', 'facts', 'xi', 'config', 'settings', 'chants'. Writes go through writeJson (atomic temp + rename).
 // Tests pass { root, dataDir } to work on a temp copy and never touch the real data folder.
 
 const fs = require('fs');
@@ -16,6 +16,7 @@ function filesFor(root, dataDir) {
     xi: path.join(dataDir, 'state', 'xi.json'),
     settings: path.join(dataDir, 'state', 'settings.json'),
     config: path.join(root, 'config.json'),
+    chants: path.join(root, 'chants.json'),
   };
 }
 
@@ -26,6 +27,11 @@ const FILES = filesFor(ROOT, DATA);
 const SETTING_KEYS = {
   flavour: (v) => !!v,
   tickerSec: (v) => Math.max(4, Math.min(120, Math.round(Number(v) || 15))),
+  // Twitch chat switches (Chat tab)
+  chatChants: (v) => !!v,
+  chatStats: (v) => !!v,
+  chatModCommands: (v) => !!v,
+  chatPolls: (v) => !!v,
 };
 
 class Store extends EventEmitter {
@@ -38,6 +44,7 @@ class Store extends EventEmitter {
     this.factsDoc = { facts: [] };
     this.xi = null;
     this.config = {};
+    this.chants = {};
     this.settingsDoc = {};
     this.watcher = null;
     this.pending = new Set();
@@ -61,6 +68,7 @@ class Store extends EventEmitter {
       if (kind === 'xi') this.xi = readJson(f);
       if (kind === 'config') this.config = readJson(f, {}) || {};
       if (kind === 'settings') this.settingsDoc = readJson(f, {}) || {};
+      if (kind === 'chants') this.chants = readJson(f, {}) || {};
       return true;
     } catch (e) {
       // A half-edited file by hand: keep the last good copy and say so.
@@ -75,6 +83,10 @@ class Store extends EventEmitter {
     return {
       flavour: 'flavour' in s ? !!s.flavour : this.config?.facts?.flavour !== false,
       tickerSec: SETTING_KEYS.tickerSec(s.tickerSec ?? this.config?.facts?.tickerSec ?? 15),
+      chatChants: s.chatChants !== false,
+      chatStats: s.chatStats !== false,
+      chatModCommands: s.chatModCommands !== false,
+      chatPolls: s.chatPolls !== false,
     };
   }
 

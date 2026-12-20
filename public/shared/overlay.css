@@ -187,3 +187,22 @@ body.preview .conn.down { display: block; }
 .banner-text { flex: 1; display: flex; align-items: center; padding: 0 26px; font-size: 36px; font-weight: 500; background: var(--primary); overflow: hidden; line-height: 1.1; }
 .banner.against .banner-label { background: var(--draw); color: var(--primary-3); }
 .banner.chant .banner-label { background: var(--accent); color: #fff; }
+
+/* ---- chat: poll card, !stats footer, chant + tally on the goal ---- */
+.tag.live { animation: live-pulse 1.6s ease-in-out infinite; }
+@keyframes live-pulse { 50% { opacity: 0.55; } }
+.poll-lead { font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin: 2px 0 12px; }
+.poll-rows { display: flex; flex-direction: column; gap: 10px; }
+.poll-row { position: relative; display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 18px; border-radius: 6px; background: rgba(255,255,255,0.07); overflow: hidden; font-size: 28px; }
+.poll-row .bar { position: absolute; inset: 0 auto 0 0; height: auto; margin: 0; border-radius: 0; background: rgba(255,209,0,0.28); transition: width 600ms var(--ease-out); }
+.poll-row.win { box-shadow: inset 0 0 0 3px var(--secondary); }
+.poll-row.win .bar { background: rgba(255,209,0,0.5); }
+.poll-row > span { position: relative; }
+.poll-row .key { color: var(--secondary); font-weight: 700; width: 44px; }
+.poll-row .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; text-transform: uppercase; }
+.poll-row .pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.poll-foot { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.card-foot.asked b { color: var(--secondary); font-weight: 600; }
+.goal-tally { position: relative; font-size: 34px; color: var(--secondary); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-8deg); animation: rise 500ms 800ms var(--ease-out) both; }
+.goal-chant { position: relative; margin-top: 18px; max-width: 1400px; text-align: center; font-size: 40px; font-style: italic; transform: rotate(-8deg); animation: rise 500ms 950ms var(--ease-out) both; }
+.banner-by { position: absolute; right: 12px; bottom: 6px; font-size: 16px; color: var(--muted); letter-spacing: 0.04em; }

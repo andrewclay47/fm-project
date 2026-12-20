@@ -12,13 +12,14 @@
     xi: null, xiDirty: false, presets: {}, slots: {}, xiProblems: [], hasVideoXi: false,
     review: null, data: null, reviewView: 'changes', fixView: 'squad', squadQ: '',
     table: null,
+    chat: null, pollDraft: { question: '', options: ['', ''], durationSec: 0 }, testAs: 'viewer', testText: '', testResult: null,
   };
 
   const TYPE_LABELS = {
     player: ['Player card', 'Pick a player'], team: ['Team', 'Season summary'], topScorers: ['Top scorers', 'Club top 5'],
     topAssisters: ['Top assists', 'Club top 5'], form: ['Form', 'Last 5 results'], xi: ['Starting XI', 'Predicted line-up'],
     table: ['Table', 'Around us'], fact: ['Fun fact', 'Big card'], nextFixture: ['Next fixture', 'Who we play next'],
-    tableUpdate: ['Table update', 'After full time'],
+    tableUpdate: ['Table update', 'After full time'], poll: ['Poll', 'Chat is voting'],
   };
   const PERIOD_BTNS = ['1H', 'HT', '2H', 'ET', 'PENS'];
 
@@ -1021,9 +1022,171 @@
   }
 
   // ======================================================================
+  // CHAT (Twitch commands + polls)
+  // ======================================================================
+  const POLL_LENGTHS = [[0, 'No limit'], [60, '1 min'], [120, '2 min'], [300, '5 min']];
+  const CHAT_SWITCHES = [
+    ['chatChants', 'Chants', '!<player> pops up their chant'],
+    ['chatStats', '!stats', 'Player card for anyone in chat'],
+    ['chatModCommands', 'Mod commands', '!goal, !card and !fact for you and your mods'],
+    ['chatPolls', 'Poll votes', '!1 to !4 while a poll runs'],
+  ];
+  const OUTCOME = { ran: 'Done', cooldown: 'Cooldown', ignored: 'Ignored', vote: 'Vote', none: 'Nothing' };
+  let pollTick = null;
+
+  function chatStatusHtml() {
+    const st = (S.chat && S.chat.status) || { state: 'off' };
+    const head = st.state === 'connected' ? `Reading #${st.channel}`
+      : st.channel ? (st.state === 'connecting' ? 'Connecting to Twitch…' : 'Not connected')
+        : 'Chat is off';
+    const detail = !st.channel ? 'Add your channel name to config.json (twitch → channel), then save the file.'
+      : st.state === 'connected' ? '' : (st.detail || '');
+    const replies = st.replies ? `Replies in chat as <b>${esc(st.bot)}</b>.`
+      : st.authFailed ? 'The bot login was refused: check twitchBotOauth in secrets.json. Replies show on the overlay instead.'
+        : 'No bot account: replies (like !hub) show on the overlay instead.';
+    return `<div class="chat-state ${esc(st.state)}"><span class="big-dot"></span><b>${esc(head)}</b></div>
+      ${detail ? `<p class="muted small" style="margin:8px 0 0">${esc(detail)}</p>` : ''}
+      ${st.channel ? `<p class="muted small" style="margin:8px 0 0">${replies}</p>` : ''}`;
+  }
+
+  function pollBars(p) {
+    return p.options.map((o) => `<div class="poll-opt ${o.winner ? 'win' : ''}"><div class="fill" style="width:${o.pct}%"></div>
+      <div class="txt"><span><span class="n">!${o.n}</span>${esc(o.label)}</span><span>${o.pct}% · ${o.votes}</span></div></div>`).join('');
+  }
+  const timeLeft = (p) => {
+    if (!p || !p.endsAt || p.status !== 'open') return '';
+    const s = Math.max(0, Math.round((Date.parse(p.endsAt) - Date.now()) / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} left`;
+  };
+
+  function pollCardHtml() {
+    const p = S.chat && S.chat.poll;
+    if (p && p.status === 'open') {
+      return `<h2>Poll <span class="pill r" style="margin-left:6px">Live</span></h2>
+        <div class="poll-q">${esc(p.question)}</div>${pollBars(p)}
+        <p class="muted small" style="margin:4px 0 12px"><span data-total>${p.total} vote${p.total === 1 ? '' : 's'}</span> <span data-left>${timeLeft(p) ? `· ${timeLeft(p)}` : ''}</span></p>
+        <div class="grid2"><button type="button" class="btn primary" data-poll="stop">End poll</button><button type="button" class="btn" data-poll="cancel">Cancel</button></div>
+        <p class="muted small" style="margin:10px 0 0">On the stage now; the graphics wait until it ends.</p>`;
+    }
+    if (p) {
+      return `<h2>Poll result</h2><div class="poll-q">${esc(p.question)}</div>${pollBars(p)}
+        <p class="muted small">${p.total} vote${p.total === 1 ? '' : 's'}${p.tie ? ' · a tie' : ''}. On screen for a few seconds.</p>
+        <button type="button" class="btn block" data-poll="cancel">Take it off now</button>`;
+    }
+    const d = S.pollDraft;
+    const last = S.chat && S.chat.last;
+    return `<h2>Poll</h2>
+      <input type="text" maxlength="120" placeholder="Question, e.g. Who scores first?" value="${esc(d.question)}" data-pq style="margin-bottom:10px">
+      ${d.options.map((o, i) => `<div class="opt-row"><span class="n">!${i + 1}</span><input type="text" maxlength="40" placeholder="Option ${i + 1}" value="${esc(o)}" data-po="${i}">${d.options.length > 2 ? `<button type="button" class="btn small ghost" data-rm="${i}" aria-label="Remove option">✕</button>` : ''}</div>`).join('')}
+      ${d.options.length < 4 ? '<button type="button" class="btn small ghost" data-add style="margin-bottom:10px">+ Add option</button>' : ''}
+      <div class="chips" style="margin-bottom:12px">${POLL_LENGTHS.map(([v, l]) => `<button type="button" class="${d.durationSec === v ? 'on' : ''}" data-len="${v}">${l}</button>`).join('')}</div>
+      <button type="button" class="btn primary block" data-poll="start">Start poll</button>
+      ${last ? `<h3>Last poll</h3><div class="muted small" style="margin-bottom:6px">${esc(last.question)} · ${last.total} vote${last.total === 1 ? '' : 's'}</div>${pollBars(last)}` : ''}`;
+  }
+
+  function recentHtml() {
+    const rows = (S.chat && S.chat.recent) || [];
+    if (!rows.length) return '<div class="empty">No chat commands yet.</div>';
+    return `<ul class="list recent">${rows.slice(0, 25).map((r) => `<li><span class="who">${esc(r.user)}${r.test ? '<span class="test-tag">test</span>' : ''}</span>
+      <span class="what">${esc(r.text)}${r.note ? `<br><span class="muted small">${esc(r.note)}</span>` : ''}</span>
+      <span class="out ${esc(r.outcome)}">${esc(OUTCOME[r.outcome] || r.outcome)}</span></li>`).join('')}</ul>`;
+  }
+
+  function renderChat() {
+    const el = $('#tab-chat');
+    if (!S.chat) { el.innerHTML = '<div class="card"><div class="empty">Loading…</div></div>'; loadChat().then(() => { if (S.tab === 'chat') renderChat(); }); return; }
+    const set = S.chat.settings || {};
+    const cd = S.chat.cooldowns || {};
+    const tr = S.testResult;
+    el.innerHTML = `
+      <div class="card"><h2>Twitch chat</h2>${chatStatusHtml()}</div>
+      <div class="card" id="poll-card">${pollCardHtml()}</div>
+      <div class="card">
+        <h2>Try a command</h2>
+        <p class="muted small" style="margin:0 0 10px">Runs exactly like chat would, without going live. Try <b>!lima</b>, <b>!stats sibo</b> or, as a mod, <b>!card akman</b>.</p>
+        <input type="text" placeholder="!stats lima" value="${esc(S.testText)}" data-tt style="margin-bottom:10px" autocapitalize="off" autocomplete="off">
+        <div class="row"><div class="seg grow">${[['viewer', 'As a viewer'], ['mod', 'As a mod']].map(([v, l]) => `<button type="button" class="${S.testAs === v ? 'on' : ''}" data-as="${v}">${l}</button>`).join('')}</div>
+        <button type="button" class="btn primary" data-act="test">Send</button></div>
+        ${tr ? `<p class="small" style="margin:10px 0 0"><b>${esc(OUTCOME[tr.outcome] || tr.outcome)}</b>${tr.note ? ` · ${esc(tr.note)}` : ''}${tr.option ? ` · vote for !${tr.option}` : ''}</p>` : ''}
+      </div>
+      <div class="card">
+        <h2>Chat features</h2>
+        ${CHAT_SWITCHES.map(([k, l, d]) => `<div class="toggle"><span>${esc(l)}<br><span class="muted small">${esc(d)}</span></span><button type="button" class="switch ${set[k] !== false ? 'on' : ''}" data-sw="${k}" aria-label="${esc(l)}"></button></div>`).join('')}
+        <p class="muted small" style="margin:10px 0 0">Cooldowns for viewers (config.json): chants ${cd.chantGlobalSec ?? 20}s, same player ${cd.chantPerPlayerSec ?? 90}s, !stats ${cd.statsSec ?? 30}s, !hub ${cd.hubSec ?? 60}s. You and your mods skip them.${S.chat.hubUrl ? '' : ' !hub needs hub.publicUrl in config.json.'}</p>
+      </div>
+      <div class="card"><h2>Recent commands</h2><div id="chat-recent">${recentHtml()}</div></div>`;
+    bindChat(el);
+    armPollTick();
+  }
+
+  function bindChat(el) {
+    const d = S.pollDraft;
+    const pq = el.querySelector('[data-pq]');
+    if (pq) pq.oninput = () => { d.question = pq.value; };
+    el.querySelectorAll('[data-po]').forEach((i) => { i.oninput = () => { d.options[+i.dataset.po] = i.value; }; });
+    el.querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { d.options.splice(+b.dataset.rm, 1); renderChat(); }; });
+    const add = el.querySelector('[data-add]');
+    if (add) add.onclick = () => { d.options.push(''); renderChat(); el.querySelector(`[data-po="${d.options.length - 1}"]`)?.focus(); };
+    el.querySelectorAll('[data-len]').forEach((b) => { b.onclick = () => { d.durationSec = +b.dataset.len; renderChat(); }; });
+    el.querySelectorAll('[data-poll]').forEach((b) => {
+      b.onclick = async () => {
+        const what = b.dataset.poll;
+        if (what === 'start') {
+          const r = await act(() => post('/twitch/poll', { question: d.question, options: d.options, durationSec: d.durationSec }), 'Poll started: it is on the stage');
+          if (r) { S.pollDraft = { question: '', options: ['', ''], durationSec: d.durationSec }; S.chat.poll = r.poll; renderChat(); }
+        } else if (what === 'stop') {
+          const r = await act(() => post('/twitch/poll/stop'), 'Poll ended');
+          if (r) { S.chat.last = r.last; renderChat(); }
+        } else {
+          await act(() => post('/twitch/poll/cancel'));
+        }
+      };
+    });
+    el.querySelectorAll('[data-sw]').forEach((b) => {
+      b.onclick = () => act(() => post('/settings', { [b.dataset.sw]: !(S.chat.settings[b.dataset.sw] !== false) })).then((r) => { if (r) { S.chat.settings = r; S.settings = r; renderChat(); } });
+    });
+    const tt = el.querySelector('[data-tt]');
+    tt.oninput = () => { S.testText = tt.value; };
+    const send = async () => {
+      const r = await act(() => post('/twitch/test', { text: S.testText, as: S.testAs }));
+      if (r) { S.testResult = r.result; S.chat.recent = r.recent; renderChat(); }
+    };
+    tt.onkeydown = (e) => { if (e.key === 'Enter') send(); };
+    el.querySelector('[data-act="test"]').onclick = send;
+    el.querySelectorAll('[data-as]').forEach((b) => { b.onclick = () => { S.testAs = b.dataset.as; renderChat(); }; });
+  }
+
+  function armPollTick() {
+    clearInterval(pollTick);
+    const p = S.chat && S.chat.poll;
+    if (!p || p.status !== 'open' || !p.endsAt) return;
+    pollTick = setInterval(() => {
+      const n = document.querySelector('#poll-card [data-left]');
+      if (!n || S.tab !== 'chat') { clearInterval(pollTick); return; }
+      n.textContent = `· ${timeLeft(S.chat.poll)}`;
+    }, 1000);
+  }
+
+  async function loadChat() {
+    S.chat = await get('/twitch/status');
+  }
+
+  // Live poll bars without re-rendering inputs elsewhere on the tab.
+  function refreshPollCard() {
+    if (S.tab !== 'chat') return;
+    const card = $('#poll-card');
+    if (!card) return;
+    const typing = card.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
+    if (typing && !(S.chat.poll)) return;
+    card.innerHTML = pollCardHtml();
+    bindChat($('#tab-chat'));
+    armPollTick();
+  }
+
+  // ======================================================================
   // wiring
   // ======================================================================
-  const RENDER = { match: renderMatch, graphics: renderGraphics, facts: renderFacts, xi: renderXi, review: renderReview };
+  const RENDER = { match: renderMatch, graphics: renderGraphics, facts: renderFacts, xi: renderXi, review: renderReview, chat: renderChat };
   function render(tab) {
     renderHeader();
     if (!tab || tab === S.tab) RENDER[S.tab]();
@@ -1042,7 +1205,7 @@
   async function loadAll() {
     const [squad, types] = await Promise.all([get('/squad'), get('/graphics/types')]);
     S.squad = squad.players; S.types = types.types;
-    await Promise.all([loadMatch(), loadFacts(), loadXi(true), loadReview()]);
+    await Promise.all([loadMatch(), loadFacts(), loadXi(true), loadReview(), loadChat().catch(() => {})]);
   }
 
   // live updates
@@ -1073,6 +1236,21 @@
     if (m.event && m.event.side === 'us' && m.event.pending) goalPrompt(m.event);
   });
   Overlay.on('tableScan', (m) => onTableScan(m.scan));
+  Overlay.on('twitch', (m) => {
+    if (!S.chat) return;
+    S.chat.status = m.status;
+    if (S.tab === 'chat') { const c = $('#tab-chat .card'); if (c) c.innerHTML = `<h2>Twitch chat</h2>${chatStatusHtml()}`; }
+  });
+  Overlay.on('poll', (m) => {
+    if (!S.chat) return;
+    S.chat.poll = m.poll; S.chat.last = m.last;
+    refreshPollCard();
+  });
+  Overlay.on('chat', (m) => {
+    if (!S.chat) return;
+    S.chat.recent = [m.entry, ...(S.chat.recent || [])].slice(0, 40);
+    if (S.tab === 'chat') { const r = $('#chat-recent'); if (r) r.innerHTML = recentHtml(); }
+  });
   Overlay.on('table', (m) => { S.table = { ...(S.table || {}), ...m.status }; refreshTableCard(); });
   Overlay.on('ocrFullTime', () => {
     toast('Full time detected', { action: { label: 'Save full time', run: () => act(() => post('/match/end'), 'Full time saved') } });

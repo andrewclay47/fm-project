@@ -25,7 +25,17 @@
           <div class="tiles">${g.stats.map((s) => `<div class="tile"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>
           ${g.lines.length ? `<ul class="lines">${g.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
         </div>
-        ${g.value ? `<div class="card-foot">Valued at ${esc(g.value)}</div>` : ''}`;
+        ${g.requestedBy ? `<div class="card-foot asked">!stats from <b>${esc(g.requestedBy)}</b></div>`
+          : g.value ? `<div class="card-foot">Valued at ${esc(g.value)}</div>` : ''}`;
+    },
+
+    poll(g) {
+      const p = g.poll;
+      const closed = p.status !== 'open';
+      const lead = closed ? (p.total ? (p.tie ? "It's a tie" : 'Result') : 'No votes') : 'Vote in chat';
+      return `${head(closed ? 'Poll closed' : 'Chat poll', p.question, null, closed ? '' : '<span class="tag live">Live</span>')}
+        <div class="card-body"><div class="poll-lead">${esc(lead)}</div>${pollRows(p)}</div>
+        <div class="card-foot poll-foot"><span data-total>${p.total} vote${p.total === 1 ? '' : 's'}</span><span data-left>${closed ? '' : esc(pollLeft(p))}</span></div>`;
     },
 
     team(g) {
@@ -104,6 +114,38 @@
   R.topScorers = R.leaders;
   R.topAssisters = R.leaders;
 
+  function pollRows(p) {
+    return `<div class="poll-rows">${p.options.map((o) => `
+      <div class="poll-row ${o.winner ? 'win' : ''}" data-n="${o.n}"><div class="bar" style="width:${o.pct}%"></div>
+        <span class="key">!${o.n}</span><span class="label">${esc(o.label)}</span><span class="pct">${o.pct}%</span></div>`).join('')}</div>`;
+  }
+  function pollLeft(p) {
+    if (!p.endsAt || p.status !== 'open') return '';
+    const s = Math.max(0, Math.round((Date.parse(p.endsAt) - Date.now()) / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+  /** Live poll: move the bars and numbers in place, no re-entry animation. */
+  function updatePoll(el, g) {
+    const p = g.poll;
+    const head = el.querySelector('.card-head');
+    const closedNow = p.status !== 'open';
+    if (closedNow && !el.classList.contains('closed')) { el.classList.add('closed'); el.innerHTML = R.poll(g); return; }
+    for (const o of p.options) {
+      const row = el.querySelector(`.poll-row[data-n="${o.n}"]`);
+      if (!row) { el.innerHTML = R.poll(g); return; }
+      row.querySelector('.bar').style.width = `${o.pct}%`;
+      row.querySelector('.pct').textContent = `${o.pct}%`;
+    }
+    const t = el.querySelector('[data-total]');
+    if (t) t.textContent = `${p.total} vote${p.total === 1 ? '' : 's'}`;
+    if (head) el.dataset.endsAt = p.endsAt || '';
+  }
+  setInterval(() => {
+    if (!currentEl || !currentG || currentG.type !== 'poll') return;
+    const n = currentEl.querySelector('[data-left]');
+    if (n && currentG.poll.status === 'open') n.textContent = pollLeft(currentG.poll);
+  }, 1000);
+
   function move(c) {
     if (!c || c.from == null || c.to == null) return '';
     const d = c.from - c.to;
@@ -115,6 +157,7 @@
 
   let currentEl = null;
   let currentId = null;
+  let currentG = null;
 
   function show(g) {
     const render = R[g.type];
@@ -126,6 +169,14 @@
     root.appendChild(el);
     currentEl = el;
     currentId = g.id;
+    currentG = g;
+  }
+
+  function update(g) {
+    if (!currentEl || g.id !== currentId) { show(g); return; }
+    currentG = g;
+    if (g.type === 'poll') updatePoll(currentEl, g);
+    else currentEl.innerHTML = R[g.type](g);
   }
 
   function hide(id) {
@@ -133,13 +184,19 @@
     const el = currentEl;
     currentEl = null;
     currentId = null;
+    currentG = null;
     el.classList.remove('enter');
     el.classList.add('leave');
     setTimeout(() => el.remove(), 420);
   }
 
   Overlay.on('hello', (m) => { if (m.graphic) show(m.graphic); else hide(); });
-  Overlay.on('graphic', (m) => (m.action === 'show' ? show(m.graphic) : hide(m.graphic && m.graphic.id)));
-  Overlay.on('alert', () => hide());
+  Overlay.on('graphic', (m) => {
+    if (m.action === 'show') show(m.graphic);
+    else if (m.action === 'update') update(m.graphic);
+    else hide(m.graphic && m.graphic.id);
+  });
+  // A poll held on the stage stays up under chant/info banners (they sit top centre).
+  Overlay.on('alert', (m) => { if (!(currentG && currentG.held && m.alert && m.alert.kind !== 'goal')) hide(); });
   window.StageRender = R; // used by the control panel preview later
 })();

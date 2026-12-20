@@ -8,11 +8,12 @@
 // config.match.promptSec seconds if nobody answers, so a goal is never left uncelebrated).
 
 const log = require('./log');
+const { ord } = require('../facts/util');
 const { EMPTY } = require('./state');
 
 const MATCH_LOG = 'match-log.json';
 
-function createMatchOps({ store, getMatch, setMatch, alert, broadcast, onFullTime = null, log: logger = console, timers = { setTimeout, clearTimeout } }) {
+function createMatchOps({ store, getMatch, setMatch, alert, broadcast, onFullTime = null, chants = null, log: logger = console, timers = { setTimeout, clearTimeout } }) {
   const readLog = () => store.readDataFile(MATCH_LOG, log.EMPTY_LOG) || log.EMPTY_LOG;
   const writeLog = (l) => store.writeDataFile(MATCH_LOG, l);
   const squad = () => store.snapshot?.squad || [];
@@ -51,11 +52,30 @@ function createMatchOps({ store, getMatch, setMatch, alert, broadcast, onFullTim
     return lastFullTime;
   }
 
+  /** Season goals for a player: the snapshot's count plus goals logged on stream since it was taken. */
+  function seasonGoals(playerId) {
+    const p = player(playerId);
+    if (!p || p.goals == null) return null;
+    const since = store.snapshot?.meta?.inGameDate || null;
+    let extra = 0;
+    for (const m of readLog().matches || []) {
+      if (since && !(m.date && m.date > since)) continue;
+      for (const e of m.events || []) if (e.side === 'us' && !e.ownGoal && e.scorerId === playerId) extra += 1;
+    }
+    return p.goals + extra;
+  }
+
   function celebrate(entry, event, { replace = false } = {}) {
     const who = event.ownGoal ? (event.scorer ? `${event.scorer} (OG)` : 'Own goal') : event.scorer;
     const prev = celebrated.get(event.id);
+    const named = event.side === 'us' && !event.ownGoal && event.scorerId;
+    const goals = named ? seasonGoals(event.scorerId) : null;
     const base = event.side === 'us'
-      ? { kind: 'goal', side: 'us', scorer: who, assister: event.assister, minute: event.minute, score: scoreFor(entry) }
+      ? {
+        kind: 'goal', side: 'us', scorer: who, assister: event.assister, minute: event.minute, score: scoreFor(entry),
+        tally: goals ? `${ord(goals)} goal of the season` : null,
+        chant: named && chants ? chants.chantFor(event.scorerId) : null,
+      }
       : { kind: 'goal', side: 'them', team: entry.opponent, scorer: who, minute: event.minute, score: scoreFor(entry) };
     // Names picked while the generic celebration is still on screen: update it in place.
     const a = alert(replace && prev && prev.until > Date.now() ? { ...base, replaces: prev.alertId, durationMs: Math.max(3000, prev.until - Date.now() + 2500) } : base);

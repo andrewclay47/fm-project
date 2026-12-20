@@ -18,3 +18,5 @@ data/state/ocr.json
 # Table updates: a scan waiting for review, and the pre-full-time copy used to re-apply corrections
 data/state/table-scan.json
 data/state/ft-before.json
+data/state/poll.json
+data/state/poll-log.json

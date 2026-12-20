@@ -64,8 +64,9 @@ class Rotation extends EventEmitter {
     this.shownPlayers = new Set();
     this.alertUntil = 0;
     this.timer = null;
-    this.phase = 'stopped'; // stopped | gap | showing | alert
+    this.phase = 'stopped'; // stopped | gap | showing | alert | held
     this.seq = 0;
+    this.held = null; // a graphic pinned on screen with no timer (a poll), until release()
   }
 
   start() {
@@ -87,6 +88,7 @@ class Rotation extends EventEmitter {
     if (!req || !TYPES.includes(req.type)) throw new Error(`Unknown graphic type: ${req && req.type}`);
     const graphic = this._make(req.type, req);
     if (!graphic) return null;
+    if (this.held) { this.queue.push(graphic); this._state(); return graphic; } // waits for the poll to end
     this.queue.unshift(graphic);
     if (this.phase === 'alert' || this.phase === 'stopped') { this._state(); return graphic; }
     this._clear();
@@ -103,6 +105,7 @@ class Rotation extends EventEmitter {
   /** Clear whatever is on screen now (and anything queued). */
   hideNow() {
     this.queue = [];
+    if (this.held) { this._state(); return; } // a poll stays up until it's ended
     this._clear();
     if (this.current) this._hide(true);
     else if (this.phase === 'gap') this._schedule(this.settings.gapSec * 1000, () => this._next());
@@ -110,8 +113,10 @@ class Rotation extends EventEmitter {
   }
 
   /** An alert (goal, chant) is taking over the screen for `ms`. */
-  pauseFor(ms) {
+  pauseFor(ms, { banner = false } = {}) {
     const until = this.clock.now() + ms;
+    // Only banners (chant/info) pausing the stage? A poll can take over without waiting.
+    this.bannerOnly = (this.phase !== 'alert' || this.bannerOnly) && banner;
     this.alertUntil = Math.max(this.alertUntil, until);
     if (this.phase === 'stopped') return;
     this._clear();
@@ -119,7 +124,7 @@ class Rotation extends EventEmitter {
       // Put the interrupted graphic back at the front so it isn't lost.
       const cut = this.current;
       this._hide(false);
-      if (cut.queued) this.queue.unshift(cut);
+      if (cut.queued && !cut.held) this.queue.unshift(cut); // a held graphic comes back by itself
     }
     this.phase = 'alert';
     this._schedule(this.alertUntil - this.clock.now(), () => {
@@ -127,6 +132,56 @@ class Rotation extends EventEmitter {
       this._schedule(AFTER_ALERT_MS, () => this._next());
       this._state();
     });
+    this._state();
+  }
+
+  /** Pin a graphic on screen with no timer (a poll). The rotation waits until release(). */
+  hold(graphic) {
+    this.seq += 1;
+    const prev = this.held;
+    this.held = { ...graphic, id: `${graphic.type}-${this.seq}`, held: true, queued: true };
+    if (this.phase === 'alert' && this.bannerOnly) { this.alertUntil = 0; this.phase = 'gap'; } // banners sit top centre
+    if (this.phase === 'alert' || this.phase === 'stopped') { this._state(); return this.held; }
+    this._clear();
+    if (this.current && (!prev || this.current.id !== prev.id)) {
+      const cut = this.current;
+      this._hide(false);
+      if (cut.queued) this.queue.unshift(cut);
+    }
+    this._showHeld();
+    return this.held;
+  }
+
+  /** New contents for the pinned graphic (live poll bars): updates in place, no re-entry. */
+  updateHeld(graphic) {
+    if (!this.held) return null;
+    this.held = { ...graphic, id: this.held.id, held: true, queued: true };
+    if (this.current && this.current.id === this.held.id) {
+      this.current = { ...this.held, shownAt: this.current.shownAt, until: null };
+      this.emit('update', this.current);
+    }
+    return this.held;
+  }
+
+  /** Unpin: hide the held graphic and carry on with the rotation (queued graphics first). */
+  release() {
+    const h = this.held;
+    if (!h) return;
+    this.held = null;
+    if (this.current && this.current.id === h.id) {
+      this._clear();
+      this._hide(false);
+    }
+    if (this.phase === 'gap') {
+      this._schedule(this.queue.length ? QUEUED_GAP_MS : this.settings.gapSec * 1000, () => this._next());
+    }
+    this._state();
+  }
+
+  _showHeld() {
+    this.current = { ...this.held, shownAt: this.clock.now(), until: null };
+    this.phase = 'held';
+    this.emit('show', this.current);
     this._state();
   }
 
@@ -150,6 +205,7 @@ class Rotation extends EventEmitter {
       queue: this.queue.map((g) => ({ type: g.type, key: g.key, title: g.title })),
       lastType: this.lastType,
       playersShown: this.shownPlayers.size,
+      held: this.held ? { type: this.held.type, key: this.held.key, title: this.held.title } : null,
     };
   }
 
@@ -158,6 +214,7 @@ class Rotation extends EventEmitter {
   _next() {
     this.timer = null;
     if (this.phase === 'alert' || this.phase === 'stopped') return;
+    if (this.held) { this._showHeld(); return; }
     let graphic = this.queue.shift() || null;
     if (!graphic) {
       if (this.settings.paused) { this.phase = 'gap'; this._state(); return; }
@@ -192,6 +249,7 @@ class Rotation extends EventEmitter {
       this.emit('hide', was);
     }
     this.phase = this.phase === 'alert' ? 'alert' : 'gap';
+    if (scheduleNext && this.held) { this._clear(); this._schedule(QUEUED_GAP_MS, () => this._next()); this._state(); return; }
     if (scheduleNext) {
       this._clear();
       const wait = this.queue.length ? QUEUED_GAP_MS : this.settings.gapSec * 1000;
