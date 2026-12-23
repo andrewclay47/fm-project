@@ -260,10 +260,14 @@ tells it to run `npm run export-hub` and publish only the `public-hub` folder, s
 1. Go to vercel.com and sign in with GitHub.
 2. **Add New… → Project → Import Git Repository**, and pick this repository. If it isn't listed, click
    **Adjust GitHub App Permissions** and give Vercel access to it (private repositories are fine on the free plan).
-3. Leave the settings as Vercel fills them in from `vercel.json`: Framework Preset **Other**, Root Directory `./`,
-   no environment variables. Click **Deploy**.
-4. After about a minute you get an address like `https://fm-project-abc123.vercel.app`. To choose a nicer one, open the
+   - If Vercel shows **Import multi-service project** and there's no Deploy button, click **Import single project**
+     on the "app · Express" row. Don't use that page's **Copy prompt** suggestion: it would deploy the server too.
+3. Leave the settings as Vercel fills them in from `vercel.json`: Framework Preset **Other** (if it says Express,
+   change it to Other), Root Directory `./`, no environment variables. Click **Deploy**.
+4. After about a minute you get an address like `https://fm-project-chi.vercel.app`. To choose a nicer one, open the
    project → **Settings → Domains** and add e.g. `els-tricolors-hub.vercel.app`.
+5. Check that `https://<your address>/control` shows a 404 page. If it shows the control panel, Vercel deployed the
+   server: set Framework Preset to **Other** under **Settings → Build and Deployment** and redeploy.
 
 From then on, the live hub updates whenever you push (step 6 of "Before each stream").
 
@@ -298,7 +302,7 @@ npx wrangler pages deploy public-hub --project-name els-tricolors-hub
 Then put the address in `config.json` so `!hub` can share it:
 
 ```json
-"hub": { "publicUrl": "https://els-tricolors-hub.vercel.app" }
+"hub": { "publicUrl": "https://fm-project-chi.vercel.app" }
 ```
 
 ## 10. Troubleshooting

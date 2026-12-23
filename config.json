@@ -87,7 +87,7 @@
     }
   },
   "hub": {
-    "publicUrl": ""
+    "publicUrl": "https://fm-project-chi.vercel.app"
   },
   "league": {
     "name": "Second Division",
