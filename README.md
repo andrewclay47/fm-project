@@ -195,6 +195,20 @@ on the Chat tab, and **Try a command** there runs any command as a test without 
    and set the predicted XI on the **XI** tab if it changed.
 5. **Go live.** During matches, use the **Match** tab: kick-off, goals (or let the score reader prompt you), full time.
    At full time the league table updates provisionally; **Scan table** confirms it from FM's table screen.
+6. **Update the public hub** (if it's on Vercel, see section 9): commit and push the new data, and Vercel rebuilds the
+   site in about a minute. `/update-from-video` offers to do this for you at the end.
+
+   ```bash
+   git add data chants.json
+   ```
+
+   ```bash
+   git commit -m "Update from video"
+   ```
+
+   ```bash
+   git push
+   ```
 
 ## 8. The save hub
 
@@ -234,16 +248,35 @@ shots use test data with two updates and a past season, so the charts have lines
 
 ## 9. Publishing the hub
 
+The public hub is a static, read-only copy of the local one: plain HTML, CSS and the font, with relative links. It
+never includes the control panel, the overlays, the API, `config.json`, `secrets.json` or chat details, and the build
+stops with an error if any page would contain one of your secrets.
+
+### Vercel, from GitHub (recommended)
+
+Vercel builds the site from this repository and rebuilds it every time you push to `main`. The repo's `vercel.json`
+tells it to run `npm run export-hub` and publish only the `public-hub` folder, so nothing else in the repo is served.
+
+1. Go to vercel.com and sign in with GitHub.
+2. **Add New… → Project → Import Git Repository**, and pick this repository. If it isn't listed, click
+   **Adjust GitHub App Permissions** and give Vercel access to it (private repositories are fine on the free plan).
+3. Leave the settings as Vercel fills them in from `vercel.json`: Framework Preset **Other**, Root Directory `./`,
+   no environment variables. Click **Deploy**.
+4. After about a minute you get an address like `https://fm-project-abc123.vercel.app`. To choose a nicer one, open the
+   project → **Settings → Domains** and add e.g. `els-tricolors-hub.vercel.app`.
+
+From then on, the live hub updates whenever you push (step 6 of "Before each stream").
+
+### Other hosts: build the folder yourself
+
 ```bash
 npm run export-hub
 ```
 
-This writes a static copy of the hub to **`./public-hub`**: plain HTML, CSS and the font, with relative links, so it
-works from any web address or straight from the folder. It never includes the control panel, the overlays, the API,
-`config.json`, `secrets.json` or chat details, and it stops with an error if any page would contain one of your secrets.
-`public-hub/` is git-ignored. Re-run it after each `/update-from-video` and upload the folder again.
+This writes the site to **`./public-hub`** (git-ignored). Re-run it after each `/update-from-video` and upload the
+folder again.
 
-Pick one host (all free for a site like this):
+Then pick a host (all free for a site like this):
 
 **Netlify (simplest):** go to app.netlify.com/drop and drag the `public-hub` folder onto the page. To update, open the
 site → **Deploys** and drag the new folder.
@@ -265,7 +298,7 @@ npx wrangler pages deploy public-hub --project-name els-tricolors-hub
 Then put the address in `config.json` so `!hub` can share it:
 
 ```json
-"hub": { "publicUrl": "https://els-tricolors-hub.netlify.app" }
+"hub": { "publicUrl": "https://els-tricolors-hub.vercel.app" }
 ```
 
 ## 10. Troubleshooting
@@ -326,6 +359,7 @@ Then put the address in `config.json` so `!hub` can share it:
 | `data/facts.json`, `data/changes.md`, `data/flags.json` | Fun facts, what changed, what needs checking |
 | `data/match-log.json` | Every match played on stream, with goals |
 | `public-hub/` | The exported hub (after `npm run export-hub`; git-ignored) |
+| `vercel.json`, `.vercelignore` | How Vercel builds the public hub from this repo |
 | `docs/recording-checklist.md` | What to record before each stream |
 
 Commands:

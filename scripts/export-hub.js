@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 // npm run export-hub: writes a static, read-only copy of the save hub to ./public-hub, ready for
-// GitHub Pages, Netlify or Cloudflare Pages. Same pages as http://localhost:PORT/hub/, relative
-// links, no scripts that call home. It never copies the control panel, config, secrets or chat
-// details, and it refuses to finish if any page mentions them.
+// Vercel (which runs this from vercel.json), Netlify, Cloudflare Pages or GitHub Pages. Same pages as
+// http://localhost:PORT/hub/, relative links, no scripts that call home. It never copies the control
+// panel, config, secrets or chat details, and it refuses to finish if any page mentions them.
 //
 //   node scripts/export-hub.js [--out <dir>] [--root <project dir>]
 
@@ -81,7 +81,7 @@ if (require.main === module) {
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   try {
     const { out } = exportHub({ out: opt('--out'), root: opt('--root') && path.resolve(opt('--root')), log: console.log });
-    console.log('Upload that folder to GitHub Pages, Netlify or Cloudflare Pages (see README: "Publishing the hub").');
+    console.log('On Vercel, pushing to main rebuilds the site. Elsewhere, upload that folder (see README: "Publishing the hub").');
     console.log(`Preview it: open ${path.join(out, 'index.html')} in a browser.`);
   } catch (err) {
     console.error(`export-hub: ${err.message}`);

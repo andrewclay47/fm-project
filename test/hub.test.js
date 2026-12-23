@@ -276,3 +276,17 @@ test('/hub routes: redirect, pages, assets, fonts, 404s', async () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('vercel: builds the static hub only, and the files it skips are ones the export never reads', () => {
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  assert.equal(v.framework, null, 'not detected as an Express app (that would publish the control panel)');
+  assert.equal(v.buildCommand, 'npm run export-hub');
+  assert.equal(v.outputDirectory, 'public-hub');
+  const ignored = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  assert.ok(ignored.includes('secrets.json'));
+  const needed = ['data/', 'src/', 'scripts/', 'public/', 'config.json', 'chants.json', 'package.json', 'package-lock.json'];
+  for (const n of needed) assert.ok(!ignored.some((i) => n.startsWith(i)), `${n} is uploaded`);
+  // The export's own code never reaches into the skipped folders.
+  const src = ['scripts/export-hub.js', 'src/hub/index.js', 'src/hub/model.js', 'src/hub/render.js', 'src/store.js'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+  for (const dir of ['videos', 'ocr', 'test', 'docs']) assert.doesNotMatch(src, new RegExp(`require\\([^)]*['/]${dir}/`), `export code requires ${dir}/`);
+});

@@ -1,0 +1,10 @@
+# Vercel builds the static save hub only (npm run export-hub → public-hub/).
+# Left out: things the export doesn't read, and anything private.
+videos/
+.venv/
+ocr/
+test/
+docs/
+.frames/
+secrets.json
+data/state/

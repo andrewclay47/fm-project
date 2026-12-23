@@ -82,5 +82,7 @@ Skip this step if nothing fun stands out.
 - Delete the temp frames: `node -e "require('fs').rmSync('.frames',{recursive:true,force:true})"`
 - Ask me whether to tidy the videos folder in git (keep only this video, commit it). If I say yes, run
   `node scripts/rotate-video-git.js "<video path>"` and show me its output (it doesn't push unless I ask).
-- If `config.json → hub.publicUrl` is set, remind me to run `npm run export-hub` and upload `public-hub` so the
-  public save hub shows this update (the local hub at /hub updates by itself).
+- Ask me whether to publish this update to the public save hub. If I say yes, commit the changed data
+  (`git add data chants.json`, message "Update from video: <in-game date>") and push to `main`: Vercel rebuilds the
+  hub from `vercel.json` in about a minute. Never add `secrets.json` or `videos/` here (the video has its own step
+  above). The local hub at /hub updates by itself either way.
